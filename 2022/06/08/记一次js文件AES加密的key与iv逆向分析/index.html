@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+  
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="董沅鑫, yuanxin.me@gmail.com" />
+  
+  
+  
+  <title>分类: 笔记 | 隐形卟</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  
+    <meta name="keywords" content="笔记,加解密," />
+  
+
+  <script>
+    console.log('\n%c Hexo-theme-bmw v4.0 ' + '%c 🎉 https://github.com/dongyuanxin/theme-bmw 🎉\n' + '\n%c View demo online ' + '%c 🔍 https://godbmw.com/ 🔍  \n' , 'color: #fadfa3; background: #030307; padding:3px 0;', '', 'color: #fadfa3; background: #030307; padding:3px 0;', '');
+  </script>
+
+  
+    <meta name="description" content="日常随笔">
+  
+
+  
+
+  
+    <link rel="icon" href="/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/images/touch-icon.png">
+  
+
+  <link href="https://cdn.bootcss.com/fancybox/3.5.2/jquery.fancybox.min.css" rel="stylesheet">
+  
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/icon/iconfont.css">
+<link rel="stylesheet" href="/css/github-markdown.css">
+<link rel="stylesheet" href="/css/highlight.css">
+
+
+  
+<script src="/js/util.js"></script>
+<script src="/js/valine.min.js"></script>
+
+
+  
+
+  
+    <link href="https://cdn.bootcss.com/aplayer/1.10.1/APlayer.min.css" rel="stylesheet">
+    <script src="https://cdn.bootcss.com/aplayer/1.10.1/APlayer.min.js" async></script>
+  
+
+  
+    <link href="https://cdn.bootcss.com/social-share.js/1.0.16/css/share.min.css" rel="stylesheet">
+  
+  
+  <script src="//cdn.bootcss.com/jquery/3.3.1/jquery.min.js" async></script>
+  
+  
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+  <body>
+
+    
+
+    <div id="app">
+
+      <div class="header-wrap">
+  <header>
+    <div class="site-brand">
+      <div class="site-title">
+        <a href="/">日常随笔，谁家正经人谁做笔记啊 ！！！</a>
+      </div>
+    </div>
+    <nav class="site-navigation">
+      <ul class="nav-menu">
+      
+        <li class="nav-item" data-path="/">
+          
+            <a 
+              href="/"
+              target="_self"
+            >
+              主页
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/archives/">
+          
+            <a 
+              href="/archives/"
+              target="_self"
+            >
+              归档
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/categories/">
+          
+            <a 
+              href="/categories/"
+              target="_self"
+            >
+              分类
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/tags/">
+          
+            <a 
+              href="/tags/"
+              target="_self"
+            >
+              标签
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/friends/">
+          
+            <a 
+              href="/friends/"
+              target="_self"
+            >
+              友链
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/about/">
+          
+            <a 
+              href="/about/"
+              target="_self"
+            >
+              关于
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="">
+          
+            <a href="javascript:void(0);" v-else>抓到我</a>
+            <ul class="nav-menu--dropdown">
+              
+                <li>
+                  <a 
+                    href="#" 
+                    target="_blank"
+                  >
+                    Github
+                  </a>
+                </li>
+              
+                <li>
+                  <a 
+                    href="#" 
+                    target="_blank"
+                  >
+                    知乎
+                  </a>
+                </li>
+              
+            </ul>
+          
+        </li>
+      
+      </ul>
+    </nav>
+    <i class="iconfont icon-menu"></i>
+  </header>
+</div>
+
+<script>
+  let links = document.querySelectorAll('.nav-item');
+  for(let link of links){
+    let childrenLink = link.querySelector('ul');
+    link.addEventListener('mouseenter', () => {
+      if(childrenLink) {
+        childrenLink.className = "nav-menu--dropdown active";
+      }
+    })
+    link.addEventListener('mouseleave', () => {
+      if(childrenLink) {
+        childrenLink.className = "nav-menu--dropdown";
+      }
+    })
+  }
+  let rootRealPath = getRealPath(window.location.pathname, true);
+  for(let link of links) {
+    let linkPath = link.getAttribute("data-path");
+    if(linkPath && getRealPath(linkPath, true) === rootRealPath) {
+      link.className = "nav-item hover";
+    }
+  }
+
+  let iconMenu = document.querySelector("i.iconfont.icon-menu"),
+    iconMenuClicked = false;
+  let navDOM = document.querySelector("nav.site-navigation");
+  iconMenu.addEventListener("click", () => {
+    iconMenuClicked 
+      ? navDOM.className = "site-navigation active"
+      : navDOM.className = "site-navigation";
+    iconMenuClicked = !iconMenuClicked;
+  })
+</script>
+
+      
+
+
+
+
+
+
+
+
+<div class="container post-index">
+
+  
+
+<div class="post">
+  <h1 class="article-title">
+    <span>记一次js文件AES加密的key与iv逆向分析</span>
+  </h1>
+  <div class="article-top-meta">
+    <span>
+      发布 : 
+      2022-06-08
+    </span>
+    
+      <span>
+        分类 : 
+          <a href="/categories/%E7%AC%94%E8%AE%B0/">
+            笔记
+          </a>
+      </span>
+    
+    
+      <span>
+        浏览 : <span class="article-timer" data-identity="记一次js文件AES加密的key与iv逆向分析"></span>
+      </span>
+    
+  </div>
+
+  
+
+  <div class="article-content">
+    <div class="markdown-body">
+      <p>@<a href="%E6%96%87%E7%AB%A0%E7%9B%AE%E5%BD%95">TOC</a></p>
+<hr>
+<h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>最近老同学在搞app的渗透测试，在提交数据的时候，发现抓到的数据包都是经过加密的的。接着反手甩给我两个实现的js文件。“帮忙找一下aes加密的key和iv值”，有活干了，有活干了！</p>
+<hr>
+<p><code>提示：以下是本篇文章正文内容</code></p>
+<h1 id="一、AES算法介绍"><a href="#一、AES算法介绍" class="headerlink" title="一、AES算法介绍"></a>一、AES算法介绍</h1><p>aes属于对称加密算法，解密与加密都使用同一密钥，也称为但密钥加密算法<br>AES（Advanced Encryption Standard）：高级加密标准，是下一代的加密算法标准，速度快，安全级别高，支持128、192、256、512位密钥的加密</p>
+<h1 id="二、js文件代码"><a href="#二、js文件代码" class="headerlink" title="二、js文件代码"></a>二、js文件代码</h1><h2 id="1、util-js文件"><a href="#1、util-js文件" class="headerlink" title="1、util.js文件"></a>1、util.js文件</h2><p>代码如下：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br></pre></td><td class="code"><pre><span class="line">var r = require(<span class="string">&quot;./aes.js&quot;</span>), t = a;</span><br><span class="line"></span><br><span class="line">!function (r, t) &#123;</span><br><span class="line">    <span class="keyword">for</span> (var e = a, n = s(); ;) try &#123; </span><br><span class="line">        <span class="keyword">if</span> (<span class="number">484953</span> === -parseInt(e(<span class="number">358</span>)) / <span class="number">1</span> + -parseInt(e(<span class="number">353</span>)) / <span class="number">2</span> * (parseInt(e(<span class="number">357</span>)) / <span class="number">3</span>) + -parseInt(e(<span class="number">360</span>)) / <span class="number">4</span> + -parseInt(e(<span class="number">361</span>)) / <span class="number">5</span> + -parseInt(e(<span class="number">355</span>)) / <span class="number">6</span> + parseInt(e(<span class="number">349</span>)) / <span class="number">7</span> + parseInt(e(<span class="number">356</span>)) / <span class="number">8</span>) <span class="keyword">break</span>;</span><br><span class="line">        n.push(n.shift());</span><br><span class="line">    &#125; catch (r) &#123;</span><br><span class="line">        n.push(n.shift());</span><br><span class="line">    &#125;</span><br><span class="line">&#125;();</span><br><span class="line">var e = (r = require(t(<span class="number">350</span>)))[t(<span class="number">352</span>)].Utf8[t(<span class="number">359</span>)](t(<span class="number">354</span>) + t(<span class="number">351</span>)), n = r[t(<span class="number">352</span>)].Utf8.parse(t(<span class="number">354</span>) + t(<span class="number">351</span>));</span><br><span class="line">function <span class="title function_">a</span><span class="params">(r, t)</span> &#123;</span><br><span class="line">    var e = s();</span><br><span class="line">    <span class="keyword">return</span> (a = function (r, t) &#123;</span><br><span class="line">        <span class="keyword">return</span> e[r -= <span class="number">349</span>];</span><br><span class="line">    &#125;)(r, t);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">function <span class="title function_">s</span><span class="params">()</span> &#123;</span><br><span class="line">    var r = [<span class="string">&quot;060708&quot;</span>, <span class="string">&quot;enc&quot;</span>, <span class="string">&quot;4gvWuDt&quot;</span>, <span class="string">&quot;0102030405&quot;</span>, <span class="string">&quot;5378064oDbRIP&quot;</span>, <span class="string">&quot;18034816mbibaH&quot;</span>, <span class="string">&quot;1362843FfkXtE&quot;</span>, <span class="string">&quot;432180CsAsqb&quot;</span>, <span class="string">&quot;parse&quot;</span>, <span class="string">&quot;456368SYwkrf&quot;</span>, <span class="string">&quot;1930445LzbczB&quot;</span>, <span class="string">&quot;6775076tiaYah&quot;</span>, <span class="string">&quot;./aes.js&quot;</span>];</span><br><span class="line">    <span class="keyword">return</span> (s = function () &#123;</span><br><span class="line">        <span class="keyword">return</span> r;</span><br><span class="line">    &#125;)();</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">module.exports.Decrypt = function (t) &#123;</span><br><span class="line">    var a = r.enc.Hex.parse(t), s = r.enc.Base64.stringify(a);</span><br><span class="line">    console.<span class="built_in">log</span>(a);</span><br><span class="line">    console.<span class="built_in">log</span>(s);</span><br><span class="line">    <span class="keyword">return</span> r.AES.decrypt(s, e, &#123;</span><br><span class="line">        iv: n,</span><br><span class="line">        mode: r.mode.CBC,</span><br><span class="line">        padding: r.pad.Pkcs7</span><br><span class="line">    &#125;).toString(r.enc.Utf8).toString();</span><br><span class="line">&#125;, module.exports.Encrypt = function (t) &#123;</span><br><span class="line">    var a = r.enc.Utf8.parse(t);</span><br><span class="line">    console.<span class="built_in">log</span>(a);</span><br><span class="line">    <span class="keyword">return</span> r.AES.encrypt(a, e, &#123;</span><br><span class="line">        iv: n,</span><br><span class="line">        mode: r.mode.CBC,</span><br><span class="line">        padding: r.pad.Pkcs7</span><br><span class="line">    &#125;).ciphertext.toString().toUpperCase();</span><br><span class="line">&#125;;</span><br></pre></td></tr></table></figure>
+
+<h2 id="2、aes-js文件"><a href="#2、aes-js文件" class="headerlink" title="2、aes.js文件"></a>2、aes.js文件</h2><p>由于aes.js中代码太长了，这里这放出一部分<br>代码如下：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br></pre></td><td class="code"><pre><span class="line">var t, e, r = r || function(t, e) &#123;</span><br><span class="line">    var r = &#123;&#125;, i = r.lib = &#123;&#125;, n = function() &#123;&#125;, s = i.Base = &#123;</span><br><span class="line">        extend: function(t) &#123;</span><br><span class="line">            n.prototype = this;</span><br><span class="line">            var e = new n();</span><br><span class="line">            <span class="keyword">return</span> t &amp;&amp; e.mixIn(t), e.hasOwnProperty(<span class="string">&quot;init&quot;</span>) || (e.init = function() &#123;</span><br><span class="line">                e.$super.init.apply(this, arguments);</span><br><span class="line">            &#125;), e.init.prototype = e, e.$super = this, e;</span><br><span class="line">        &#125;,</span><br><span class="line">        create: function() &#123;</span><br><span class="line">            var t = this.extend();</span><br><span class="line">            <span class="keyword">return</span> t.init.apply(t, arguments), t;</span><br><span class="line">        &#125;,</span><br><span class="line">        init: function() &#123;&#125;,</span><br><span class="line">        mixIn: function(t) &#123;</span><br><span class="line">            <span class="keyword">for</span> (var e in t) t.hasOwnProperty(e) &amp;&amp; (this[e] = t[e]);</span><br><span class="line">            t.hasOwnProperty(<span class="string">&quot;toString&quot;</span>) &amp;&amp; (this.toString = t.toString);</span><br><span class="line">        &#125;,</span><br><span class="line">        clone: function() &#123;</span><br><span class="line">            <span class="keyword">return</span> this.init.prototype.extend(this);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;, o = i.WordArray = s.extend(&#123;</span><br><span class="line">        init: function(t, e) &#123;</span><br><span class="line">            t = this.words = t || [], this.sigBytes = null != e ? e : <span class="number">4</span> * t.length;</span><br><span class="line">        &#125;,</span><br><span class="line">        toString: function(t) &#123;</span><br><span class="line">            <span class="keyword">return</span> (t || a).stringify(this);</span><br><span class="line">        &#125;,</span><br><span class="line">        concat: function(t) &#123;</span><br><span class="line">            var e = this.words, r = t.words, i = this.sigBytes;</span><br><span class="line">            <span class="keyword">if</span> (t = t.sigBytes, this.clamp(), i % <span class="number">4</span>) <span class="keyword">for</span> (var n = <span class="number">0</span>; n &lt; t; n++) e[i + n &gt;&gt;&gt; <span class="number">2</span>] |= (r[n &gt;&gt;&gt; <span class="number">2</span>] &gt;&gt;&gt; <span class="number">24</span> - n % <span class="number">4</span> * <span class="number">8</span> &amp; <span class="number">255</span>) &lt;&lt; <span class="number">24</span> - (i + n) % <span class="number">4</span> * <span class="number">8</span>; <span class="keyword">else</span> <span class="keyword">if</span> (<span class="number">65535</span> &lt; r.length) <span class="keyword">for</span> (n = <span class="number">0</span>; n &lt; t; n += <span class="number">4</span>) e[i + n &gt;&gt;&gt; <span class="number">2</span>] = r[n &gt;&gt;&gt; <span class="number">2</span>]; <span class="keyword">else</span> e.push.apply(e, r);</span><br><span class="line">            <span class="keyword">return</span> this.sigBytes += t, this;</span><br><span class="line">        &#125;,</span><br><span class="line">        clamp: function() &#123;</span><br><span class="line">            var e = this.words, r = this.sigBytes;</span><br><span class="line">            e[r &gt;&gt;&gt; <span class="number">2</span>] &amp;= <span class="number">4294967295</span> &lt;&lt; <span class="number">32</span> - r % <span class="number">4</span> * <span class="number">8</span>, e.length = t.<span class="built_in">ceil</span>(r / <span class="number">4</span>);</span><br><span class="line">        &#125;,</span><br><span class="line">        clone: function() &#123;</span><br><span class="line">            var t = s.clone.call(this);</span><br><span class="line">            <span class="keyword">return</span> t.words = this.words.slice(<span class="number">0</span>), t;</span><br><span class="line">        &#125;,</span><br><span class="line">        random: function(e) &#123;</span><br><span class="line">            <span class="keyword">for</span> (var r = [], i = <span class="number">0</span>; i &lt; e; i += <span class="number">4</span>) r.push(<span class="number">4294967296</span> * t.random() | <span class="number">0</span>);</span><br><span class="line">            <span class="keyword">return</span> new o.init(r, e);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;), c = r.enc = &#123;&#125;, a = c.Hex = &#123;</span><br><span class="line">        stringify: function(t) &#123;</span><br><span class="line">            var e = t.words;</span><br><span class="line">            t = t.sigBytes;</span><br><span class="line">            <span class="keyword">for</span> (var r = [], i = <span class="number">0</span>; i &lt; t; i++) &#123;</span><br><span class="line">                var n = e[i &gt;&gt;&gt; <span class="number">2</span>] &gt;&gt;&gt; <span class="number">24</span> - i % <span class="number">4</span> * <span class="number">8</span> &amp; <span class="number">255</span>;</span><br><span class="line">                r.push((n &gt;&gt;&gt; <span class="number">4</span>).toString(<span class="number">16</span>)), r.push((<span class="number">15</span> &amp; n).toString(<span class="number">16</span>));</span><br><span class="line">            &#125;</span><br><span class="line">            <span class="keyword">return</span> r.join(<span class="string">&quot;&quot;</span>);</span><br><span class="line">        &#125;,</span><br><span class="line">        parse: function(t) &#123;</span><br><span class="line">            <span class="keyword">for</span> (var e = t.length, r = [], i = <span class="number">0</span>; i &lt; e; i += <span class="number">2</span>) r[i &gt;&gt;&gt; <span class="number">3</span>] |= parseInt(t.substr(i, <span class="number">2</span>), <span class="number">16</span>) &lt;&lt; <span class="number">24</span> - i % <span class="number">8</span> * <span class="number">4</span>;</span><br><span class="line">            <span class="keyword">return</span> new o.init(r, e / <span class="number">2</span>);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;, f = c.Latin1 = &#123;</span><br><span class="line">        stringify: function(t) &#123;</span><br><span class="line">            var e = t.words;</span><br><span class="line">            t = t.sigBytes;</span><br><span class="line">            <span class="keyword">for</span> (var r = [], i = <span class="number">0</span>; i &lt; t; i++) r.push(String.fromCharCode(e[i &gt;&gt;&gt; <span class="number">2</span>] &gt;&gt;&gt; <span class="number">24</span> - i % <span class="number">4</span> * <span class="number">8</span> &amp; <span class="number">255</span>));</span><br><span class="line">            <span class="keyword">return</span> r.join(<span class="string">&quot;&quot;</span>);</span><br><span class="line">        &#125;,</span><br><span class="line">       </span><br><span class="line">        parse: function(t) &#123;</span><br><span class="line">           </span><br><span class="line">            <span class="keyword">for</span> (var e = t.length, r = [], i = <span class="number">0</span>; i &lt; e; i++) r[i &gt;&gt;&gt; <span class="number">2</span>] |= (<span class="number">255</span> &amp; t.charCodeAt(i)) &lt;&lt; <span class="number">24</span> - i % <span class="number">4</span> * <span class="number">8</span>;</span><br><span class="line">            <span class="keyword">return</span> new o.init(r, e);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;, h = c.Utf8 = &#123;</span><br><span class="line">        stringify: function(t) &#123;</span><br><span class="line">            try &#123;</span><br><span class="line">                <span class="keyword">return</span> decodeURIComponent(escape(f.stringify(t)));</span><br><span class="line">            &#125; catch (t) &#123;</span><br><span class="line">                throw Error(<span class="string">&quot;Malformed UTF-8 data&quot;</span>);</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;,.............</span><br><span class="line">        ................</span><br><span class="line">      ...................       </span><br></pre></td></tr></table></figure>
+
+<hr>
+<h1 id="三、代码分析"><a href="#三、代码分析" class="headerlink" title="三、代码分析"></a>三、代码分析</h1><p>在上面的两个js文件中通过简单的分析后，得出util.js文件主要是进行调用aes加密的，而aes.js文件是实现aes加密的过程。</p>
+<h2 id="1-分析加密调用及过程"><a href="#1-分析加密调用及过程" class="headerlink" title="1.分析加密调用及过程"></a>1.分析加密调用及过程</h2><p>在分析中，可以看到直接调用中 n 赋值给了iv，也就是aes的偏移参数值。了解过aes加密或者解密的同学们众所周知util.js文中的AES.encrypt(a,e,{…..}） 参数e的位置就是密钥参数位置，所以e是密钥。</p>
+<p>因此，我第一想到的是能不能在调用aes加密过程中把密钥“e”与“n”直接打印出来，结果如下图所示，出来的是一串列表数组形式的数据值。所以这也不是真正的key与iv值，通过了解应该某种函数解密转换得到的。<br><img src="/images/csdn/125186455/442713db25972061022fde7670c9d087.png" alt="在这里插入图片描述"></p>
+<p><img src="/images/csdn/125186455/c8af266650525e55e2ab053f44ec32f7.png" alt="在这里插入图片描述"></p>
+<h2 id="2-分析e（key），n（iv）生成的过程"><a href="#2-分析e（key），n（iv）生成的过程" class="headerlink" title="2. 分析e（key），n（iv）生成的过程"></a>2. 分析e（key），n（iv）生成的过程</h2><p>既然是通过某种函数解密转换得到的，那中间肯定会有明文的key与iv值出现过，只需要跟踪到没加密之前的明文就能知道了。</p>
+<p><img src="/images/csdn/125186455/88437dba0d0910c4fd6b3ef463416726.png" alt="在这里入图片描述">分析过程：</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br></pre></td><td class="code"><pre><span class="line"><span class="number">1.</span>在util.js文件的<span class="number">16</span>行中对e,n进行了赋值：</span><br><span class="line"></span><br><span class="line">var e = (r = require(t(<span class="number">350</span>)))[t(<span class="number">352</span>)].Utf8[t(<span class="number">359</span>)](t(<span class="number">354</span>) + t(<span class="number">351</span>)), n = r[t(<span class="number">352</span>)].Utf8.parse(t(<span class="number">354</span>) + t(<span class="number">351</span>));</span><br><span class="line"></span><br><span class="line"><span class="number">2.</span>其中的初始r数组值是：</span><br><span class="line">var r = [<span class="string">&quot;060708&quot;</span>, <span class="string">&quot;enc&quot;</span>, <span class="string">&quot;4gvWuDt&quot;</span>, <span class="string">&quot;0102030405&quot;</span>, <span class="string">&quot;5378064oDbRIP&quot;</span>, <span class="string">&quot;18034816mbibaH&quot;</span>, <span class="string">&quot;1362843FfkXtE&quot;</span>, <span class="string">&quot;432180CsAsqb&quot;</span>, <span class="string">&quot;parse&quot;</span>, <span class="string">&quot;456368SYwkrf&quot;</span>, <span class="string">&quot;1930445LzbczB&quot;</span>, <span class="string">&quot;6775076tiaYah&quot;</span>, <span class="string">&quot;./aes.js&quot;</span>];</span><br><span class="line"></span><br><span class="line"><span class="number">3.</span>在开头文件中：var r = require(<span class="string">&quot;./aes.js&quot;</span>), t = a;<span class="comment">//t=a；而a是一个函数</span></span><br><span class="line">function <span class="title function_">a</span><span class="params">(r, t)</span> &#123;</span><br><span class="line">    var e = s();</span><br><span class="line">    <span class="keyword">return</span> (a = function (r, t) &#123;</span><br><span class="line">        <span class="keyword">return</span> e[r -= <span class="number">349</span>];</span><br><span class="line">    &#125;)(r, t);</span><br><span class="line">&#125;</span><br><span class="line"><span class="number">4.</span>在e,n赋值生成之前还执行了这一段代码，调试分析过程发现是对原始数组r进行了多次的重新组合。</span><br><span class="line">最终得到新的组合</span><br><span class="line"><span class="comment">//新的组合：r=[&quot;6775076tiaYah&quot;,&quot;./aes.js&quot;,&quot;060708&quot;,&quot;enc&quot;,&quot;4gvWuDt&quot;,&quot;0102030405&quot;,&quot;5378064oDbRIP&quot;,&quot;18034816mbibaH&quot;,&quot;1362843FfkXtE&quot;,&quot;432180CsAsqb&quot;,&quot;parse&quot;,&quot;456368SYwkrf&quot;,&quot;1930445LzbczB&quot;,]</span></span><br><span class="line">!function (r, t) &#123;</span><br><span class="line">   </span><br><span class="line">    <span class="keyword">for</span> (var e = a, n = s(); ;) try &#123; <span class="comment">//进行多次循环组合s()的r数组，得到新的组合r =[&quot;6775076tiaYah&quot;,&quot;./aes.js&quot;,&quot;060708&quot;,&quot;enc&quot;,&quot;4gvWuDt&quot;,&quot;0102030405&quot;,&quot;5378064oDbRIP&quot;,&quot;18034816mbibaH&quot;,&quot;1362843FfkXtE&quot;,&quot;432180CsAsqb&quot;,&quot;parse&quot;,&quot;456368SYwkrf&quot;,&quot;1930445LzbczB&quot;,]</span></span><br><span class="line">        <span class="keyword">if</span> (<span class="number">484953</span> === -parseInt(e(<span class="number">358</span>)) / <span class="number">1</span> + -parseInt(e(<span class="number">353</span>)) / <span class="number">2</span> * (parseInt(e(<span class="number">357</span>)) / <span class="number">3</span>) + -parseInt(e(<span class="number">360</span>)) / <span class="number">4</span> + -parseInt(e(<span class="number">361</span>)) / <span class="number">5</span> + -parseInt(e(<span class="number">355</span>)) / <span class="number">6</span> + parseInt(e(<span class="number">349</span>)) / <span class="number">7</span> + parseInt(e(<span class="number">356</span>)) / <span class="number">8</span>) <span class="keyword">break</span>;</span><br><span class="line">        n.push(n.shift());</span><br><span class="line">    &#125; catch (r) &#123;</span><br><span class="line">        n.push(n.shift());</span><br><span class="line">    &#125;</span><br><span class="line">&#125;();</span><br><span class="line"></span><br><span class="line"><span class="number">5.</span>这里赋值得到未加密的e,n值, <span class="string">&quot;0102030405060708&quot;</span> 作为参数值 执行require(<span class="string">&quot;./aes.js&quot;</span>).enc.Utf8.parse() 函数进行了转换。</span><br><span class="line">所以到这一步很明显了，<span class="string">&quot;0102030405060708&quot;</span> 就是明文key与iv值</span><br><span class="line"><span class="comment">//e = (r=require(./aes.js))[enc].Utf8[parse](&#x27;0102030405&#x27; + &#x27;060708&#x27;), r=require(&quot;./aes.js&quot;).enc.Utf8.parse(&#x27;0102030405060708&#x27;)</span></span><br><span class="line">var e = (r = require(t(<span class="number">350</span>)))[t(<span class="number">352</span>)].Utf8[t(<span class="number">359</span>)](t(<span class="number">354</span>) + t(<span class="number">351</span>)), n = r[t(<span class="number">352</span>)].Utf8.parse(t(<span class="number">354</span>) + t(<span class="number">351</span>));</span><br></pre></td></tr></table></figure>
+<p><img src="/images/csdn/125186455/359586923dd8ee7bcb1fc33e86a431b3.png" alt="在这里插入图片描述">到此结束</p>
+<h1 id="总结"><a href="#总结" class="headerlink" title="总结"></a>总结</h1><p>在分析过程中，我们可以根据要观察的变量或者值，一步一步的跟随变量生成之前在代码执行中进行了那些操作，便可很快的得到我们想要的信息</p>
+
+    </div>
+  </div>
+  
+    <div class="copy-right">
+      <div class="markdown-body">
+        <blockquote>
+        
+        
+          本文作者 : 隐形卟 <br/>
+        
+        原文链接 : <a href="">https://k1y2lik.github.io/2022/06/08/%E8%AE%B0%E4%B8%80%E6%AC%A1js%E6%96%87%E4%BB%B6AES%E5%8A%A0%E5%AF%86%E7%9A%84key%E4%B8%8Eiv%E9%80%86%E5%90%91%E5%88%86%E6%9E%90/</a><br>
+        版权声明 : 本博客所有文章仅用于学习，禁止用来进行一切非法用途！
+        </blockquote>
+      </div>
+    </div>
+  
+  
+  
+    <div class="social-share"
+  style="margin-top: -2rem"
+  data-wechat-qrcode-title="<p>微信扫一扫</p>"
+  data-wechat-qrcode-helper="<p>微信右上角, 扫一扫分享</p>"
+   data-sites="qzone, qq, weibo, wechat, douban, google, facebook, twitter" 
+  
+>
+  <span style="color: #6b7487; font-size: 1.4rem;">分享到: </span>
+</div>
+<script src="https://cdn.bootcss.com/social-share.js/1.0.16/js/social-share.min.js" async>
+  
+
+  
+
+  <div class="article-footer">
+    <div class="article-meta pull-left">
+      <span>
+        
+          <i class="iconfont icon-06tags"></i>标签: 
+          
+          <span class="span--tag">
+            <a href="/tags/%E5%8A%A0%E8%A7%A3%E5%AF%86/">
+              #加解密
+            </a>
+          </span>
+          
+        
+      </span>
+    </div>
+    <div class="article-meta pull-right">
+    </div>
+  </div>
+</div>
+
+
+  <aside id="sidebar">
+    <p id="sidebar-header"></p>
+    <ol id="sidebar-toc"></ol>
+  </aside>
+  <script async>setTimeout(generateToc, 10);</script>
+
+
+  <nav class="post-navigation">
+    
+      <div class="nav-pre">
+        <i class="iconfont icon-prev"></i>
+        上一篇:
+        <a href="/2022/06/05/php%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1%E5%AD%A6%E4%B9%A0-baijiacms%20v4/" target="_self">php代码审计学习-baijiacms v4</a>
+      </div>
+    
+    
+      <div class="nav-next">
+        下一篇:
+        <a href="/2022/06/22/sql%E6%B3%A8%E5%85%A5%E5%86%99shell/" target="_self">常见数据库sql注入写shell</a>
+        <i class="iconfont icon-next"></i>
+      </div>
+    
+  </nav>
+
+  
+    <a href="#comment" class="comment-anchor"></a>
+<div class="comment-title"><i class="iconfont icon-footprint"></i> 留下足迹 <i class="iconfont icon-footprint"></i></div>
+<div id="vcomments"></div>
+
+<script defer>
+  if( true ) {
+    let path = getRealPath()
+    new Valine({
+      el: "#vcomments",
+      appId: "",
+      appKey: "",
+      notify: false,
+      verify: false,
+      avatar: "robohash",
+      placeholder: "正确填写邮箱, 才能及时收到回复哦♪(^∇^*)",
+      path
+    });
+  }
+</script>
+   
+
+  
+    <script defer>
+const valineAPI = (() => {
+  try {
+    AV.init("", "");
+  } catch(error) {}
+  const isExist = (identity) => {
+    identity = identity || getRealPath();
+    let query = new AV.Query('Timer');
+    return new Promise((resolve, reject) => {
+      query.equalTo("identity", identity);
+      query.find().then(results => {
+        resolve(results.length > 0);
+      }, error => reject(error));
+    })
+  }
+
+  const _get = (identity) => {
+    let query = null;
+    if(identity && identity instanceof Array){
+      let querys = [];
+      for(let i = 0; i < identity.length; ++i) {
+        querys[i] = new AV.Query('Timer');
+        querys[i].equalTo('identity', identity[i]);
+      }
+      query = AV.Query.or.apply(null ,querys);
+    } else {
+      identity = identity || getRealPath();
+      query = new AV.Query("Timer");
+      query.equalTo("identity", identity);
+    }
+
+    return new Promise((resolve, reject) => {
+      query.find()
+      .then(results => resolve(results))
+      .catch(error => reject(error))
+    })
+  }
+
+  const create = (identity) => {
+    identity = identity || getRealPath();
+    return new Promise((resolve, reject) => {
+      let Todo = AV.Object.extend('Timer');
+      let todo = new Todo();
+      todo.set("times", 1);
+      todo.set("identity", identity);
+      todo.save().then(res => resolve(true), error => reject(error));
+    })
+  }
+
+  const update = (identity) => {
+    identity = identity || getRealPath();
+    return new Promise((resolve, reject) => {
+      let query = new AV.Query('Timer');
+      query.equalTo("identity", identity);
+      query.find().then(todos => {
+        todos.forEach(todo => {
+          todo.set("times", todo.attributes.times + 1);
+        });
+        return AV.Object.saveAll(todos);
+      }).then(todos => resolve(true), error => reject(error));
+    })
+  }
+
+  return {
+    isExist,
+    _get,
+    update,
+    create
+  }
+})()
+
+const calcAndWriteTimes = () => {
+  let isPost = true;
+
+  let timerAllDOM = document.querySelectorAll(".article-timer");
+
+  if(isPost) {
+    let identity = timerAllDOM[0].getAttribute("data-identity");
+    valineAPI.isExist(identity)
+    .then(exist => {
+      if(exist) {
+        return valineAPI.update(identity);
+      }
+      return new Promise(resolve => resolve(true));
+    })
+    .then( succuess => valineAPI._get(identity))
+    .then( result => timerAllDOM[0].innerText = result[0].attributes.times)
+    .catch(error => console.log(error.message))
+    return ;
+  }
+
+  let timerDOMCache = {};
+
+  for(let timerDOM of timerAllDOM) {
+    let identity = timerDOM.getAttribute("data-identity");
+    if(timerDOMCache.hasOwnProperty(identity)){
+      timerDOMCache[identity].dom.push(timerDOM);
+    }else{
+      timerDOMCache[identity] = {
+        dom: [timerDOM],
+        times: undefined
+      };
+    }
+  }
+
+  let identities = Object.keys(timerDOMCache);
+  valineAPI._get(identities).then(results => {
+    for(let result of results) {
+      let {identity, times} = result.attributes;
+      timerDOMCache[identity].times = times;
+      timerDOMCache[identity].dom.map(item => item.innerText = times);
+    }
+    for(let identity of identities) {
+      if(timerDOMCache[identity].times){
+        continue;
+      }
+      timerDOMCache[identity].dom.map(item => item.innerText = 1);
+      valineAPI.create(identity);
+    }
+  }).catch(error => console.log(error.message))
+}
+
+if(true){
+  calcAndWriteTimes();
+}
+</script>
+   
+
+</div>
+
+
+      <footer>
+  <p class="site-info">
+    博客已萌萌哒运行<span id="time-to-now"></span><span class="my-face">(●'◡'●)ﾉ♥</span>
+    <br>
+    
+    <br>
+    
+  </p>
+</footer>
+
+
+
+<script>
+const timeToNowDOM = document.querySelector("#time-to-now");
+const startTimestamp = new Date(2020, 7, 10).getTime();
+
+const updateTimeStr = () => {
+  let offset = parseInt(
+      (new Date().getTime() - startTimestamp) / 1000,
+      10
+    ),
+    day = Math.floor(offset / 86400),
+    hour = Math.floor((offset % 86400) / 3600),
+    minute = Math.floor(((offset % 86400) % 3600) / 60),
+    second = Math.floor(((offset % 86400) % 3600) % 60);
+  timeToNowDOM.innerHTML =
+    day + "天" + hour + "小时" + minute + "分钟" + second + "秒";
+  setTimeout(updateTimeStr, 500);
+}
+
+setTimeout(updateTimeStr, 500);
+</script>
+
+
+      <div class="back-to-top hidden">
+  <span>
+    <i class="iconfont icon-60"></i><span></span>%
+  </span>
+</div>
+
+<script>
+const updateIconToTop = percent => {
+  let dom = document.querySelector(".back-to-top span span");
+  dom.innerText = percent;
+  if(percent < 1) {
+    document.querySelector(".back-to-top").className = "back-to-top hidden";
+  } else {
+    document.querySelector(".back-to-top").className = "back-to-top";
+  }
+}
+
+const handleScoll = () => {
+  let isRunning = false;
+  return () => {
+    if (isRunning) return;
+    isRunning = true;
+    window.requestAnimationFrame(timestamp => {
+      let scrollTop =
+          document.documentElement.scrollTop || document.body.scrollTop,
+        scrollHeight =
+          document.documentElement.scrollHeight ||
+          document.body.scrollHeight,
+        clientHeight =
+          document.documentElement.clientHeight ||
+          document.body.clientHeight;
+      isRunning = false;
+      if (scrollTop <= 1) {
+        updateIconToTop(0);
+        return;
+      }
+      if (scrollTop + clientHeight >= scrollHeight) {
+        updateIconToTop(100);
+      } else {
+        updateIconToTop(parseInt(
+          100 * scrollTop / (scrollHeight - clientHeight),
+          10
+        ));
+      }
+    });
+  };
+}
+
+const backToTop = () => {
+  let scrollTop =
+      document.documentElement.scrollTop || document.body.scrollTop,
+    delay = 10,
+    time = 200;
+  if (scrollTop <= 20) {
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    return;
+  }
+  let step = Math.ceil(scrollTop * delay / time);
+  let timer = setInterval(() => {
+    scrollTop =
+      document.documentElement.scrollTop || document.body.scrollTop;
+    if (scrollTop - step <= 0) {
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      clearInterval(timer);
+    } else {
+      document.documentElement.scrollTop = scrollTop - step;
+      document.body.scrollTop = scrollTop - step;
+    }
+  }, delay);
+}
+
+document.addEventListener("scroll", handleScoll(), false);
+
+document.querySelector(".back-to-top").addEventListener("click", backToTop, false);
+
+</script>
+
+    </div>
+
+    
+      <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML" async></script>
+<script>
+  (() => {
+    const mathjaxConfig = {
+      showProcessingMessages: false, //关闭js加载过程信息
+      messageStyle: "none", //不显示信息
+      jax: ["input/TeX", "output/HTML-CSS"],
+      tex2jax: {
+        inlineMath: [["$", "$"], ["\\(", "\\)"]], //行内公式选择符
+        displayMath: [["$$", "$$"], ["\\[", "\\]"]], //段内公式选择符
+        skipTags: ["script", "noscript", "style", "textarea", "pre", "code", "a"] //避开某些标签
+      },
+      "HTML-CSS": {
+        availableFonts: ["STIX", "TeX"], //可选字体
+        showMathMenu: false //关闭右击菜单显示
+      }
+    }
+
+    let mathjaxInterval = setInterval(() => {
+      if(!window.MathJax){
+        return;
+      }
+      window.MathJax.Hub.Config(mathjaxConfig)
+      window.MathJax.Hub.Queue(["Typeset", MathJax.Hub, document.getElementById('app')])
+
+      clearInterval(mathjaxInterval)
+    }, 10)    
+  })()
+</script>
+    
+
+    <script src="https://cdn.bootcss.com/fancybox/3.5.2/jquery.fancybox.min.js" async></script>
+<script async>
+  let fancyTimer = setInterval(function(){
+    if(!window.$){
+      return;
+    }
+    $(document).ready(function() {
+      $(".post img").each(function () {
+        if($(this).parent().get(0).tagName.toLowerCase() === "a") {
+          return;
+        }
+        // $(this).attr("data-fancybox", "gallery"); // if you add 'data-fancybox', img will display after showed
+        var element = document.createElement("a");
+        $(element).attr("data-fancybox", "gallery");
+        $(element).attr("href", $(this).attr("src"));
+        $(this).wrap(element);
+      });
+      
+      clearInterval(fancyTimer);
+    });
+  }, 10);
+</script>
+
+    
+  </body>
+
+</html>
