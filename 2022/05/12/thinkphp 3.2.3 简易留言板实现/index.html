@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+  
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="董沅鑫, yuanxin.me@gmail.com" />
+  
+  
+  
+  <title>thinkphp 3.2.3 简易留言板实现 | 隐形卟</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  
+    <meta name="keywords" content="编程笔记,PHP,PHP,thinkphp," />
+  
+
+  <script>
+    console.log('\n%c Hexo-theme-bmw v4.0 ' + '%c 🎉 https://github.com/dongyuanxin/theme-bmw 🎉\n' + '\n%c View demo online ' + '%c 🔍 https://godbmw.com/ 🔍  \n' , 'color: #fadfa3; background: #030307; padding:3px 0;', '', 'color: #fadfa3; background: #030307; padding:3px 0;', '');
+  </script>
+
+  
+    <meta name="description" content="日常随笔">
+  
+
+  
+
+  
+    <link rel="icon" href="/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/images/touch-icon.png">
+  
+
+  <link href="https://cdn.bootcss.com/fancybox/3.5.2/jquery.fancybox.min.css" rel="stylesheet">
+  
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/icon/iconfont.css">
+<link rel="stylesheet" href="/css/github-markdown.css">
+<link rel="stylesheet" href="/css/highlight.css">
+
+
+  
+<script src="/js/util.js"></script>
+<script src="/js/valine.min.js"></script>
+
+
+  
+
+  
+    <link href="https://cdn.bootcss.com/aplayer/1.10.1/APlayer.min.css" rel="stylesheet">
+    <script src="https://cdn.bootcss.com/aplayer/1.10.1/APlayer.min.js" async></script>
+  
+
+  
+    <link href="https://cdn.bootcss.com/social-share.js/1.0.16/css/share.min.css" rel="stylesheet">
+  
+  
+  <script src="//cdn.bootcss.com/jquery/3.3.1/jquery.min.js" async></script>
+  
+  
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+  <body>
+
+    
+
+    <div id="app">
+
+      <div class="header-wrap">
+  <header>
+    <div class="site-brand">
+      <div class="site-title">
+        <a href="/">日常随笔，谁家正经人谁做笔记啊 ！！！</a>
+      </div>
+    </div>
+    <nav class="site-navigation">
+      <ul class="nav-menu">
+      
+        <li class="nav-item" data-path="/">
+          
+            <a 
+              href="/"
+              target="_self"
+            >
+              主页
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/archives/">
+          
+            <a 
+              href="/archives/"
+              target="_self"
+            >
+              归档
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/categories/">
+          
+            <a 
+              href="/categories/"
+              target="_self"
+            >
+              分类
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/tags/">
+          
+            <a 
+              href="/tags/"
+              target="_self"
+            >
+              标签
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/friends/">
+          
+            <a 
+              href="/friends/"
+              target="_self"
+            >
+              友链
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/about/">
+          
+            <a 
+              href="/about/"
+              target="_self"
+            >
+              关于
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="">
+          
+            <a href="javascript:void(0);" v-else>抓到我</a>
+            <ul class="nav-menu--dropdown">
+              
+                <li>
+                  <a 
+                    href="#" 
+                    target="_blank"
+                  >
+                    Github
+                  </a>
+                </li>
+              
+                <li>
+                  <a 
+                    href="#" 
+                    target="_blank"
+                  >
+                    知乎
+                  </a>
+                </li>
+              
+            </ul>
+          
+        </li>
+      
+      </ul>
+    </nav>
+    <i class="iconfont icon-menu"></i>
+  </header>
+</div>
+
+<script>
+  let links = document.querySelectorAll('.nav-item');
+  for(let link of links){
+    let childrenLink = link.querySelector('ul');
+    link.addEventListener('mouseenter', () => {
+      if(childrenLink) {
+        childrenLink.className = "nav-menu--dropdown active";
+      }
+    })
+    link.addEventListener('mouseleave', () => {
+      if(childrenLink) {
+        childrenLink.className = "nav-menu--dropdown";
+      }
+    })
+  }
+  let rootRealPath = getRealPath(window.location.pathname, true);
+  for(let link of links) {
+    let linkPath = link.getAttribute("data-path");
+    if(linkPath && getRealPath(linkPath, true) === rootRealPath) {
+      link.className = "nav-item hover";
+    }
+  }
+
+  let iconMenu = document.querySelector("i.iconfont.icon-menu"),
+    iconMenuClicked = false;
+  let navDOM = document.querySelector("nav.site-navigation");
+  iconMenu.addEventListener("click", () => {
+    iconMenuClicked 
+      ? navDOM.className = "site-navigation active"
+      : navDOM.className = "site-navigation";
+    iconMenuClicked = !iconMenuClicked;
+  })
+</script>
+
+      
+
+
+
+
+
+
+
+
+<div class="container post-index">
+
+  
+
+<div class="post">
+  <h1 class="article-title">
+    <span>thinkphp 3.2.3 简易留言板实现</span>
+  </h1>
+  <div class="article-top-meta">
+    <span>
+      发布 : 
+      2022-05-12
+    </span>
+    
+      <span>
+        分类 : 
+          <a href="/categories/%E7%BC%96%E7%A8%8B%E7%AC%94%E8%AE%B0/">
+            编程笔记
+          </a>
+      </span>
+    
+    
+      <span>
+        浏览 : <span class="article-timer" data-identity="thinkphp 3.2.3 简易留言板实现"></span>
+      </span>
+    
+  </div>
+
+  
+
+  <div class="article-content">
+    <div class="markdown-body">
+      <h3 id="thinkphp-3-2-3-简易留言板实现1环境"><a href="#thinkphp-3-2-3-简易留言板实现1环境" class="headerlink" title="thinkphp 3.2.3 简易留言板实现1环境"></a>thinkphp 3.2.3 简易留言板实现1环境</h3><p>环境配置：php5.4+mysql5.5+phpstore<br>文件目录结构：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">解压源码后得到这几个文件</span><br><span class="line">www  WEB部署目录（或者子目录）</span><br><span class="line">├─index.php       入口文件</span><br><span class="line">├─README.md       README文件</span><br><span class="line">├─Application     应用目录</span><br><span class="line">├─Public          资源文件目录</span><br><span class="line">└─ThinkPHP        框架目录</span><br><span class="line"></span><br><span class="line">其中Application应用目录是空的，index.php入口文件定义了应用目录文件及位置。在首次访问首页时就会自动生成应用目录，应用目录名称可以在入口文件自定义修改</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/098/image-20220511213658000.jpg" alt="image-20220511213658000"></p>
+<p>App应用目录结构</p>
+<p><img src="/images/notes/098/image-20220511213658001.jpg" alt="image-20220511213658001"></p>
+<p>ThinkPHP 目录结构：</p>
+<p><img src="/images/notes/098/image-20220511213658002.png" alt="image-20220511213658002"></p>
+<p>路由访问：<br>如：（控制器命名规则 控制器名称+Controller.class.php）,想要执行Index控制器的test方法</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">访问</span><br><span class="line">方式一：http://127.0.0.1:443/index.php/Home/Index/test   </span><br><span class="line">方式二：http://127.0.0.1:443/index.php?r=Home&amp;c=Index&amp;a=test</span><br><span class="line">        </span><br><span class="line">Home 是目录，Index是控制器，test是方法</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/098/image-20220511213658003.jpg" alt="image-20220511213658003"></p>
+<p>Thinkphp 3 .2.3 常用函数：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">C：获取和设置配置参数 ,支持批量定义，其全局配置文件时在应用目录中的/Conf/config.php</span><br><span class="line">使用案例：$a=C(&#x27;a&#x27;);</span><br><span class="line"></span><br><span class="line">I：获取输入参数 ,支持过滤和默认值,其I函数可以获取包括$_GET,$_POST,$REQUEST 等方式的值，过滤函数htmlspecialchars，防xss（没有过滤sql注入&#x27;）</span><br></pre></td></tr></table></figure>
+
+<p>如图：</p>
+<p><img src="/images/notes/098/image-20220511213658004.jpg" alt="image-20220511213658004"></p>
+<p><img src="/images/notes/098/image-20220511213658005.png" alt="image-20220511213658005"></p>
+<h3 id="thinkphp-3-2-3-简易留言板实现2"><a href="#thinkphp-3-2-3-简易留言板实现2" class="headerlink" title="thinkphp 3.2.3 简易留言板实现2"></a>thinkphp 3.2.3 简易留言板实现2</h3><p>在View 视图层创建对应IndexController的Index文件夹视图<br>thinkPHP是一个MVC框架类型的CMS：<br>创建简易留言板视图统一头文件：head.html,后续每个部分响应引用header 文件<br>在<a>标签中的href属性值，可以使用U函数来引用本地的控制器方法，用法：{:U(‘&#x2F;目录&#x2F;控制器&#x2F;方法’)}</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">&lt;!DOCTYPE html&gt;</span><br><span class="line">&lt;html lang=&quot;en&quot;&gt;</span><br><span class="line">&lt;head&gt;</span><br><span class="line">    &lt;meta http-equiv=&quot;Content-Type&quot; content=&quot;text/html&quot;; charset=&quot;UTF-8&quot;&gt;</span><br><span class="line">    &lt;title&gt;简易留言板&lt;/title&gt;</span><br><span class="line">    &lt;meta content=&quot;简易，留言板，thinkphp,入门&quot; name=&quot;keywords&quot;&gt;</span><br><span class="line">&lt;/head&gt;</span><br><span class="line">&lt;body&gt;</span><br><span class="line">&lt;div id=&quot;head&quot;&gt;</span><br><span class="line">    &lt;div class=&quot;logo&quot;&gt;&lt;a href=&quot;#&quot;&gt;留言板&lt;/a&gt;&lt;/div&gt;</span><br><span class="line">    &lt;div class=&quot;headerlink&quot;&gt;</span><br><span class="line">        &lt;a href=&quot;/&quot;&gt;首页&lt;/a&gt;</span><br><span class="line">        &lt;a href=&quot;&#123;:U(&#x27;Home/Index/pub&#x27;)&#125;&quot;&gt;发布留言&lt;/a&gt;</span><br><span class="line">        &lt;a href=&quot;&#123;:U(&#x27;Home/Index/manage&#x27;)&#125;&quot;&gt;管理留言&lt;/a&gt;</span><br><span class="line">    &lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line">&lt;/body&gt;</span><br></pre></td></tr></table></figure>
+
+<p>index.html 默认页代码：</p>
+<p><img src="/images/notes/098/image-20220512233548000.jpg" alt="image-20220512233548000"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line">&lt;!DOCTYPE html&gt;</span><br><span class="line">&lt;include file=&quot;comment/head&quot; /&gt;</span><br><span class="line">&lt;html&gt;</span><br><span class="line"></span><br><span class="line">&lt;body style=&quot;overflow-y:hidden&quot;&gt;</span><br><span class="line">&lt;div id=&quot;bloading&quot; style=&quot;display: none;&quot;&gt;&lt;/div&gt;</span><br><span class="line">&lt;div id=&quot;body&quot; style=&quot;&quot;&gt;</span><br><span class="line">    &lt;table width=&quot;100%&quot; height=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot;&gt;</span><br><span class="line"></span><br><span class="line">            &lt;tbody&gt;</span><br><span class="line">            &lt;tr&gt;</span><br><span class="line">                &lt;th style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;ip&lt;/th&gt;</span><br><span class="line">                &lt;th style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;标题&lt;/th&gt;</span><br><span class="line">                &lt;th style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;留言内容&lt;/th&gt;</span><br><span class="line">                &lt;th style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;时间&lt;/th&gt;</span><br><span class="line">            &lt;/tr&gt;</span><br><span class="line">            &lt;foreach name=&quot;list&quot; item=&quot;vo&quot;&gt;</span><br><span class="line">                &lt;tr&gt;</span><br><span class="line">                    &lt;td style=&quot;background-color: rgb(255, 255, 255);&quot; align=&quot;center&quot;&gt; &#123;$vo.ip&#125;&lt;/td&gt;</span><br><span class="line">                    &lt;td style=&quot;background-color: rgb(255, 255, 255);&quot; align=&quot;center&quot;&gt;&#123;$vo.title&#125;&lt;/td&gt;</span><br><span class="line">                    &lt;td style=&quot;background-color: rgb(255, 255, 255);&quot; align=&quot;center&quot;&gt; &#123;$vo.context&#125;&lt;/td&gt;</span><br><span class="line">                    &lt;td style=&quot;background-color: rgb(255, 255, 255);&quot; align=&quot;center&quot;&gt;&#123;$vo.time&#125;&lt;/td&gt;</span><br><span class="line">                &lt;/tr&gt;</span><br><span class="line">            &lt;/foreach&gt;</span><br><span class="line">            &lt;tr&gt;</span><br><span class="line">                &lt;td&gt;&lt;div &gt;&#123;$page&#125;&lt;/div&gt;&lt;/td&gt;</span><br><span class="line">            &lt;/tr&gt;</span><br><span class="line">            &lt;/tbody&gt;</span><br><span class="line">    &lt;/table&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line"></span><br><span class="line">&lt;/body&gt;</span><br><span class="line">&lt;/html&gt;</span><br></pre></td></tr></table></figure>
+
+<p>IndexController.class.php 控制器index方法代码：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">public function index()&#123;</span><br><span class="line">        $limit=C(&#x27;Page_count&#x27;);//一页显示数</span><br><span class="line">        $lyb = M(&#x27;lyb&#x27;); //实例化数据库对象，lyb 表名</span><br><span class="line">        $count= $lyb-&gt;count();// 查询满足要求的总记录数</span><br><span class="line">        $Page = new \Think\Page($count,$limit);// 实例化分页类 传入总记录数和每页显示的记录数(25)</span><br><span class="line">        $show = $Page-&gt;show();// 分页显示输出// 进行分页数据查询 注意limit方法的参数要使用Page类的属性</span><br><span class="line">        $list = $lyb-&gt;order(&#x27;id desc&#x27;)-&gt;limit($Page-&gt;firstRow.&#x27;,&#x27;.$Page-&gt;listRows)-&gt;select();//进行数据查询，$list 在index.html中的值</span><br><span class="line">        $this-&gt;assign(&#x27;list&#x27;,$list);// 赋值给对应的视图模块数据集</span><br><span class="line">        $this-&gt;assign(&#x27;page&#x27;,$show);// 赋值分页输出</span><br><span class="line">        $this-&gt;display(); // 输出模板</span><br><span class="line">    &#125;</span><br></pre></td></tr></table></figure>
+
+<p>最终效果：</p>
+<p><img src="/images/notes/098/image-20220512233548001.png" alt="image-20220512233548001"></p>
+<p>pub.html 发布页面代码：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br></pre></td><td class="code"><pre><span class="line">&lt;!DOCTYPE html&gt;</span><br><span class="line">&lt;include file=&quot;comment/head&quot; /&gt;</span><br><span class="line">&lt;html lang=&quot;en&quot;&gt;</span><br><span class="line">&lt;head&gt;</span><br><span class="line">    &lt;meta charset=&quot;UTF-8&quot;&gt;</span><br><span class="line">    &lt;title&gt;Title&lt;/title&gt;</span><br><span class="line">&lt;/head&gt;</span><br><span class="line">&lt;body&gt;</span><br><span class="line">&lt;div margin=&quot;0&quot;&gt;</span><br><span class="line">    &lt;div &gt;</span><br><span class="line">        &lt;form method=&quot;post&quot;  action=&quot;&#123;:U(&#x27;Home/Index/pub&#x27;)&#125;&quot;&gt;</span><br><span class="line">            &lt;div class=&quot;form-group&quot;&gt;</span><br><span class="line">                &lt;table&gt;</span><br><span class="line">                    &lt;tbody&gt;</span><br><span class="line">                        &lt;tr&gt;</span><br><span class="line">                            &lt;td&gt;留言ip</span><br><span class="line">                                &lt;input type=&quot;text&quot;  name=&quot;ip&quot;  value=&#123;$ip&#125; readonly=&quot;true&quot; /&gt;</span><br><span class="line">                            &lt;/td&gt;</span><br><span class="line">                        &lt;/tr&gt;</span><br><span class="line">                        &lt;tr&gt;</span><br><span class="line">                            &lt;td&gt;标题</span><br><span class="line">                                &lt;input type=&quot;text&quot;  name=&quot;title&quot;  value=&quot;&quot;/&gt;</span><br><span class="line">                            &lt;/td&gt;</span><br><span class="line">                        &lt;/tr&gt;</span><br><span class="line">                        &lt;tr&gt;</span><br><span class="line">                            &lt;td&gt;留言内容</span><br><span class="line">                                &lt;div&gt;</span><br><span class="line">                                    &lt;textarea type=&quot;text&quot;  style=&quot;width: 332px; height: 96px;&quot; name=&quot;context&quot;  value=&quot;&quot;&gt;&lt;/textarea&gt;</span><br><span class="line">                                &lt;/div&gt;</span><br><span class="line">                            &lt;/td&gt;</span><br><span class="line"></span><br><span class="line">                        &lt;/tr&gt;</span><br><span class="line">                    &lt;/tbody&gt;</span><br><span class="line"></span><br><span class="line">                &lt;/table&gt;</span><br><span class="line"></span><br><span class="line">            &lt;/div&gt;</span><br><span class="line"></span><br><span class="line">            &lt;input type=&quot;submit&quot; class=&quot;button bg-blue float-right&quot; name=&quot;submit1&quot; value=&quot;提交&quot;&gt;</span><br><span class="line">            &lt;/form&gt;</span><br><span class="line">    &lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line">&lt;/body&gt;</span><br><span class="line">&lt;/html&gt;</span><br></pre></td></tr></table></figure>
+
+<p>IndexController.class.php 控制器pub方法代码：$this-&gt;assign 方法传递值给’ip’,而pub方法对应的pub.html中可以使用{$ip} 获取pub方法传过来的值</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line">//发布留言</span><br><span class="line">    public function pub()&#123;</span><br><span class="line">        //调用指定的view 视图</span><br><span class="line">        $ip=get_client_ip();//获取客户端ip</span><br><span class="line">        $time1=date(&#x27;Y-m-d H:i:s&#x27;, time());//获取发布时间</span><br><span class="line">        $submit1=I(&quot;submit1&quot;);//内置I函数获取submit1提交按钮值</span><br><span class="line">        if (!empty($submit1))&#123;</span><br><span class="line">            //构造客户端留言数据</span><br><span class="line">            $data=array(</span><br><span class="line">                &#x27;ip&#x27;=&gt;$ip,</span><br><span class="line">                &#x27;title&#x27;=&gt;I(&quot;title&quot;),</span><br><span class="line">                &#x27;context&#x27;=&gt;I(&quot;context&quot;),</span><br><span class="line">                &#x27;time&#x27;=&gt;$time1</span><br><span class="line">            );</span><br><span class="line">            $commot=M(&#x27;lyb&#x27;);</span><br><span class="line">            $result=$commot-&gt;add($data);//添加数据到数据库</span><br><span class="line">            $result&gt;0?$this-&gt;success(&quot;留言成功!&quot;,U(&#x27;Home/Index/index&#x27;),1):$this-&gt;error(&quot;留言失败！&quot;);</span><br><span class="line">        &#125;else&#123;</span><br><span class="line">            $this-&gt;assign(&#x27;ip&#x27;,$ip);</span><br><span class="line">            $this-&gt;assign(&#x27;title&#x27;,&quot;11111&quot;);</span><br><span class="line">            $this-&gt;display();</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br></pre></td></tr></table></figure>
+
+<p>页面效果</p>
+<p><img src="/images/notes/098/image-20220512233548002.png" alt="image-20220512233548002"></p>
+<p>manage.html 视图页面代码：<br>$Think 是thinkPHP中的一个环境变量，通过$Think可以引用到设置好的系统变量SITE_URL 是在入口文件index.html中定义的变量</p>
+<p><img src="/images/notes/098/image-20220512233548003.jpg" alt="image-20220512233548003"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br></pre></td><td class="code"><pre><span class="line">&lt;!DOCTYPE html&gt;</span><br><span class="line">&lt;include file=&quot;comment/head&quot; /&gt;</span><br><span class="line">&lt;html&gt;</span><br><span class="line">&lt;body style=&quot;overflow-y:hidden&quot;&gt;</span><br><span class="line">&lt;div id=&quot;bloading&quot; style=&quot;display: none;&quot;&gt;&lt;/div&gt;</span><br><span class="line">&lt;div id=&quot;body&quot; style=&quot;&quot;&gt;</span><br><span class="line">    &lt;table width=&quot;100%&quot; height=&quot;100%&quot; cellspacing=&quot;0&quot; cellpadding=&quot;0&quot;&gt;</span><br><span class="line">            &lt;tbody&gt;</span><br><span class="line">            &lt;tr&gt;</span><br><span class="line">                &lt;th style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;ip&lt;/th&gt;</span><br><span class="line">                &lt;th style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;标题&lt;/th&gt;</span><br><span class="line">                &lt;th style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;留言内容&lt;/th&gt;</span><br><span class="line">                &lt;th style=&quot;background-color: rgb(255, 255, 255);&quot;&gt;时间&lt;/th&gt;</span><br><span class="line">            &lt;/tr&gt;</span><br><span class="line">            &lt;foreach name=&quot;list&quot; item=&quot;vo&quot;&gt;</span><br><span class="line">                &lt;tr&gt;</span><br><span class="line">                    &lt;td style=&quot;background-color: rgb(255, 255, 255);&quot; align=&quot;center&quot;&gt; &#123;$vo.ip&#125;&lt;/td&gt;</span><br><span class="line">                    &lt;td style=&quot;background-color: rgb(255, 255, 255);&quot; align=&quot;center&quot;&gt;&#123;$vo.title&#125;&lt;/td&gt;</span><br><span class="line">                    &lt;td style=&quot;background-color: rgb(255, 255, 255);&quot; align=&quot;center&quot;&gt; &#123;$vo.context&#125;&lt;/td&gt;</span><br><span class="line">                    &lt;td style=&quot;background-color: rgb(255, 255, 255);&quot; align=&quot;center&quot;&gt;&#123;$vo.time&#125;&lt;/td&gt;</span><br><span class="line">                    &lt;td&gt;</span><br><span class="line">                        &lt;a href=&quot;&#123;$Think.SITE_URL&#125;/Home/Index/edit?id=&#123;$vo.id&#125;&quot;&gt;编辑&lt;/a&gt;</span><br><span class="line">                        &lt;a href=&quot;&#123;$Think.SITE_URL&#125;/Home/Index/del?id=&#123;$vo.id&#125;&quot;&gt;删除&lt;/a&gt;</span><br><span class="line">                    &lt;/td&gt;</span><br><span class="line">                &lt;/tr&gt;</span><br><span class="line">            &lt;/foreach&gt;</span><br><span class="line">            &lt;tr&gt;</span><br><span class="line">                &lt;td&gt;&lt;div &gt;&#123;$page&#125;&lt;/div&gt;&lt;/td&gt;</span><br><span class="line">            &lt;/tr&gt;</span><br><span class="line">            &lt;/tbody&gt;</span><br><span class="line">        &lt;/table&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line"></span><br><span class="line">&lt;/body&gt;</span><br><span class="line">&lt;/html&gt;</span><br></pre></td></tr></table></figure>
+
+<p>IndexController.class.php 控制器manage方法代码</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">public function manage()&#123;</span><br><span class="line">       $limit=C(&#x27;Page_count&#x27;);</span><br><span class="line">       $lyb = M(&#x27;lyb&#x27;); //实例化User对象</span><br><span class="line">       $count= $lyb-&gt;count();// 查询满足要求的总记录数</span><br><span class="line">       $Page = new \Think\Page($count,$limit);// 实例化分页类 传入总记录数和每页显示的记录数(25)</span><br><span class="line">       $show = $Page-&gt;show();// 分页显示输出// 进行分页数据查询 注意limit方法的参数要使用Page类的属性</span><br><span class="line">       $list = $lyb-&gt;order(&#x27;id desc&#x27;)-&gt;limit($Page-&gt;firstRow.&#x27;,&#x27;.$Page-&gt;listRows)-&gt;select();</span><br><span class="line">       $this-&gt;assign(&#x27;list&#x27;,$list);// 赋值数据集</span><br><span class="line">       $this-&gt;assign(&#x27;page&#x27;,$show);// 赋值分页输出</span><br><span class="line">       $this-&gt;display(); // 输出模板</span><br><span class="line">   &#125;</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/098/image-20220512233548004.png" alt="image-20220512233548004"></p>
+<p>IndexController.class.php 控制器edit方法代码：在管理页面中点击编辑时会获取留言id，查询结果显示跳转到edit.html中</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br></pre></td><td class="code"><pre><span class="line">public function edit()&#123;</span><br><span class="line">       //调用指定的view 视图</span><br><span class="line">       $submit=I(&quot;submit_xg&quot;);//获取提交修改按钮</span><br><span class="line">       if(!empty($submit))&#123;</span><br><span class="line">           //获取修改数据</span><br><span class="line">           $id=I(&quot;id&quot;);</span><br><span class="line">           $data=array(</span><br><span class="line">               &#x27;ip&#x27;=&gt;I(&quot;ip&quot;),</span><br><span class="line">               &#x27;title&#x27;=&gt;I(&quot;title&quot;),</span><br><span class="line">               &#x27;context&#x27;=&gt;I(&quot;context&quot;),</span><br><span class="line">               &#x27;time&#x27;=&gt;date(&#x27;Y-m-d H:i:s&#x27;, time())</span><br><span class="line">           );</span><br><span class="line">           $m=M(&#x27;lyb&#x27;);</span><br><span class="line">           $result=$m-&gt;where(&quot;id=$id&quot;)-&gt;save($data); //进行数据更新</span><br><span class="line">           $result&gt;0?$this-&gt;success(&quot;修改成功!&quot;,U(&#x27;Home/Index/manage&#x27;),1):$this-&gt;error(&quot;修改失败！&quot;,U(&#x27;Home/Index/manage&#x27;),1);</span><br><span class="line">       &#125;else&#123;</span><br><span class="line">           //</span><br><span class="line">           $ip=get_client_ip();</span><br><span class="line">           //获取要编辑的id</span><br><span class="line">           $id=I(&#x27;id&#x27;);</span><br><span class="line">           $m=M(&#x27;lyb&#x27;);</span><br><span class="line">           //进行数据库查询</span><br><span class="line">           $data=$m-&gt;where(&quot;id=&#x27;$id&#x27;&quot;)-&gt;find();</span><br><span class="line">           //显示前端</span><br><span class="line">           $this-&gt;assign(&#x27;ip&#x27;,$ip);</span><br><span class="line">           $this-&gt;assign(&#x27;data&#x27;,$data);</span><br><span class="line">           $this-&gt;display();</span><br><span class="line">       &#125;</span><br><span class="line"></span><br><span class="line">   &#125;</span><br><span class="line">   //根据id删除留言</span><br><span class="line">   public function del()&#123;</span><br><span class="line">       $id=I(&quot;id&quot;);</span><br><span class="line">       $m=M(&#x27;lyb&#x27;);</span><br><span class="line">       $result=$m-&gt;where(&quot;id=$id&quot;)-&gt;delete();</span><br><span class="line">       $result&gt;0?$this-&gt;success(&quot;删除成功!&quot;,U(&#x27;Home/Index/manage&#x27;),1):$this-&gt;error(&quot;删除失败！&quot;,U(&#x27;Home/Index/manage&#x27;),1);</span><br><span class="line">   &#125;</span><br></pre></td></tr></table></figure>
+
+<p>edit.html 视图页面代码：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br></pre></td><td class="code"><pre><span class="line">&lt;!DOCTYPE html&gt;</span><br><span class="line">&lt;include file=&quot;comment/head&quot; /&gt;</span><br><span class="line">&lt;html lang=&quot;en&quot;&gt;</span><br><span class="line">&lt;body&gt;</span><br><span class="line">&lt;div margin=&quot;0&quot;&gt;</span><br><span class="line">    &lt;div &gt;</span><br><span class="line">        &lt;form method=&quot;post&quot;  action=&quot;&#123;:U(&#x27;Home/Index/edit&#x27;)&#125;&quot;&gt;</span><br><span class="line">            &lt;div class=&quot;form-group&quot;&gt;</span><br><span class="line">                &lt;table&gt;</span><br><span class="line">                    &lt;tbody&gt;</span><br><span class="line">                    &lt;tr&gt;</span><br><span class="line">                        &lt;td&gt;留言ip</span><br><span class="line">                            &lt;input type=&quot;hidden&quot;  name=&quot;id&quot;  value=&#123;$data.id&#125; readonly=&quot;true&quot; &gt;</span><br><span class="line">                            &lt;input type=&quot;text&quot;  name=&quot;ip&quot;  value=&#123;$ip&#125; readonly=&quot;true&quot; &gt;</span><br><span class="line">                        &lt;/td&gt;</span><br><span class="line">                    &lt;/tr&gt;</span><br><span class="line">                    &lt;tr&gt;</span><br><span class="line">                        &lt;td&gt;标题</span><br><span class="line">                            &lt;input type=&quot;text&quot;  name=&quot;title&quot;  value=&#123;$data.title&#125; &gt;</span><br><span class="line">                        &lt;/td&gt;</span><br><span class="line">                    &lt;/tr&gt;</span><br><span class="line">                    &lt;tr&gt;</span><br><span class="line">                        &lt;td&gt;留言内容</span><br><span class="line">                            &lt;div&gt;</span><br><span class="line">                                &lt;textarea type=&quot;text&quot;  style=&quot;width: 332px; height: 96px;&quot; name=&quot;context&quot;  &gt;&#123;$data.context&#125;&lt;/textarea&gt;</span><br><span class="line">                            &lt;/div&gt;</span><br><span class="line">                        &lt;/td&gt;</span><br><span class="line">                    &lt;/tr&gt;</span><br><span class="line">                    &lt;/tbody&gt;</span><br><span class="line">                &lt;/table&gt;</span><br><span class="line"></span><br><span class="line">            &lt;/div&gt;</span><br><span class="line"></span><br><span class="line">            &lt;input type=&quot;submit&quot; class=&quot;button bg-blue float-right&quot; name=&quot;submit_xg&quot; value=&quot;确认修改&quot;&gt;</span><br><span class="line">        &lt;/form&gt;</span><br><span class="line">    &lt;/div&gt;</span><br><span class="line">&lt;/div&gt;</span><br><span class="line">&lt;/body&gt;</span><br><span class="line">&lt;/html&gt;</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/098/image-20220512233548005.png" alt="image-20220512233548005"></p>
+
+    </div>
+  </div>
+  
+    <div class="copy-right">
+      <div class="markdown-body">
+        <blockquote>
+        
+        
+          本文作者 : 隐形卟 <br/>
+        
+        原文链接 : <a href="">https://k1y2lik.github.io/2022/05/12/thinkphp%203.2.3%20%E7%AE%80%E6%98%93%E7%95%99%E8%A8%80%E6%9D%BF%E5%AE%9E%E7%8E%B0/</a><br>
+        版权声明 : 本博客所有文章仅用于学习，禁止用来进行一切非法用途！
+        </blockquote>
+      </div>
+    </div>
+  
+  
+  
+    <div class="social-share"
+  style="margin-top: -2rem"
+  data-wechat-qrcode-title="<p>微信扫一扫</p>"
+  data-wechat-qrcode-helper="<p>微信右上角, 扫一扫分享</p>"
+   data-sites="qzone, qq, weibo, wechat, douban, google, facebook, twitter" 
+  
+>
+  <span style="color: #6b7487; font-size: 1.4rem;">分享到: </span>
+</div>
+<script src="https://cdn.bootcss.com/social-share.js/1.0.16/js/social-share.min.js" async>
+  
+
+  
+
+  <div class="article-footer">
+    <div class="article-meta pull-left">
+      <span>
+        
+          <i class="iconfont icon-06tags"></i>标签: 
+          
+          <span class="span--tag">
+            <a href="/tags/PHP/">
+              #PHP
+            </a>
+          </span>
+          
+          <span class="span--tag">
+            <a href="/tags/thinkphp/">
+              #thinkphp
+            </a>
+          </span>
+          
+        
+      </span>
+    </div>
+    <div class="article-meta pull-right">
+    </div>
+  </div>
+</div>
+
+
+  <aside id="sidebar">
+    <p id="sidebar-header"></p>
+    <ol id="sidebar-toc"></ol>
+  </aside>
+  <script async>setTimeout(generateToc, 10);</script>
+
+
+  <nav class="post-navigation">
+    
+      <div class="nav-pre">
+        <i class="iconfont icon-prev"></i>
+        上一篇:
+        <a href="/2022/05/10/%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86%E5%90%88%E9%9B%86/" target="_self">信息收集合集</a>
+      </div>
+    
+    
+      <div class="nav-next">
+        下一篇:
+        <a href="/2022/05/20/JavaScript%20%E5%BE%AA%E7%8E%AF%E5%86%85%20var%20%E4%B8%8E%20let%20%E7%9A%84%E5%8C%BA%E5%88%AB/" target="_self">JavaScript 循环内 var 与 let 的区别</a>
+        <i class="iconfont icon-next"></i>
+      </div>
+    
+  </nav>
+
+  
+    <a href="#comment" class="comment-anchor"></a>
+<div class="comment-title"><i class="iconfont icon-footprint"></i> 留下足迹 <i class="iconfont icon-footprint"></i></div>
+<div id="vcomments"></div>
+
+<script defer>
+  if( true ) {
+    let path = getRealPath()
+    new Valine({
+      el: "#vcomments",
+      appId: "",
+      appKey: "",
+      notify: false,
+      verify: false,
+      avatar: "robohash",
+      placeholder: "正确填写邮箱, 才能及时收到回复哦♪(^∇^*)",
+      path
+    });
+  }
+</script>
+   
+
+  
+    <script defer>
+const valineAPI = (() => {
+  try {
+    AV.init("", "");
+  } catch(error) {}
+  const isExist = (identity) => {
+    identity = identity || getRealPath();
+    let query = new AV.Query('Timer');
+    return new Promise((resolve, reject) => {
+      query.equalTo("identity", identity);
+      query.find().then(results => {
+        resolve(results.length > 0);
+      }, error => reject(error));
+    })
+  }
+
+  const _get = (identity) => {
+    let query = null;
+    if(identity && identity instanceof Array){
+      let querys = [];
+      for(let i = 0; i < identity.length; ++i) {
+        querys[i] = new AV.Query('Timer');
+        querys[i].equalTo('identity', identity[i]);
+      }
+      query = AV.Query.or.apply(null ,querys);
+    } else {
+      identity = identity || getRealPath();
+      query = new AV.Query("Timer");
+      query.equalTo("identity", identity);
+    }
+
+    return new Promise((resolve, reject) => {
+      query.find()
+      .then(results => resolve(results))
+      .catch(error => reject(error))
+    })
+  }
+
+  const create = (identity) => {
+    identity = identity || getRealPath();
+    return new Promise((resolve, reject) => {
+      let Todo = AV.Object.extend('Timer');
+      let todo = new Todo();
+      todo.set("times", 1);
+      todo.set("identity", identity);
+      todo.save().then(res => resolve(true), error => reject(error));
+    })
+  }
+
+  const update = (identity) => {
+    identity = identity || getRealPath();
+    return new Promise((resolve, reject) => {
+      let query = new AV.Query('Timer');
+      query.equalTo("identity", identity);
+      query.find().then(todos => {
+        todos.forEach(todo => {
+          todo.set("times", todo.attributes.times + 1);
+        });
+        return AV.Object.saveAll(todos);
+      }).then(todos => resolve(true), error => reject(error));
+    })
+  }
+
+  return {
+    isExist,
+    _get,
+    update,
+    create
+  }
+})()
+
+const calcAndWriteTimes = () => {
+  let isPost = true;
+
+  let timerAllDOM = document.querySelectorAll(".article-timer");
+
+  if(isPost) {
+    let identity = timerAllDOM[0].getAttribute("data-identity");
+    valineAPI.isExist(identity)
+    .then(exist => {
+      if(exist) {
+        return valineAPI.update(identity);
+      }
+      return new Promise(resolve => resolve(true));
+    })
+    .then( succuess => valineAPI._get(identity))
+    .then( result => timerAllDOM[0].innerText = result[0].attributes.times)
+    .catch(error => console.log(error.message))
+    return ;
+  }
+
+  let timerDOMCache = {};
+
+  for(let timerDOM of timerAllDOM) {
+    let identity = timerDOM.getAttribute("data-identity");
+    if(timerDOMCache.hasOwnProperty(identity)){
+      timerDOMCache[identity].dom.push(timerDOM);
+    }else{
+      timerDOMCache[identity] = {
+        dom: [timerDOM],
+        times: undefined
+      };
+    }
+  }
+
+  let identities = Object.keys(timerDOMCache);
+  valineAPI._get(identities).then(results => {
+    for(let result of results) {
+      let {identity, times} = result.attributes;
+      timerDOMCache[identity].times = times;
+      timerDOMCache[identity].dom.map(item => item.innerText = times);
+    }
+    for(let identity of identities) {
+      if(timerDOMCache[identity].times){
+        continue;
+      }
+      timerDOMCache[identity].dom.map(item => item.innerText = 1);
+      valineAPI.create(identity);
+    }
+  }).catch(error => console.log(error.message))
+}
+
+if(true){
+  calcAndWriteTimes();
+}
+</script>
+   
+
+</div>
+
+
+      <footer>
+  <p class="site-info">
+    博客已萌萌哒运行<span id="time-to-now"></span><span class="my-face">(●'◡'●)ﾉ♥</span>
+    <br>
+    
+    <br>
+    
+  </p>
+</footer>
+
+
+
+<script>
+const timeToNowDOM = document.querySelector("#time-to-now");
+const startTimestamp = new Date(2020, 7, 10).getTime();
+
+const updateTimeStr = () => {
+  let offset = parseInt(
+      (new Date().getTime() - startTimestamp) / 1000,
+      10
+    ),
+    day = Math.floor(offset / 86400),
+    hour = Math.floor((offset % 86400) / 3600),
+    minute = Math.floor(((offset % 86400) % 3600) / 60),
+    second = Math.floor(((offset % 86400) % 3600) % 60);
+  timeToNowDOM.innerHTML =
+    day + "天" + hour + "小时" + minute + "分钟" + second + "秒";
+  setTimeout(updateTimeStr, 500);
+}
+
+setTimeout(updateTimeStr, 500);
+</script>
+
+
+      <div class="back-to-top hidden">
+  <span>
+    <i class="iconfont icon-60"></i><span></span>%
+  </span>
+</div>
+
+<script>
+const updateIconToTop = percent => {
+  let dom = document.querySelector(".back-to-top span span");
+  dom.innerText = percent;
+  if(percent < 1) {
+    document.querySelector(".back-to-top").className = "back-to-top hidden";
+  } else {
+    document.querySelector(".back-to-top").className = "back-to-top";
+  }
+}
+
+const handleScoll = () => {
+  let isRunning = false;
+  return () => {
+    if (isRunning) return;
+    isRunning = true;
+    window.requestAnimationFrame(timestamp => {
+      let scrollTop =
+          document.documentElement.scrollTop || document.body.scrollTop,
+        scrollHeight =
+          document.documentElement.scrollHeight ||
+          document.body.scrollHeight,
+        clientHeight =
+          document.documentElement.clientHeight ||
+          document.body.clientHeight;
+      isRunning = false;
+      if (scrollTop <= 1) {
+        updateIconToTop(0);
+        return;
+      }
+      if (scrollTop + clientHeight >= scrollHeight) {
+        updateIconToTop(100);
+      } else {
+        updateIconToTop(parseInt(
+          100 * scrollTop / (scrollHeight - clientHeight),
+          10
+        ));
+      }
+    });
+  };
+}
+
+const backToTop = () => {
+  let scrollTop =
+      document.documentElement.scrollTop || document.body.scrollTop,
+    delay = 10,
+    time = 200;
+  if (scrollTop <= 20) {
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    return;
+  }
+  let step = Math.ceil(scrollTop * delay / time);
+  let timer = setInterval(() => {
+    scrollTop =
+      document.documentElement.scrollTop || document.body.scrollTop;
+    if (scrollTop - step <= 0) {
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      clearInterval(timer);
+    } else {
+      document.documentElement.scrollTop = scrollTop - step;
+      document.body.scrollTop = scrollTop - step;
+    }
+  }, delay);
+}
+
+document.addEventListener("scroll", handleScoll(), false);
+
+document.querySelector(".back-to-top").addEventListener("click", backToTop, false);
+
+</script>
+
+    </div>
+
+    
+      <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML" async></script>
+<script>
+  (() => {
+    const mathjaxConfig = {
+      showProcessingMessages: false, //关闭js加载过程信息
+      messageStyle: "none", //不显示信息
+      jax: ["input/TeX", "output/HTML-CSS"],
+      tex2jax: {
+        inlineMath: [["$", "$"], ["\\(", "\\)"]], //行内公式选择符
+        displayMath: [["$$", "$$"], ["\\[", "\\]"]], //段内公式选择符
+        skipTags: ["script", "noscript", "style", "textarea", "pre", "code", "a"] //避开某些标签
+      },
+      "HTML-CSS": {
+        availableFonts: ["STIX", "TeX"], //可选字体
+        showMathMenu: false //关闭右击菜单显示
+      }
+    }
+
+    let mathjaxInterval = setInterval(() => {
+      if(!window.MathJax){
+        return;
+      }
+      window.MathJax.Hub.Config(mathjaxConfig)
+      window.MathJax.Hub.Queue(["Typeset", MathJax.Hub, document.getElementById('app')])
+
+      clearInterval(mathjaxInterval)
+    }, 10)    
+  })()
+</script>
+    
+
+    <script src="https://cdn.bootcss.com/fancybox/3.5.2/jquery.fancybox.min.js" async></script>
+<script async>
+  let fancyTimer = setInterval(function(){
+    if(!window.$){
+      return;
+    }
+    $(document).ready(function() {
+      $(".post img").each(function () {
+        if($(this).parent().get(0).tagName.toLowerCase() === "a") {
+          return;
+        }
+        // $(this).attr("data-fancybox", "gallery"); // if you add 'data-fancybox', img will display after showed
+        var element = document.createElement("a");
+        $(element).attr("data-fancybox", "gallery");
+        $(element).attr("href", $(this).attr("src"));
+        $(this).wrap(element);
+      });
+      
+      clearInterval(fancyTimer);
+    });
+  }, 10);
+</script>
+
+    
+  </body>
+
+</html>

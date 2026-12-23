@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+  
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="董沅鑫, yuanxin.me@gmail.com" />
+  
+  
+  
+  <title>linux shell 编程合集 | 隐形卟</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  
+    <meta name="keywords" content="编程笔记,Shell,Linux,Shell," />
+  
+
+  <script>
+    console.log('\n%c Hexo-theme-bmw v4.0 ' + '%c 🎉 https://github.com/dongyuanxin/theme-bmw 🎉\n' + '\n%c View demo online ' + '%c 🔍 https://godbmw.com/ 🔍  \n' , 'color: #fadfa3; background: #030307; padding:3px 0;', '', 'color: #fadfa3; background: #030307; padding:3px 0;', '');
+  </script>
+
+  
+    <meta name="description" content="日常随笔">
+  
+
+  
+
+  
+    <link rel="icon" href="/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/images/touch-icon.png">
+  
+
+  <link href="https://cdn.bootcss.com/fancybox/3.5.2/jquery.fancybox.min.css" rel="stylesheet">
+  
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/icon/iconfont.css">
+<link rel="stylesheet" href="/css/github-markdown.css">
+<link rel="stylesheet" href="/css/highlight.css">
+
+
+  
+<script src="/js/util.js"></script>
+<script src="/js/valine.min.js"></script>
+
+
+  
+
+  
+    <link href="https://cdn.bootcss.com/aplayer/1.10.1/APlayer.min.css" rel="stylesheet">
+    <script src="https://cdn.bootcss.com/aplayer/1.10.1/APlayer.min.js" async></script>
+  
+
+  
+    <link href="https://cdn.bootcss.com/social-share.js/1.0.16/css/share.min.css" rel="stylesheet">
+  
+  
+  <script src="//cdn.bootcss.com/jquery/3.3.1/jquery.min.js" async></script>
+  
+  
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+  <body>
+
+    
+
+    <div id="app">
+
+      <div class="header-wrap">
+  <header>
+    <div class="site-brand">
+      <div class="site-title">
+        <a href="/">日常随笔，谁家正经人谁做笔记啊 ！！！</a>
+      </div>
+    </div>
+    <nav class="site-navigation">
+      <ul class="nav-menu">
+      
+        <li class="nav-item" data-path="/">
+          
+            <a 
+              href="/"
+              target="_self"
+            >
+              主页
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/archives/">
+          
+            <a 
+              href="/archives/"
+              target="_self"
+            >
+              归档
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/categories/">
+          
+            <a 
+              href="/categories/"
+              target="_self"
+            >
+              分类
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/tags/">
+          
+            <a 
+              href="/tags/"
+              target="_self"
+            >
+              标签
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/friends/">
+          
+            <a 
+              href="/friends/"
+              target="_self"
+            >
+              友链
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/about/">
+          
+            <a 
+              href="/about/"
+              target="_self"
+            >
+              关于
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="">
+          
+            <a href="javascript:void(0);" v-else>抓到我</a>
+            <ul class="nav-menu--dropdown">
+              
+                <li>
+                  <a 
+                    href="#" 
+                    target="_blank"
+                  >
+                    Github
+                  </a>
+                </li>
+              
+                <li>
+                  <a 
+                    href="#" 
+                    target="_blank"
+                  >
+                    知乎
+                  </a>
+                </li>
+              
+            </ul>
+          
+        </li>
+      
+      </ul>
+    </nav>
+    <i class="iconfont icon-menu"></i>
+  </header>
+</div>
+
+<script>
+  let links = document.querySelectorAll('.nav-item');
+  for(let link of links){
+    let childrenLink = link.querySelector('ul');
+    link.addEventListener('mouseenter', () => {
+      if(childrenLink) {
+        childrenLink.className = "nav-menu--dropdown active";
+      }
+    })
+    link.addEventListener('mouseleave', () => {
+      if(childrenLink) {
+        childrenLink.className = "nav-menu--dropdown";
+      }
+    })
+  }
+  let rootRealPath = getRealPath(window.location.pathname, true);
+  for(let link of links) {
+    let linkPath = link.getAttribute("data-path");
+    if(linkPath && getRealPath(linkPath, true) === rootRealPath) {
+      link.className = "nav-item hover";
+    }
+  }
+
+  let iconMenu = document.querySelector("i.iconfont.icon-menu"),
+    iconMenuClicked = false;
+  let navDOM = document.querySelector("nav.site-navigation");
+  iconMenu.addEventListener("click", () => {
+    iconMenuClicked 
+      ? navDOM.className = "site-navigation active"
+      : navDOM.className = "site-navigation";
+    iconMenuClicked = !iconMenuClicked;
+  })
+</script>
+
+      
+
+
+
+
+
+
+
+
+<div class="container post-index">
+
+  
+
+<div class="post">
+  <h1 class="article-title">
+    <span>linux shell 编程合集</span>
+  </h1>
+  <div class="article-top-meta">
+    <span>
+      发布 : 
+      2022-07-15
+    </span>
+    
+      <span>
+        分类 : 
+          <a href="/categories/%E7%BC%96%E7%A8%8B%E7%AC%94%E8%AE%B0/">
+            编程笔记
+          </a>
+      </span>
+    
+    
+      <span>
+        浏览 : <span class="article-timer" data-identity="linux shell 编程合集"></span>
+      </span>
+    
+  </div>
+
+  
+
+  <div class="article-content">
+    <div class="markdown-body">
+      <h3 id="shell-脚本编程规则"><a href="#shell-脚本编程规则" class="headerlink" title="shell 脚本编程规则"></a>shell 脚本编程规则</h3><p>变量名规则:<br>1.只能由字母，数字，下划线组成，不能以数字开头<br>2.中间不能有空格，不能使用标点符号<br>3.不能使用bash里面的关键词<br>赋值</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">语句赋值</span><br><span class="line">for file in $(ls /etc)</span><br><span class="line">for file in `ls /etc`</span><br></pre></td></tr></table></figure>
+
+<p>使用变量</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">前面加$符</span><br><span class="line">var=&#x27;test&#x27;</span><br><span class="line">echo $var</span><br><span class="line">echo $&#123;var&#125;</span><br></pre></td></tr></table></figure>
+
+<p>单双引号的区别</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">单引号里面的值原样输出，不解析</span><br><span class="line">双引号里面可以有变量，转义字符</span><br></pre></td></tr></table></figure>
+
+<p>数组</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">数组定义赋值,使用空格隔开</span><br><span class="line">array=(value0 vaule1)</span><br><span class="line">取值，下标取值，@ 符号取所有元素</span><br><span class="line">a=$&#123;array[0]&#125;</span><br><span class="line">echo $&#123;array[@]&#125;</span><br></pre></td></tr></table></figure>
+
+<p>注释</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">单行注释</span><br><span class="line">#</span><br><span class="line">多行注释</span><br><span class="line">:&lt;&lt;EOF</span><br><span class="line">注释内容</span><br><span class="line">注释内容</span><br><span class="line">EOF</span><br></pre></td></tr></table></figure>
+
+
+<h3 id="shell-脚本传参-比较"><a href="#shell-脚本传参-比较" class="headerlink" title="shell 脚本传参, 比较"></a>shell 脚本传参, 比较</h3><p>执行传参</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">chmod +x test.sh</span><br><span class="line">./test.sh  1  2  3</span><br><span class="line">参数从$0开始数起，文件名为$0,</span><br><span class="line"> 1 为第一个参数 $1</span><br><span class="line"> 2 为第一个参数 $2</span><br><span class="line"> 3 为第一个参数 $3</span><br></pre></td></tr></table></figure>
+
+<p>数值比较</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">-eq 等于则为真</span><br><span class="line">-ne 不等于</span><br><span class="line">-gt 大于</span><br><span class="line">-ge 大于等于</span><br><span class="line">-lt 小于</span><br><span class="line">-le 小于等于</span><br></pre></td></tr></table></figure>
+
+<p>字符串比较</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">= 等于</span><br><span class="line">!= 不等于</span><br><span class="line">-z 字符串    #字符串长度为0</span><br><span class="line">-n 字符串    #字符串长度不为0 </span><br></pre></td></tr></table></figure>
+
+
+<h3 id="流程控制"><a href="#流程控制" class="headerlink" title="流程控制"></a>流程控制</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line">if 语法</span><br><span class="line">#使用</span><br><span class="line"></span><br><span class="line">if 条件</span><br><span class="line">then</span><br><span class="line">	echo &#x27;1&#x27;</span><br><span class="line">elif 条件</span><br><span class="line">then</span><br><span class="line">	echo &#x27;2&#x27;</span><br><span class="line">if</span><br><span class="line">    </span><br><span class="line">for 语法</span><br><span class="line">#使用</span><br><span class="line">for var in item</span><br><span class="line">do</span><br><span class="line">    echo &quot;$var&quot;</span><br><span class="line">done</span><br><span class="line"></span><br><span class="line">while 使用语法:</span><br><span class="line">while condition</span><br><span class="line">do</span><br><span class="line">    command</span><br><span class="line">done</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">#跳出循环</span><br><span class="line">break</span><br></pre></td></tr></table></figure>
+
+
+<h3 id="linux-去重排序"><a href="#linux-去重排序" class="headerlink" title="linux 去重排序"></a>linux 去重排序</h3><p>#! &#x2F;bin&#x2F;bash<br>for i in $(cat $1)<br>do<br>echo -e “\033[32m 正在解析$i域名ip地址\033[0m”<br>host -4 ${i} |awk ‘{print $NF}’ &gt;&gt; ip-$1<br>echo -e “\033[32m $i域名ip地址解析完成 \033[0m”<br>done<br>cat ip-$1 | grep -E “([0-9]{1,3}.){3}” | sort &gt;&gt; ip_$1<br>sort -n ip_$1 | uniq -c | awk ‘{print $NF}’ &gt; eip_$1<br>rm ip_$1<br>rm ip-$1<br>#sort -n -n 依照数值的大小排序。<br>#uniq -c -c或–count 在每列旁边显示该行重复出现的次数。去掉重复的行<br>#awk ‘NR&#x3D;&#x3D;2{print $NF}’ $NF表示最后一个列（field），NR表示第几行<br>#sed s&#x2F;[[:space:]]&#x2F;&#x2F;g 去掉开头空格<br>find . -name “*.csv” -type f -print -exec rm -rf {} ; linux 删除文件名<br>cat ip.txt | sort -n | uniq -c | awk ‘{print $NF}’<br>sed -i ‘s&#x2F;aa&#x2F;bb&#x2F;g’ filename<br>-i 插入 ‘s&#x2F;原字符串&#x2F;新字符串’ #替换<br>‘s&#x2F;源字符串&#x2F;新字符串&#x2F;g’ #替换所有的<br>区别<br>#cat 1.txt<br>d<br>ddd<br>#ff<br>sed -i ‘s&#x2F;d&#x2F;7523&#x2F;‘ &#x2F;home&#x2F;1.txt<br>执行结果<br>7523<br>7523dd<br>#ff<br>sed -i ‘s&#x2F;d&#x2F;7523&#x2F;g’ &#x2F;home&#x2F;1.txt<br>执行结果<br>7523<br>752375237523<br>#ff</p>
+<h3 id="自动交互脚本之expect"><a href="#自动交互脚本之expect" class="headerlink" title="自动交互脚本之expect"></a>自动交互脚本之expect</h3><p>在某一环境下，如果要对同一样的事情重复执行很多次，并且过程存在需要用户进行输入交互操作。这时候就需要用到expect了。expect是一个简单的工具语言，它能帮助我们在合适的情景下进行合适的交互。<br>在一些需要自动的交互脚本中expect是一个很好的选择<br>expect的核心是spawn、 expect、 send、 set，相关用法如下</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">spawn         ## 调用要执行的命令</span><br><span class="line">expect        ##等待命令提示信息的出现，也就是捕捉用户输入的提示</span><br><span class="line">send         ＃＃发送需要交互的值，替代了用户手动输入内容</span><br><span class="line">set          ＃＃设置变量值</span><br><span class="line">interact       ＃＃执行完成后保持交互状态，把控制权交给控制台，这个时候就可以手工操作了。</span><br><span class="line">如果没有这一句登录完成后会退出，而不是留在远程终端上。</span><br><span class="line">expect eof　    ＃ 这个一定要加，与spawn对应表示捕获终端输出信息终止，类似于if....endif</span><br><span class="line">expect脚本必须以interact或expect eof结束，执行自动化任务通常expect eof表示脚本执行完成。</span><br><span class="line"></span><br><span class="line">我的理解exp_continue 在这里的作用是当有多行字符需要进行匹配时，每次匹配完都会从头开始匹配</span><br><span class="line"></span><br><span class="line">注意事项：如果expect或者send中存在特殊字符则需要将特殊字符进行转义</span><br></pre></td></tr></table></figure>
+
+<p>使用expect 实现自动登录ssh案例</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">#!/usr/bin/expect  </span><br><span class="line"></span><br><span class="line">set host &quot;192.168.216.150&quot;</span><br><span class="line">set passwd &quot;toor&quot;    </span><br><span class="line">#调用ssh 进行远程ssh登录</span><br><span class="line">spawn ssh pwn@$host                           </span><br><span class="line">expect &#123;  </span><br><span class="line">    	#匹配有显示提示是否登录 yes/no</span><br><span class="line">        &quot;yes/no&quot; </span><br><span class="line">    #向屏幕发送输出设备 yes</span><br><span class="line">	&#123;send &quot;yes\r&quot;; exp_continue&#125;   </span><br><span class="line">    #匹配有显示提示要输入密码关键字 yes/no</span><br><span class="line">        &quot;password:&quot; </span><br><span class="line">    #向屏幕发送输出设备 定义好的密码</span><br><span class="line">	&#123;send &quot;$passwd\r&quot;&#125;      </span><br><span class="line">        &#125;  </span><br><span class="line">#返回一个交互shell给用户        </span><br><span class="line">interact</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/103/image-20220418105149000.png" alt="image-20220418105149000"></p>
+<p>扩展其他的情况下：<br>如本来我调用的是别人的一个已经写好的bash 脚本，而这个脚本里面需要交互的地方太多了，我需要脚本能自动的按照流程执行交互直到运行结束。<br>别人的bash脚本运行的解释器：#!&#x2F;bin&#x2F;bash<br>而expect 的解释器路径：#!&#x2F;bin&#x2F;expect<br>在这里如果想要达到实现效果，一是对bash 脚本进行修改为expect，但是expect 调用其他可执行文件运行用到是spawn,如果脚本很大可能要修改的地方很多，很不方便。<br>解决思路：利用expect调用执行别人的bash脚本，再在expect脚本里面写交互。<br>自动登录ssh例子<br>ssh base登录脚本：login.sh</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">#!/bin/bash</span><br><span class="line">host=&quot;192.168.216.150&quot;                        </span><br><span class="line">ssh pwn@$host                          </span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/103/image-20220418105149001.png" alt="image-20220418105149001"></p>
+<p>利用expect调用login.sh并自动输入密码进行登录</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">#!/usr/bin/expect  </span><br><span class="line"></span><br><span class="line">spawn &quot;./login.sh&quot;</span><br><span class="line">set passwd &quot;toor&quot;                                            </span><br><span class="line">expect &#123;                                    </span><br><span class="line">        &quot;yes/no&quot; </span><br><span class="line">	&#123;send &quot;yes\r&quot;; exp_continue&#125;    </span><br><span class="line">        &quot;password:&quot; </span><br><span class="line">	&#123;send &quot;$passwd\r&quot;&#125;      </span><br><span class="line">        &#125;  </span><br><span class="line">        </span><br><span class="line">interact</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/103/image-20220418105149002.png" alt="image-20220418105149002"></p>
+<p>效果：自动输入了密码并且登录成功</p>
+<p><img src="/images/notes/103/image-20220418105149003.png" alt="image-20220418105149003"></p>
+
+    </div>
+  </div>
+  
+    <div class="copy-right">
+      <div class="markdown-body">
+        <blockquote>
+        
+        
+          本文作者 : 隐形卟 <br/>
+        
+        原文链接 : <a href="">https://k1y2lik.github.io/2022/07/15/linux%20shell%20%E7%BC%96%E7%A8%8B%E5%90%88%E9%9B%86/</a><br>
+        版权声明 : 本博客所有文章仅用于学习，禁止用来进行一切非法用途！
+        </blockquote>
+      </div>
+    </div>
+  
+  
+  
+    <div class="social-share"
+  style="margin-top: -2rem"
+  data-wechat-qrcode-title="<p>微信扫一扫</p>"
+  data-wechat-qrcode-helper="<p>微信右上角, 扫一扫分享</p>"
+   data-sites="qzone, qq, weibo, wechat, douban, google, facebook, twitter" 
+  
+>
+  <span style="color: #6b7487; font-size: 1.4rem;">分享到: </span>
+</div>
+<script src="https://cdn.bootcss.com/social-share.js/1.0.16/js/social-share.min.js" async>
+  
+
+  
+
+  <div class="article-footer">
+    <div class="article-meta pull-left">
+      <span>
+        
+          <i class="iconfont icon-06tags"></i>标签: 
+          
+          <span class="span--tag">
+            <a href="/tags/Linux/">
+              #Linux
+            </a>
+          </span>
+          
+          <span class="span--tag">
+            <a href="/tags/Shell/">
+              #Shell
+            </a>
+          </span>
+          
+        
+      </span>
+    </div>
+    <div class="article-meta pull-right">
+    </div>
+  </div>
+</div>
+
+
+  <aside id="sidebar">
+    <p id="sidebar-header"></p>
+    <ol id="sidebar-toc"></ol>
+  </aside>
+  <script async>setTimeout(generateToc, 10);</script>
+
+
+  <nav class="post-navigation">
+    
+      <div class="nav-pre">
+        <i class="iconfont icon-prev"></i>
+        上一篇:
+        <a href="/2022/07/15/linux%20%E6%97%A5%E5%BF%97%E6%B8%85%E7%90%86/" target="_self">linux 日志清理</a>
+      </div>
+    
+    
+      <div class="nav-next">
+        下一篇:
+        <a href="/2022/07/21/%E5%9F%9F%E6%B8%97%E9%80%8F%E6%8A%80%E5%B7%A7Net-NTLM%20hash%20%E6%8D%95%E6%8D%89/" target="_self">域渗透技巧Net-NTLM hash 捕捉</a>
+        <i class="iconfont icon-next"></i>
+      </div>
+    
+  </nav>
+
+  
+    <a href="#comment" class="comment-anchor"></a>
+<div class="comment-title"><i class="iconfont icon-footprint"></i> 留下足迹 <i class="iconfont icon-footprint"></i></div>
+<div id="vcomments"></div>
+
+<script defer>
+  if( true ) {
+    let path = getRealPath()
+    new Valine({
+      el: "#vcomments",
+      appId: "",
+      appKey: "",
+      notify: false,
+      verify: false,
+      avatar: "robohash",
+      placeholder: "正确填写邮箱, 才能及时收到回复哦♪(^∇^*)",
+      path
+    });
+  }
+</script>
+   
+
+  
+    <script defer>
+const valineAPI = (() => {
+  try {
+    AV.init("", "");
+  } catch(error) {}
+  const isExist = (identity) => {
+    identity = identity || getRealPath();
+    let query = new AV.Query('Timer');
+    return new Promise((resolve, reject) => {
+      query.equalTo("identity", identity);
+      query.find().then(results => {
+        resolve(results.length > 0);
+      }, error => reject(error));
+    })
+  }
+
+  const _get = (identity) => {
+    let query = null;
+    if(identity && identity instanceof Array){
+      let querys = [];
+      for(let i = 0; i < identity.length; ++i) {
+        querys[i] = new AV.Query('Timer');
+        querys[i].equalTo('identity', identity[i]);
+      }
+      query = AV.Query.or.apply(null ,querys);
+    } else {
+      identity = identity || getRealPath();
+      query = new AV.Query("Timer");
+      query.equalTo("identity", identity);
+    }
+
+    return new Promise((resolve, reject) => {
+      query.find()
+      .then(results => resolve(results))
+      .catch(error => reject(error))
+    })
+  }
+
+  const create = (identity) => {
+    identity = identity || getRealPath();
+    return new Promise((resolve, reject) => {
+      let Todo = AV.Object.extend('Timer');
+      let todo = new Todo();
+      todo.set("times", 1);
+      todo.set("identity", identity);
+      todo.save().then(res => resolve(true), error => reject(error));
+    })
+  }
+
+  const update = (identity) => {
+    identity = identity || getRealPath();
+    return new Promise((resolve, reject) => {
+      let query = new AV.Query('Timer');
+      query.equalTo("identity", identity);
+      query.find().then(todos => {
+        todos.forEach(todo => {
+          todo.set("times", todo.attributes.times + 1);
+        });
+        return AV.Object.saveAll(todos);
+      }).then(todos => resolve(true), error => reject(error));
+    })
+  }
+
+  return {
+    isExist,
+    _get,
+    update,
+    create
+  }
+})()
+
+const calcAndWriteTimes = () => {
+  let isPost = true;
+
+  let timerAllDOM = document.querySelectorAll(".article-timer");
+
+  if(isPost) {
+    let identity = timerAllDOM[0].getAttribute("data-identity");
+    valineAPI.isExist(identity)
+    .then(exist => {
+      if(exist) {
+        return valineAPI.update(identity);
+      }
+      return new Promise(resolve => resolve(true));
+    })
+    .then( succuess => valineAPI._get(identity))
+    .then( result => timerAllDOM[0].innerText = result[0].attributes.times)
+    .catch(error => console.log(error.message))
+    return ;
+  }
+
+  let timerDOMCache = {};
+
+  for(let timerDOM of timerAllDOM) {
+    let identity = timerDOM.getAttribute("data-identity");
+    if(timerDOMCache.hasOwnProperty(identity)){
+      timerDOMCache[identity].dom.push(timerDOM);
+    }else{
+      timerDOMCache[identity] = {
+        dom: [timerDOM],
+        times: undefined
+      };
+    }
+  }
+
+  let identities = Object.keys(timerDOMCache);
+  valineAPI._get(identities).then(results => {
+    for(let result of results) {
+      let {identity, times} = result.attributes;
+      timerDOMCache[identity].times = times;
+      timerDOMCache[identity].dom.map(item => item.innerText = times);
+    }
+    for(let identity of identities) {
+      if(timerDOMCache[identity].times){
+        continue;
+      }
+      timerDOMCache[identity].dom.map(item => item.innerText = 1);
+      valineAPI.create(identity);
+    }
+  }).catch(error => console.log(error.message))
+}
+
+if(true){
+  calcAndWriteTimes();
+}
+</script>
+   
+
+</div>
+
+
+      <footer>
+  <p class="site-info">
+    博客已萌萌哒运行<span id="time-to-now"></span><span class="my-face">(●'◡'●)ﾉ♥</span>
+    <br>
+    
+    <br>
+    
+  </p>
+</footer>
+
+
+
+<script>
+const timeToNowDOM = document.querySelector("#time-to-now");
+const startTimestamp = new Date(2020, 7, 10).getTime();
+
+const updateTimeStr = () => {
+  let offset = parseInt(
+      (new Date().getTime() - startTimestamp) / 1000,
+      10
+    ),
+    day = Math.floor(offset / 86400),
+    hour = Math.floor((offset % 86400) / 3600),
+    minute = Math.floor(((offset % 86400) % 3600) / 60),
+    second = Math.floor(((offset % 86400) % 3600) % 60);
+  timeToNowDOM.innerHTML =
+    day + "天" + hour + "小时" + minute + "分钟" + second + "秒";
+  setTimeout(updateTimeStr, 500);
+}
+
+setTimeout(updateTimeStr, 500);
+</script>
+
+
+      <div class="back-to-top hidden">
+  <span>
+    <i class="iconfont icon-60"></i><span></span>%
+  </span>
+</div>
+
+<script>
+const updateIconToTop = percent => {
+  let dom = document.querySelector(".back-to-top span span");
+  dom.innerText = percent;
+  if(percent < 1) {
+    document.querySelector(".back-to-top").className = "back-to-top hidden";
+  } else {
+    document.querySelector(".back-to-top").className = "back-to-top";
+  }
+}
+
+const handleScoll = () => {
+  let isRunning = false;
+  return () => {
+    if (isRunning) return;
+    isRunning = true;
+    window.requestAnimationFrame(timestamp => {
+      let scrollTop =
+          document.documentElement.scrollTop || document.body.scrollTop,
+        scrollHeight =
+          document.documentElement.scrollHeight ||
+          document.body.scrollHeight,
+        clientHeight =
+          document.documentElement.clientHeight ||
+          document.body.clientHeight;
+      isRunning = false;
+      if (scrollTop <= 1) {
+        updateIconToTop(0);
+        return;
+      }
+      if (scrollTop + clientHeight >= scrollHeight) {
+        updateIconToTop(100);
+      } else {
+        updateIconToTop(parseInt(
+          100 * scrollTop / (scrollHeight - clientHeight),
+          10
+        ));
+      }
+    });
+  };
+}
+
+const backToTop = () => {
+  let scrollTop =
+      document.documentElement.scrollTop || document.body.scrollTop,
+    delay = 10,
+    time = 200;
+  if (scrollTop <= 20) {
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    return;
+  }
+  let step = Math.ceil(scrollTop * delay / time);
+  let timer = setInterval(() => {
+    scrollTop =
+      document.documentElement.scrollTop || document.body.scrollTop;
+    if (scrollTop - step <= 0) {
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      clearInterval(timer);
+    } else {
+      document.documentElement.scrollTop = scrollTop - step;
+      document.body.scrollTop = scrollTop - step;
+    }
+  }, delay);
+}
+
+document.addEventListener("scroll", handleScoll(), false);
+
+document.querySelector(".back-to-top").addEventListener("click", backToTop, false);
+
+</script>
+
+    </div>
+
+    
+      <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML" async></script>
+<script>
+  (() => {
+    const mathjaxConfig = {
+      showProcessingMessages: false, //关闭js加载过程信息
+      messageStyle: "none", //不显示信息
+      jax: ["input/TeX", "output/HTML-CSS"],
+      tex2jax: {
+        inlineMath: [["$", "$"], ["\\(", "\\)"]], //行内公式选择符
+        displayMath: [["$$", "$$"], ["\\[", "\\]"]], //段内公式选择符
+        skipTags: ["script", "noscript", "style", "textarea", "pre", "code", "a"] //避开某些标签
+      },
+      "HTML-CSS": {
+        availableFonts: ["STIX", "TeX"], //可选字体
+        showMathMenu: false //关闭右击菜单显示
+      }
+    }
+
+    let mathjaxInterval = setInterval(() => {
+      if(!window.MathJax){
+        return;
+      }
+      window.MathJax.Hub.Config(mathjaxConfig)
+      window.MathJax.Hub.Queue(["Typeset", MathJax.Hub, document.getElementById('app')])
+
+      clearInterval(mathjaxInterval)
+    }, 10)    
+  })()
+</script>
+    
+
+    <script src="https://cdn.bootcss.com/fancybox/3.5.2/jquery.fancybox.min.js" async></script>
+<script async>
+  let fancyTimer = setInterval(function(){
+    if(!window.$){
+      return;
+    }
+    $(document).ready(function() {
+      $(".post img").each(function () {
+        if($(this).parent().get(0).tagName.toLowerCase() === "a") {
+          return;
+        }
+        // $(this).attr("data-fancybox", "gallery"); // if you add 'data-fancybox', img will display after showed
+        var element = document.createElement("a");
+        $(element).attr("data-fancybox", "gallery");
+        $(element).attr("href", $(this).attr("src"));
+        $(this).wrap(element);
+      });
+      
+      clearInterval(fancyTimer);
+    });
+  }, 10);
+</script>
+
+    
+  </body>
+
+</html>

@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+  
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="董沅鑫, yuanxin.me@gmail.com" />
+  
+  
+  
+  <title>python 常用操作合集 | 隐形卟</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  
+    <meta name="keywords" content="编程笔记,Python,Python," />
+  
+
+  <script>
+    console.log('\n%c Hexo-theme-bmw v4.0 ' + '%c 🎉 https://github.com/dongyuanxin/theme-bmw 🎉\n' + '\n%c View demo online ' + '%c 🔍 https://godbmw.com/ 🔍  \n' , 'color: #fadfa3; background: #030307; padding:3px 0;', '', 'color: #fadfa3; background: #030307; padding:3px 0;', '');
+  </script>
+
+  
+    <meta name="description" content="日常随笔">
+  
+
+  
+
+  
+    <link rel="icon" href="/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/images/touch-icon.png">
+  
+
+  <link href="https://cdn.bootcss.com/fancybox/3.5.2/jquery.fancybox.min.css" rel="stylesheet">
+  
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/icon/iconfont.css">
+<link rel="stylesheet" href="/css/github-markdown.css">
+<link rel="stylesheet" href="/css/highlight.css">
+
+
+  
+<script src="/js/util.js"></script>
+<script src="/js/valine.min.js"></script>
+
+
+  
+
+  
+    <link href="https://cdn.bootcss.com/aplayer/1.10.1/APlayer.min.css" rel="stylesheet">
+    <script src="https://cdn.bootcss.com/aplayer/1.10.1/APlayer.min.js" async></script>
+  
+
+  
+    <link href="https://cdn.bootcss.com/social-share.js/1.0.16/css/share.min.css" rel="stylesheet">
+  
+  
+  <script src="//cdn.bootcss.com/jquery/3.3.1/jquery.min.js" async></script>
+  
+  
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+  <body>
+
+    
+
+    <div id="app">
+
+      <div class="header-wrap">
+  <header>
+    <div class="site-brand">
+      <div class="site-title">
+        <a href="/">日常随笔，谁家正经人谁做笔记啊 ！！！</a>
+      </div>
+    </div>
+    <nav class="site-navigation">
+      <ul class="nav-menu">
+      
+        <li class="nav-item" data-path="/">
+          
+            <a 
+              href="/"
+              target="_self"
+            >
+              主页
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/archives/">
+          
+            <a 
+              href="/archives/"
+              target="_self"
+            >
+              归档
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/categories/">
+          
+            <a 
+              href="/categories/"
+              target="_self"
+            >
+              分类
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/tags/">
+          
+            <a 
+              href="/tags/"
+              target="_self"
+            >
+              标签
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/friends/">
+          
+            <a 
+              href="/friends/"
+              target="_self"
+            >
+              友链
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/about/">
+          
+            <a 
+              href="/about/"
+              target="_self"
+            >
+              关于
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="">
+          
+            <a href="javascript:void(0);" v-else>抓到我</a>
+            <ul class="nav-menu--dropdown">
+              
+                <li>
+                  <a 
+                    href="#" 
+                    target="_blank"
+                  >
+                    Github
+                  </a>
+                </li>
+              
+                <li>
+                  <a 
+                    href="#" 
+                    target="_blank"
+                  >
+                    知乎
+                  </a>
+                </li>
+              
+            </ul>
+          
+        </li>
+      
+      </ul>
+    </nav>
+    <i class="iconfont icon-menu"></i>
+  </header>
+</div>
+
+<script>
+  let links = document.querySelectorAll('.nav-item');
+  for(let link of links){
+    let childrenLink = link.querySelector('ul');
+    link.addEventListener('mouseenter', () => {
+      if(childrenLink) {
+        childrenLink.className = "nav-menu--dropdown active";
+      }
+    })
+    link.addEventListener('mouseleave', () => {
+      if(childrenLink) {
+        childrenLink.className = "nav-menu--dropdown";
+      }
+    })
+  }
+  let rootRealPath = getRealPath(window.location.pathname, true);
+  for(let link of links) {
+    let linkPath = link.getAttribute("data-path");
+    if(linkPath && getRealPath(linkPath, true) === rootRealPath) {
+      link.className = "nav-item hover";
+    }
+  }
+
+  let iconMenu = document.querySelector("i.iconfont.icon-menu"),
+    iconMenuClicked = false;
+  let navDOM = document.querySelector("nav.site-navigation");
+  iconMenu.addEventListener("click", () => {
+    iconMenuClicked 
+      ? navDOM.className = "site-navigation active"
+      : navDOM.className = "site-navigation";
+    iconMenuClicked = !iconMenuClicked;
+  })
+</script>
+
+      
+
+
+
+
+
+
+
+
+<div class="container post-index">
+
+  
+
+<div class="post">
+  <h1 class="article-title">
+    <span>python 常用操作合集</span>
+  </h1>
+  <div class="article-top-meta">
+    <span>
+      发布 : 
+      2021-03-24
+    </span>
+    
+      <span>
+        分类 : 
+          <a href="/categories/%E7%BC%96%E7%A8%8B%E7%AC%94%E8%AE%B0/">
+            编程笔记
+          </a>
+      </span>
+    
+    
+      <span>
+        浏览 : <span class="article-timer" data-identity="python 常用操作合集"></span>
+      </span>
+    
+  </div>
+
+  
+
+  <div class="article-content">
+    <div class="markdown-body">
+      <h3 id="python-命令行接收参数"><a href="#python-命令行接收参数" class="headerlink" title="python 命令行接收参数"></a>python 命令行接收参数</h3><h5 id="Python中三个内建模块用于处理命令行参数-sys-getopt-optparse-argparse"><a href="#Python中三个内建模块用于处理命令行参数-sys-getopt-optparse-argparse" class="headerlink" title="Python中三个内建模块用于处理命令行参数:sys,getopt,optparse,argparse"></a>Python中三个内建模块用于处理命令行参数:sys,getopt,optparse,argparse</h5><h5 id="sys"><a href="#sys" class="headerlink" title="sys"></a>sys</h5><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">需要导入sys模块，dir() 函数可以查看sys模块提供的方法</span><br><span class="line"></span><br><span class="line">import sys</span><br><span class="line"></span><br><span class="line">def start(argv):</span><br><span class="line">    print(&quot;程序名是:&quot;,argv[0])</span><br><span class="line">    print(&quot;第一个参数:&quot;,argv[1])</span><br><span class="line">    print(&quot;第二个参数:&quot;,argv[2])</span><br><span class="line">    print(&quot;第三个参数:&quot;,argv[3])</span><br><span class="line"></span><br><span class="line">if __name__==&#x27;__main__&#x27;:</span><br><span class="line"></span><br><span class="line">    start(sys.argv[0:])#[0:] 是以空格隔开吧，从0元素下标开始字符串形式接收全部参数，argv是一个列表格式</span><br><span class="line">   </span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/104/image-20210324091814000.png" alt="image-20210324091814000"></p>
+<h5 id="getopt-（选项命令行参数）"><a href="#getopt-（选项命令行参数）" class="headerlink" title="getopt （选项命令行参数）"></a>getopt （选项命令行参数）</h5><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">getopt是对sys.argv获取的命令行参数进行二次处理。在运行程序时，可能需要根据不同的条件，输入不同的命令行选项来实现不同的功能，比如-u代表后面是用户，</span><br><span class="line"> -p代表后面是密码。调用getopt.getopt()会返回两个列表，第一个列表赋值给opts，第二个列表赋值给args：</span><br><span class="line"></span><br><span class="line">opts：是 (选项, 选项值) 的元组为一个元素的列表。如果没有选项值为空字符串；</span><br><span class="line">args：存放没用选项单参数的列表。不属于格式信息的剩余的命令行参数；</span><br><span class="line"></span><br><span class="line">import sys,getopt</span><br><span class="line"></span><br><span class="line">opts,args=getopt.getopt(sys.argv[1:],&quot;u:p:&quot;,[&quot;file=&quot;])</span><br><span class="line">print(&quot;opts的输入结果:&quot;,opts)</span><br><span class="line">print(&quot;args的输入结果&quot;,args)</span><br><span class="line"></span><br><span class="line">#&quot;u:&quot; 是段格式选项（-），&quot;u:&quot;后面有“:” 代表后面要跟参数选项，&quot;h&quot;代表后面不用跟。[&quot;file=&quot;] 是长格式选项参数(--),同样是以“=”符号区别要不要带参数</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/104/image-20210324091814001.png" alt="image-20210324091814001"></p>
+<p><img src="/images/notes/104/image-20210324091814002.png" alt="image-20210324091814002"></p>
+<p>注意:如果选项的参数多个的话，opts储存结果会提前结束</p>
+<p><img src="/images/notes/104/image-20210324091814003.png" alt="image-20210324091814003"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><span class="line">import sys,getopt</span><br><span class="line"></span><br><span class="line">def usage():</span><br><span class="line">    print(&quot;-h：--help   帮助信息&quot;)</span><br><span class="line">    print(&quot;-u: --url    域名&quot;)</span><br><span class="line">    print(&quot;eg：python3 -u www.baidu.com&quot;)</span><br><span class="line"></span><br><span class="line">def start(argv):</span><br><span class="line">    url=&quot;&quot;</span><br><span class="line">    file=&quot;&quot;</span><br><span class="line">    if len(argv) &lt; 1:</span><br><span class="line">        print(&quot;-h：帮助信息&quot;)</span><br><span class="line">        sys.exit()</span><br><span class="line">    try:</span><br><span class="line">        opts,args=getopt.getopt(argv,&quot;-u:-h&quot;,[&quot;help&quot;,&quot;file=&quot;])</span><br><span class="line">    except getopt.GetoptError:</span><br><span class="line">        print(&quot;Error an argvment&quot;)</span><br><span class="line">        sys.exit()</span><br><span class="line">    for opt,arg in opts:</span><br><span class="line">        if opt==&quot;-u&quot;:</span><br><span class="line">            url=arg</span><br><span class="line">        elif (opt==&quot;-h&quot;) or (opt == &quot;--help&quot;):</span><br><span class="line">            usage()</span><br><span class="line">        elif opt==&quot;--file&quot;:</span><br><span class="line">            file=arg</span><br><span class="line">    if (len(url)&gt;0) or (len(file)&gt;0):</span><br><span class="line">        print(url,file)</span><br><span class="line">    </span><br><span class="line"></span><br><span class="line">if __name__==&quot;__main__&quot;:</span><br><span class="line">    try:</span><br><span class="line">        start(sys.argv[1:])</span><br><span class="line">    except KeyboardInterrupt:</span><br><span class="line">        print(&quot;bbbb&quot;)</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/104/image-20210324091814004.png" alt="image-20210324091814004"></p>
+<h5 id="optparse-命令行参数（自动生成帮助信息）"><a href="#optparse-命令行参数（自动生成帮助信息）" class="headerlink" title="optparse 命令行参数（自动生成帮助信息）"></a>optparse 命令行参数（自动生成帮助信息）</h5><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line">optparse.OptionParser(usage).add_option()参数：</span><br><span class="line">可以设置多个选项字符串，比如上面的 ‘-u’, ‘--user’ 这两个，用的时候任选其一;</span><br><span class="line">dest=用于定义选项值存放的位置，作为后面的第一个字典（options）的键，值为命令输入的参数;</span><br><span class="line">type用于检测命令行输入参数的数据类型是否符合要求，有 string、int、float等类型;</span><br><span class="line">help用于定义帮助信息;</span><br><span class="line">default设置默认值;</span><br><span class="line"></span><br><span class="line">模块主要用来为脚本传递命令参数，采用预先定义好的选项来解析命令行参数，与getopt函数不同的是optparse可以自动生成帮助信息。</span><br><span class="line"></span><br><span class="line">import optparse</span><br><span class="line"></span><br><span class="line">usage=&quot;python3 tets.py -u/--user &lt;target user&gt; -p/--passwd &lt;target passwd&gt;&quot;</span><br><span class="line">#要手动添加用法说明</span><br><span class="line">parser=optparse.OptionParser(usage)</span><br><span class="line"># parser.add_option函数添加参数，格式为parser.add_option(选项参数，键设置，类型说明，帮助信息，默认参数)</span><br><span class="line">parser.add_option(&quot;-u&quot;,&quot;--user&quot;,dest=&#x27;User&#x27;,type=str,help=&quot;target user&quot;,default=&#x27;admin&#x27;)</span><br><span class="line">parser.add_option(&quot;-p&quot;,&quot;--pass&quot;,dest=&#x27;Pwd&#x27;,type=str,help=&quot;target passwd&quot;)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">optiono,args=parser.parse_args()</span><br><span class="line">print(&quot;用户名为：&quot;,optiono.User)#取值打印</span><br><span class="line">print(&quot;密码为：&quot;,optiono.Pwd)</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/104/image-20210324091814005.png" alt="image-20210324091814005"></p>
+<h5 id="argparse-命令行参数（是optparse-的升级版）"><a href="#argparse-命令行参数（是optparse-的升级版）" class="headerlink" title="argparse 命令行参数（是optparse 的升级版）"></a>argparse 命令行参数（是optparse 的升级版）</h5><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">import argparse </span><br><span class="line">#自动添加Usage</span><br><span class="line">aparse=argparse.ArgumentParser()</span><br><span class="line">#添加参数格式与optparse 一样</span><br><span class="line">aparse.add_argument(&quot;-u&quot;,&quot;--url&quot;,dest=&quot;Url&quot;,type=str,help=&quot;target url&quot;)</span><br><span class="line">aparse.add_argument(&quot;-f&quot;,&quot;--file&quot;,dest=&quot;pathfile&quot;,type=str,help=&quot;output file path&quot;)</span><br><span class="line">#直接输出</span><br><span class="line">print(aparse.parse_args().Url,aparse.parse_args().pathfile)</span><br></pre></td></tr></table></figure>
+
+
+<h3 id="python文件读取操作"><a href="#python文件读取操作" class="headerlink" title="python文件读取操作"></a>python文件读取操作</h3><p>函数：open()，常用的<br>open(文件路径名，读写模式，编码格式)<br>读写模式：读模式（r）、如果文件不存在则抛出异常<br>写模式(w)：文件已经存在，先清空文件内容；如果文件不存在，则创建文件<br>写模式(x)：写入模式，创建新文件，如果文件已经存在则抛出异常<br>追加模式(a)：追加模式也是写入模式的一种，不覆盖文件的原始内容<br>二进制模式、<br>文本模式、</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">f=open(&quot;test.txt&quot;,&#x27;w&#x27;)</span><br><span class="line">f.readline() #从文本中读取一行内容作为结果返回</span><br><span class="line">f.readlines() : 把文本文件中的每行文本作为一个字符串存入列表，返回该列表</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">pathfile=sys.argv[1]</span><br><span class="line">    try:</span><br><span class="line">        f=open(pathfile,&#x27;r&#x27;)   </span><br><span class="line">    except:</span><br><span class="line">        print(&quot;file open Error!&quot;)</span><br><span class="line">        exit()</span><br><span class="line">    while 1:</span><br><span class="line">        context=f.readline()</span><br><span class="line">        context = context.strip(&#x27;\n&#x27;)\\去掉换行符</span><br><span class="line">        FunctionName(context)</span><br><span class="line">        if not context:</span><br><span class="line">            f.close()</span><br><span class="line">            break</span><br></pre></td></tr></table></figure>
+
+<p>写入csv文件</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">fw= open(&#x27;./ip_result.csv&#x27;, &#x27;w+&#x27;, newline=&#x27;&#x27;)</span><br><span class="line">    csv_writer = csv.writer(fw)</span><br><span class="line">    csv_writer.writerow([&quot;ip地址归属&quot;,&quot;ip&quot;])</span><br></pre></td></tr></table></figure>
+
+    </div>
+  </div>
+  
+    <div class="copy-right">
+      <div class="markdown-body">
+        <blockquote>
+        
+        
+          本文作者 : 隐形卟 <br/>
+        
+        原文链接 : <a href="">https://k1y2lik.github.io/2021/03/24/python%20%E5%B8%B8%E7%94%A8%E6%93%8D%E4%BD%9C%E5%90%88%E9%9B%86/</a><br>
+        版权声明 : 本博客所有文章仅用于学习，禁止用来进行一切非法用途！
+        </blockquote>
+      </div>
+    </div>
+  
+  
+  
+    <div class="social-share"
+  style="margin-top: -2rem"
+  data-wechat-qrcode-title="<p>微信扫一扫</p>"
+  data-wechat-qrcode-helper="<p>微信右上角, 扫一扫分享</p>"
+   data-sites="qzone, qq, weibo, wechat, douban, google, facebook, twitter" 
+  
+>
+  <span style="color: #6b7487; font-size: 1.4rem;">分享到: </span>
+</div>
+<script src="https://cdn.bootcss.com/social-share.js/1.0.16/js/social-share.min.js" async>
+  
+
+  
+
+  <div class="article-footer">
+    <div class="article-meta pull-left">
+      <span>
+        
+          <i class="iconfont icon-06tags"></i>标签: 
+          
+          <span class="span--tag">
+            <a href="/tags/Python/">
+              #Python
+            </a>
+          </span>
+          
+        
+      </span>
+    </div>
+    <div class="article-meta pull-right">
+    </div>
+  </div>
+</div>
+
+
+  <aside id="sidebar">
+    <p id="sidebar-header"></p>
+    <ol id="sidebar-toc"></ol>
+  </aside>
+  <script async>setTimeout(generateToc, 10);</script>
+
+
+  <nav class="post-navigation">
+    
+      <div class="nav-pre">
+        <i class="iconfont icon-prev"></i>
+        上一篇:
+        <a href="/2021/03/22/%E6%81%B6%E6%84%8F%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90/" target="_self">恶意流量分析</a>
+      </div>
+    
+    
+      <div class="nav-next">
+        下一篇:
+        <a href="/2021/03/24/%E5%9F%BA%E7%A1%80%E6%BA%AF%E6%BA%90/" target="_self">基础溯源</a>
+        <i class="iconfont icon-next"></i>
+      </div>
+    
+  </nav>
+
+  
+    <a href="#comment" class="comment-anchor"></a>
+<div class="comment-title"><i class="iconfont icon-footprint"></i> 留下足迹 <i class="iconfont icon-footprint"></i></div>
+<div id="vcomments"></div>
+
+<script defer>
+  if( true ) {
+    let path = getRealPath()
+    new Valine({
+      el: "#vcomments",
+      appId: "",
+      appKey: "",
+      notify: false,
+      verify: false,
+      avatar: "robohash",
+      placeholder: "正确填写邮箱, 才能及时收到回复哦♪(^∇^*)",
+      path
+    });
+  }
+</script>
+   
+
+  
+    <script defer>
+const valineAPI = (() => {
+  try {
+    AV.init("", "");
+  } catch(error) {}
+  const isExist = (identity) => {
+    identity = identity || getRealPath();
+    let query = new AV.Query('Timer');
+    return new Promise((resolve, reject) => {
+      query.equalTo("identity", identity);
+      query.find().then(results => {
+        resolve(results.length > 0);
+      }, error => reject(error));
+    })
+  }
+
+  const _get = (identity) => {
+    let query = null;
+    if(identity && identity instanceof Array){
+      let querys = [];
+      for(let i = 0; i < identity.length; ++i) {
+        querys[i] = new AV.Query('Timer');
+        querys[i].equalTo('identity', identity[i]);
+      }
+      query = AV.Query.or.apply(null ,querys);
+    } else {
+      identity = identity || getRealPath();
+      query = new AV.Query("Timer");
+      query.equalTo("identity", identity);
+    }
+
+    return new Promise((resolve, reject) => {
+      query.find()
+      .then(results => resolve(results))
+      .catch(error => reject(error))
+    })
+  }
+
+  const create = (identity) => {
+    identity = identity || getRealPath();
+    return new Promise((resolve, reject) => {
+      let Todo = AV.Object.extend('Timer');
+      let todo = new Todo();
+      todo.set("times", 1);
+      todo.set("identity", identity);
+      todo.save().then(res => resolve(true), error => reject(error));
+    })
+  }
+
+  const update = (identity) => {
+    identity = identity || getRealPath();
+    return new Promise((resolve, reject) => {
+      let query = new AV.Query('Timer');
+      query.equalTo("identity", identity);
+      query.find().then(todos => {
+        todos.forEach(todo => {
+          todo.set("times", todo.attributes.times + 1);
+        });
+        return AV.Object.saveAll(todos);
+      }).then(todos => resolve(true), error => reject(error));
+    })
+  }
+
+  return {
+    isExist,
+    _get,
+    update,
+    create
+  }
+})()
+
+const calcAndWriteTimes = () => {
+  let isPost = true;
+
+  let timerAllDOM = document.querySelectorAll(".article-timer");
+
+  if(isPost) {
+    let identity = timerAllDOM[0].getAttribute("data-identity");
+    valineAPI.isExist(identity)
+    .then(exist => {
+      if(exist) {
+        return valineAPI.update(identity);
+      }
+      return new Promise(resolve => resolve(true));
+    })
+    .then( succuess => valineAPI._get(identity))
+    .then( result => timerAllDOM[0].innerText = result[0].attributes.times)
+    .catch(error => console.log(error.message))
+    return ;
+  }
+
+  let timerDOMCache = {};
+
+  for(let timerDOM of timerAllDOM) {
+    let identity = timerDOM.getAttribute("data-identity");
+    if(timerDOMCache.hasOwnProperty(identity)){
+      timerDOMCache[identity].dom.push(timerDOM);
+    }else{
+      timerDOMCache[identity] = {
+        dom: [timerDOM],
+        times: undefined
+      };
+    }
+  }
+
+  let identities = Object.keys(timerDOMCache);
+  valineAPI._get(identities).then(results => {
+    for(let result of results) {
+      let {identity, times} = result.attributes;
+      timerDOMCache[identity].times = times;
+      timerDOMCache[identity].dom.map(item => item.innerText = times);
+    }
+    for(let identity of identities) {
+      if(timerDOMCache[identity].times){
+        continue;
+      }
+      timerDOMCache[identity].dom.map(item => item.innerText = 1);
+      valineAPI.create(identity);
+    }
+  }).catch(error => console.log(error.message))
+}
+
+if(true){
+  calcAndWriteTimes();
+}
+</script>
+   
+
+</div>
+
+
+      <footer>
+  <p class="site-info">
+    博客已萌萌哒运行<span id="time-to-now"></span><span class="my-face">(●'◡'●)ﾉ♥</span>
+    <br>
+    
+    <br>
+    
+  </p>
+</footer>
+
+
+
+<script>
+const timeToNowDOM = document.querySelector("#time-to-now");
+const startTimestamp = new Date(2020, 7, 10).getTime();
+
+const updateTimeStr = () => {
+  let offset = parseInt(
+      (new Date().getTime() - startTimestamp) / 1000,
+      10
+    ),
+    day = Math.floor(offset / 86400),
+    hour = Math.floor((offset % 86400) / 3600),
+    minute = Math.floor(((offset % 86400) % 3600) / 60),
+    second = Math.floor(((offset % 86400) % 3600) % 60);
+  timeToNowDOM.innerHTML =
+    day + "天" + hour + "小时" + minute + "分钟" + second + "秒";
+  setTimeout(updateTimeStr, 500);
+}
+
+setTimeout(updateTimeStr, 500);
+</script>
+
+
+      <div class="back-to-top hidden">
+  <span>
+    <i class="iconfont icon-60"></i><span></span>%
+  </span>
+</div>
+
+<script>
+const updateIconToTop = percent => {
+  let dom = document.querySelector(".back-to-top span span");
+  dom.innerText = percent;
+  if(percent < 1) {
+    document.querySelector(".back-to-top").className = "back-to-top hidden";
+  } else {
+    document.querySelector(".back-to-top").className = "back-to-top";
+  }
+}
+
+const handleScoll = () => {
+  let isRunning = false;
+  return () => {
+    if (isRunning) return;
+    isRunning = true;
+    window.requestAnimationFrame(timestamp => {
+      let scrollTop =
+          document.documentElement.scrollTop || document.body.scrollTop,
+        scrollHeight =
+          document.documentElement.scrollHeight ||
+          document.body.scrollHeight,
+        clientHeight =
+          document.documentElement.clientHeight ||
+          document.body.clientHeight;
+      isRunning = false;
+      if (scrollTop <= 1) {
+        updateIconToTop(0);
+        return;
+      }
+      if (scrollTop + clientHeight >= scrollHeight) {
+        updateIconToTop(100);
+      } else {
+        updateIconToTop(parseInt(
+          100 * scrollTop / (scrollHeight - clientHeight),
+          10
+        ));
+      }
+    });
+  };
+}
+
+const backToTop = () => {
+  let scrollTop =
+      document.documentElement.scrollTop || document.body.scrollTop,
+    delay = 10,
+    time = 200;
+  if (scrollTop <= 20) {
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    return;
+  }
+  let step = Math.ceil(scrollTop * delay / time);
+  let timer = setInterval(() => {
+    scrollTop =
+      document.documentElement.scrollTop || document.body.scrollTop;
+    if (scrollTop - step <= 0) {
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      clearInterval(timer);
+    } else {
+      document.documentElement.scrollTop = scrollTop - step;
+      document.body.scrollTop = scrollTop - step;
+    }
+  }, delay);
+}
+
+document.addEventListener("scroll", handleScoll(), false);
+
+document.querySelector(".back-to-top").addEventListener("click", backToTop, false);
+
+</script>
+
+    </div>
+
+    
+      <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML" async></script>
+<script>
+  (() => {
+    const mathjaxConfig = {
+      showProcessingMessages: false, //关闭js加载过程信息
+      messageStyle: "none", //不显示信息
+      jax: ["input/TeX", "output/HTML-CSS"],
+      tex2jax: {
+        inlineMath: [["$", "$"], ["\\(", "\\)"]], //行内公式选择符
+        displayMath: [["$$", "$$"], ["\\[", "\\]"]], //段内公式选择符
+        skipTags: ["script", "noscript", "style", "textarea", "pre", "code", "a"] //避开某些标签
+      },
+      "HTML-CSS": {
+        availableFonts: ["STIX", "TeX"], //可选字体
+        showMathMenu: false //关闭右击菜单显示
+      }
+    }
+
+    let mathjaxInterval = setInterval(() => {
+      if(!window.MathJax){
+        return;
+      }
+      window.MathJax.Hub.Config(mathjaxConfig)
+      window.MathJax.Hub.Queue(["Typeset", MathJax.Hub, document.getElementById('app')])
+
+      clearInterval(mathjaxInterval)
+    }, 10)    
+  })()
+</script>
+    
+
+    <script src="https://cdn.bootcss.com/fancybox/3.5.2/jquery.fancybox.min.js" async></script>
+<script async>
+  let fancyTimer = setInterval(function(){
+    if(!window.$){
+      return;
+    }
+    $(document).ready(function() {
+      $(".post img").each(function () {
+        if($(this).parent().get(0).tagName.toLowerCase() === "a") {
+          return;
+        }
+        // $(this).attr("data-fancybox", "gallery"); // if you add 'data-fancybox', img will display after showed
+        var element = document.createElement("a");
+        $(element).attr("data-fancybox", "gallery");
+        $(element).attr("href", $(this).attr("src"));
+        $(this).wrap(element);
+      });
+      
+      clearInterval(fancyTimer);
+    });
+  }, 10);
+</script>
+
+    
+  </body>
+
+</html>

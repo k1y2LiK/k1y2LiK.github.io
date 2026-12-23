@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+  
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="董沅鑫, yuanxin.me@gmail.com" />
+  
+  
+  
+  <title>恶意流量分析 | 隐形卟</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  
+    <meta name="keywords" content="蓝队,流量分析,流量分析," />
+  
+
+  <script>
+    console.log('\n%c Hexo-theme-bmw v4.0 ' + '%c 🎉 https://github.com/dongyuanxin/theme-bmw 🎉\n' + '\n%c View demo online ' + '%c 🔍 https://godbmw.com/ 🔍  \n' , 'color: #fadfa3; background: #030307; padding:3px 0;', '', 'color: #fadfa3; background: #030307; padding:3px 0;', '');
+  </script>
+
+  
+    <meta name="description" content="日常随笔">
+  
+
+  
+
+  
+    <link rel="icon" href="/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/images/touch-icon.png">
+  
+
+  <link href="https://cdn.bootcss.com/fancybox/3.5.2/jquery.fancybox.min.css" rel="stylesheet">
+  
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/icon/iconfont.css">
+<link rel="stylesheet" href="/css/github-markdown.css">
+<link rel="stylesheet" href="/css/highlight.css">
+
+
+  
+<script src="/js/util.js"></script>
+<script src="/js/valine.min.js"></script>
+
+
+  
+
+  
+    <link href="https://cdn.bootcss.com/aplayer/1.10.1/APlayer.min.css" rel="stylesheet">
+    <script src="https://cdn.bootcss.com/aplayer/1.10.1/APlayer.min.js" async></script>
+  
+
+  
+    <link href="https://cdn.bootcss.com/social-share.js/1.0.16/css/share.min.css" rel="stylesheet">
+  
+  
+  <script src="//cdn.bootcss.com/jquery/3.3.1/jquery.min.js" async></script>
+  
+  
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+  <body>
+
+    
+
+    <div id="app">
+
+      <div class="header-wrap">
+  <header>
+    <div class="site-brand">
+      <div class="site-title">
+        <a href="/">日常随笔，谁家正经人谁做笔记啊 ！！！</a>
+      </div>
+    </div>
+    <nav class="site-navigation">
+      <ul class="nav-menu">
+      
+        <li class="nav-item" data-path="/">
+          
+            <a 
+              href="/"
+              target="_self"
+            >
+              主页
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/archives/">
+          
+            <a 
+              href="/archives/"
+              target="_self"
+            >
+              归档
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/categories/">
+          
+            <a 
+              href="/categories/"
+              target="_self"
+            >
+              分类
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/tags/">
+          
+            <a 
+              href="/tags/"
+              target="_self"
+            >
+              标签
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/friends/">
+          
+            <a 
+              href="/friends/"
+              target="_self"
+            >
+              友链
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/about/">
+          
+            <a 
+              href="/about/"
+              target="_self"
+            >
+              关于
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="">
+          
+            <a href="javascript:void(0);" v-else>抓到我</a>
+            <ul class="nav-menu--dropdown">
+              
+                <li>
+                  <a 
+                    href="#" 
+                    target="_blank"
+                  >
+                    Github
+                  </a>
+                </li>
+              
+                <li>
+                  <a 
+                    href="#" 
+                    target="_blank"
+                  >
+                    知乎
+                  </a>
+                </li>
+              
+            </ul>
+          
+        </li>
+      
+      </ul>
+    </nav>
+    <i class="iconfont icon-menu"></i>
+  </header>
+</div>
+
+<script>
+  let links = document.querySelectorAll('.nav-item');
+  for(let link of links){
+    let childrenLink = link.querySelector('ul');
+    link.addEventListener('mouseenter', () => {
+      if(childrenLink) {
+        childrenLink.className = "nav-menu--dropdown active";
+      }
+    })
+    link.addEventListener('mouseleave', () => {
+      if(childrenLink) {
+        childrenLink.className = "nav-menu--dropdown";
+      }
+    })
+  }
+  let rootRealPath = getRealPath(window.location.pathname, true);
+  for(let link of links) {
+    let linkPath = link.getAttribute("data-path");
+    if(linkPath && getRealPath(linkPath, true) === rootRealPath) {
+      link.className = "nav-item hover";
+    }
+  }
+
+  let iconMenu = document.querySelector("i.iconfont.icon-menu"),
+    iconMenuClicked = false;
+  let navDOM = document.querySelector("nav.site-navigation");
+  iconMenu.addEventListener("click", () => {
+    iconMenuClicked 
+      ? navDOM.className = "site-navigation active"
+      : navDOM.className = "site-navigation";
+    iconMenuClicked = !iconMenuClicked;
+  })
+</script>
+
+      
+
+
+
+
+
+
+
+
+<div class="container post-index">
+
+  
+
+<div class="post">
+  <h1 class="article-title">
+    <span>恶意流量分析</span>
+  </h1>
+  <div class="article-top-meta">
+    <span>
+      发布 : 
+      2021-03-22
+    </span>
+    
+      <span>
+        分类 : 
+          <a href="/categories/%E8%93%9D%E9%98%9F/">
+            蓝队
+          </a>
+      </span>
+    
+    
+      <span>
+        浏览 : <span class="article-timer" data-identity="恶意流量分析"></span>
+      </span>
+    
+  </div>
+
+  
+
+  <div class="article-content">
+    <div class="markdown-body">
+      <p><img src="/images/notes/110/image-20210322102047000.jpg" alt="image-20210322102047000"></p>
+<p>工具用到wireshark<br>了解tcp三次握手开始过程与结束</p>
+<p><img src="/images/notes/110/image-20210322102047001.jpg" alt="image-20210322102047001"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">tcp 三次握手</span><br><span class="line">客户端syn-----&gt;服务端（第一次握手，客户端发送syn）</span><br><span class="line">服务端syn，ack-------&gt; 客户端（服务端收到，回复syn，ack数据包，第二次握手）</span><br><span class="line">客户端ack-------&gt;服务端（客户端发送ack，回复服务器确认自己收到服务端的信息了，第三次握手）</span><br><span class="line">完成三次握手后即可开始请求数据</span><br><span class="line"></span><br><span class="line">tcp四次握手</span><br><span class="line">客户端FIN-----&gt;服务端（FIN=1，表示要关闭一个方向的连接，关掉客户端的连接）</span><br><span class="line">服务端ack-------&gt; 客户端（服务端收到信息，回复ack,关客户端那边的连接）</span><br><span class="line">这时，只关掉了客户端的连接，服务端也要关闭连接，于是服务端发起关闭FIN</span><br><span class="line">服务端FIN-------&gt; 客户端（FIN=1，表示要关闭一个方向的连接，关掉自己与客户端的连接）</span><br><span class="line">客户端ack-------&gt;服务端（客户端发送ack，可以关闭）       </span><br></pre></td></tr></table></figure>
+
+<h3 id="常见数据包结构"><a href="#常见数据包结构" class="headerlink" title="常见数据包结构"></a>常见数据包结构</h3><ul>
+<li><p>http数据包</p>
+</li>
+<li><p>Host:域名</p>
+</li>
+</ul>
+<p>X-Forwarded-For(XFF)：用来识别通过HTTP代理或负载均衡方式连接到Web服务器的客户端最原始的ip的HTTP请求头字段。代表了HTTP的请求端真实的IP</p>
+<p><img src="/images/notes/110/image-20210322102047002.png" alt="image-20210322102047002"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">XFF:头在遇到负载均衡服务器，或者代理服务器的时候。服务器会把代理的1.1.1.1加在XFF头后面，XFF可伪造。，需要确认是否存在负载均衡服务器，数量，ip地址。</span><br></pre></td></tr></table></figure>
+
+<ul>
+<li>User-Agent头：部分黑客工具默认存在特征UA头，namp，awvs，antsword,py ,baiduspider</li>
+<li>webshell文件名，可疑文件名，流量不正常，数据加密。</li>
+</ul>
+<h3 id="处理思路"><a href="#处理思路" class="headerlink" title="处理思路"></a>处理思路</h3><p>根据404返回包判断是否攻击成功不完全准确，返回404，仍旧攻击成功，id命令</p>
+<p><img src="/images/notes/110/image-20210322102047003.jpg" alt="image-20210322102047003"></p>
+<p>发现内网ip主机有对内攻击行为，需要确认源该ip主机的资产，是属于什么样的服务器，是否属于pc机，还是代理内网ip出网的代理服务器。<br>确认两个或者多个业务主机之间是否经常有交互往来，如果从来没有的，突然有一天有了，可能是属于攻击行为。</p>
+<p><img src="/images/notes/110/image-20210322102047004.png" alt="image-20210322102047004"></p>
+<h3 id="工具特征"><a href="#工具特征" class="headerlink" title="工具特征"></a>工具特征</h3><p>1.蚁剑默认UA头特征：antSword，数据内容加密base64，url，char，一些函数特征，解码查看,数据包返回查看</p>
+<p><img src="/images/notes/110/image-20210322102047005.jpg" alt="image-20210322102047005"></p>
+<p><img src="/images/notes/110/image-20210322102047006.jpg" alt="image-20210322102047006"></p>
+<p>2.Cknife C刀特征，aciton参数，z1</p>
+<p><img src="/images/notes/110/image-20210322102047007.jpg" alt="image-20210322102047007"></p>
+<p>3.哥斯拉webshell流量特征，数据包体内容加密，哥斯拉是没有get请求的，误报，加密可疑。不确定性</p>
+<p><img src="/images/notes/110/image-20210322102047008.jpg" alt="image-20210322102047008"></p>
+<h3 id="常见漏洞payload特征"><a href="#常见漏洞payload特征" class="headerlink" title="常见漏洞payload特征"></a>常见漏洞payload特征</h3><p>1.fastjson漏洞反序列化，json格式数据包请求，@type</p>
+<p><img src="/images/notes/110/image-20210322102047009.jpg" alt="image-20210322102047009"></p>
+<p>2.phpsudy后门，http头，参数不对。可疑paylaod</p>
+<p><img src="/images/notes/110/image-20210322102047010.jpg" alt="image-20210322102047010"></p>
+<p>3.shoir 反序列漏洞，特征rememberMe，还有长度大，解密判断。有回显，无回显利用方式</p>
+<p><img src="/images/notes/110/image-20210322102047011.jpg" alt="image-20210322102047011"></p>
+<p>4.stu2-045，http头context-Type：paylaod</p>
+<p><img src="/images/notes/110/image-20210322102047012.jpg" alt="image-20210322102047012"></p>
+<p>5.thinkphp5，post请求包体paylaod，method&#x3D;</p>
+<p><img src="/images/notes/110/image-20210322102047013.jpg" alt="image-20210322102047013"></p>
+<p>写shell</p>
+<p><img src="/images/notes/110/image-20210322102047014.jpg" alt="image-20210322102047014"></p>
+<p>6.tomcat put任意文件上传，返回201状态码上传成功</p>
+<p><img src="/images/notes/110/image-20210322102047015.jpg" alt="image-20210322102047015"></p>
+<p>7.weblogic xml反序列化，包体存在xml命令</p>
+<p><img src="/images/notes/110/image-20210322102047016.jpg" alt="image-20210322102047016"></p>
+<h3 id="思路排查"><a href="#思路排查" class="headerlink" title="思路排查"></a>思路排查</h3><p>1.目录扫描（目录爆破），流量中存在大量的get请求，并响应404状态码，有规律的字典，字典不断变换，攻击时间扫描间隔快慢。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">区分探测存活机制的目录扫描，通过请求不同的服务器同一个两个url字典，进行探测。有可能只是探测存活，非目录扫描</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/110/image-20210322102047017.jpg" alt="image-20210322102047017"></p>
+<p>2.通过数据包中分析请求url的文件名，数据内容，参数内容等等，加密可疑，文件名可疑，http头可疑。需要跟客户排查业务。确认是否属于正常业务的文件或者误报。<br>3.口令暴力破解，爆破密码，爆破用户名特征。</p>
+<h3 id="误报分析"><a href="#误报分析" class="headerlink" title="误报分析"></a>误报分析</h3><p>1.告警包分析，误报，下载数据包，wireshrak，分析协议，数据包，vnc，追踪http流，查看明文</p>
+<p><img src="/images/notes/110/image-20210322102047018.jpg" alt="image-20210322102047018"></p>
+<p>vnc协议认证过程数据包</p>
+<p><img src="/images/notes/110/image-20210322102047019.jpg" alt="image-20210322102047019"></p>
+<p>认证数据包</p>
+<p><img src="/images/notes/110/image-20210322102047020.jpg" alt="image-20210322102047020"></p>
+<p>认证成功</p>
+<p><img src="/images/notes/110/image-20210322102047021.jpg" alt="image-20210322102047021"></p>
+<p>2.误报，只有一次攻击告警<br>关键字搜索，payload搜索<br>3.命令执行，搜索数据包中是否存在相关命令执行的迹象或者payload，误报命令执行</p>
+<p><img src="/images/notes/110/image-20210322102047022.jpg" alt="image-20210322102047022"></p>
+<p>4.端口复用（待补充）<br>5.ICMP隧道（待补充）</p>
+
+    </div>
+  </div>
+  
+    <div class="copy-right">
+      <div class="markdown-body">
+        <blockquote>
+        
+        
+          本文作者 : 隐形卟 <br/>
+        
+        原文链接 : <a href="">https://k1y2lik.github.io/2021/03/22/%E6%81%B6%E6%84%8F%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90/</a><br>
+        版权声明 : 本博客所有文章仅用于学习，禁止用来进行一切非法用途！
+        </blockquote>
+      </div>
+    </div>
+  
+  
+  
+    <div class="social-share"
+  style="margin-top: -2rem"
+  data-wechat-qrcode-title="<p>微信扫一扫</p>"
+  data-wechat-qrcode-helper="<p>微信右上角, 扫一扫分享</p>"
+   data-sites="qzone, qq, weibo, wechat, douban, google, facebook, twitter" 
+  
+>
+  <span style="color: #6b7487; font-size: 1.4rem;">分享到: </span>
+</div>
+<script src="https://cdn.bootcss.com/social-share.js/1.0.16/js/social-share.min.js" async>
+  
+
+  
+
+  <div class="article-footer">
+    <div class="article-meta pull-left">
+      <span>
+        
+          <i class="iconfont icon-06tags"></i>标签: 
+          
+          <span class="span--tag">
+            <a href="/tags/%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90/">
+              #流量分析
+            </a>
+          </span>
+          
+        
+      </span>
+    </div>
+    <div class="article-meta pull-right">
+    </div>
+  </div>
+</div>
+
+
+  <aside id="sidebar">
+    <p id="sidebar-header"></p>
+    <ol id="sidebar-toc"></ol>
+  </aside>
+  <script async>setTimeout(generateToc, 10);</script>
+
+
+  <nav class="post-navigation">
+    
+      <div class="nav-pre">
+        <i class="iconfont icon-prev"></i>
+        上一篇:
+        <a href="/2021/03/21/Windows%20%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%BA%94%E6%80%A5%E6%80%9D%E8%B7%AF-web%20%E6%96%B9%E9%9D%A2/" target="_self">Windows 服务器应急思路-web 方面</a>
+      </div>
+    
+    
+      <div class="nav-next">
+        下一篇:
+        <a href="/2021/03/24/python%20%E5%B8%B8%E7%94%A8%E6%93%8D%E4%BD%9C%E5%90%88%E9%9B%86/" target="_self">python 常用操作合集</a>
+        <i class="iconfont icon-next"></i>
+      </div>
+    
+  </nav>
+
+  
+    <a href="#comment" class="comment-anchor"></a>
+<div class="comment-title"><i class="iconfont icon-footprint"></i> 留下足迹 <i class="iconfont icon-footprint"></i></div>
+<div id="vcomments"></div>
+
+<script defer>
+  if( true ) {
+    let path = getRealPath()
+    new Valine({
+      el: "#vcomments",
+      appId: "",
+      appKey: "",
+      notify: false,
+      verify: false,
+      avatar: "robohash",
+      placeholder: "正确填写邮箱, 才能及时收到回复哦♪(^∇^*)",
+      path
+    });
+  }
+</script>
+   
+
+  
+    <script defer>
+const valineAPI = (() => {
+  try {
+    AV.init("", "");
+  } catch(error) {}
+  const isExist = (identity) => {
+    identity = identity || getRealPath();
+    let query = new AV.Query('Timer');
+    return new Promise((resolve, reject) => {
+      query.equalTo("identity", identity);
+      query.find().then(results => {
+        resolve(results.length > 0);
+      }, error => reject(error));
+    })
+  }
+
+  const _get = (identity) => {
+    let query = null;
+    if(identity && identity instanceof Array){
+      let querys = [];
+      for(let i = 0; i < identity.length; ++i) {
+        querys[i] = new AV.Query('Timer');
+        querys[i].equalTo('identity', identity[i]);
+      }
+      query = AV.Query.or.apply(null ,querys);
+    } else {
+      identity = identity || getRealPath();
+      query = new AV.Query("Timer");
+      query.equalTo("identity", identity);
+    }
+
+    return new Promise((resolve, reject) => {
+      query.find()
+      .then(results => resolve(results))
+      .catch(error => reject(error))
+    })
+  }
+
+  const create = (identity) => {
+    identity = identity || getRealPath();
+    return new Promise((resolve, reject) => {
+      let Todo = AV.Object.extend('Timer');
+      let todo = new Todo();
+      todo.set("times", 1);
+      todo.set("identity", identity);
+      todo.save().then(res => resolve(true), error => reject(error));
+    })
+  }
+
+  const update = (identity) => {
+    identity = identity || getRealPath();
+    return new Promise((resolve, reject) => {
+      let query = new AV.Query('Timer');
+      query.equalTo("identity", identity);
+      query.find().then(todos => {
+        todos.forEach(todo => {
+          todo.set("times", todo.attributes.times + 1);
+        });
+        return AV.Object.saveAll(todos);
+      }).then(todos => resolve(true), error => reject(error));
+    })
+  }
+
+  return {
+    isExist,
+    _get,
+    update,
+    create
+  }
+})()
+
+const calcAndWriteTimes = () => {
+  let isPost = true;
+
+  let timerAllDOM = document.querySelectorAll(".article-timer");
+
+  if(isPost) {
+    let identity = timerAllDOM[0].getAttribute("data-identity");
+    valineAPI.isExist(identity)
+    .then(exist => {
+      if(exist) {
+        return valineAPI.update(identity);
+      }
+      return new Promise(resolve => resolve(true));
+    })
+    .then( succuess => valineAPI._get(identity))
+    .then( result => timerAllDOM[0].innerText = result[0].attributes.times)
+    .catch(error => console.log(error.message))
+    return ;
+  }
+
+  let timerDOMCache = {};
+
+  for(let timerDOM of timerAllDOM) {
+    let identity = timerDOM.getAttribute("data-identity");
+    if(timerDOMCache.hasOwnProperty(identity)){
+      timerDOMCache[identity].dom.push(timerDOM);
+    }else{
+      timerDOMCache[identity] = {
+        dom: [timerDOM],
+        times: undefined
+      };
+    }
+  }
+
+  let identities = Object.keys(timerDOMCache);
+  valineAPI._get(identities).then(results => {
+    for(let result of results) {
+      let {identity, times} = result.attributes;
+      timerDOMCache[identity].times = times;
+      timerDOMCache[identity].dom.map(item => item.innerText = times);
+    }
+    for(let identity of identities) {
+      if(timerDOMCache[identity].times){
+        continue;
+      }
+      timerDOMCache[identity].dom.map(item => item.innerText = 1);
+      valineAPI.create(identity);
+    }
+  }).catch(error => console.log(error.message))
+}
+
+if(true){
+  calcAndWriteTimes();
+}
+</script>
+   
+
+</div>
+
+
+      <footer>
+  <p class="site-info">
+    博客已萌萌哒运行<span id="time-to-now"></span><span class="my-face">(●'◡'●)ﾉ♥</span>
+    <br>
+    
+    <br>
+    
+  </p>
+</footer>
+
+
+
+<script>
+const timeToNowDOM = document.querySelector("#time-to-now");
+const startTimestamp = new Date(2020, 7, 10).getTime();
+
+const updateTimeStr = () => {
+  let offset = parseInt(
+      (new Date().getTime() - startTimestamp) / 1000,
+      10
+    ),
+    day = Math.floor(offset / 86400),
+    hour = Math.floor((offset % 86400) / 3600),
+    minute = Math.floor(((offset % 86400) % 3600) / 60),
+    second = Math.floor(((offset % 86400) % 3600) % 60);
+  timeToNowDOM.innerHTML =
+    day + "天" + hour + "小时" + minute + "分钟" + second + "秒";
+  setTimeout(updateTimeStr, 500);
+}
+
+setTimeout(updateTimeStr, 500);
+</script>
+
+
+      <div class="back-to-top hidden">
+  <span>
+    <i class="iconfont icon-60"></i><span></span>%
+  </span>
+</div>
+
+<script>
+const updateIconToTop = percent => {
+  let dom = document.querySelector(".back-to-top span span");
+  dom.innerText = percent;
+  if(percent < 1) {
+    document.querySelector(".back-to-top").className = "back-to-top hidden";
+  } else {
+    document.querySelector(".back-to-top").className = "back-to-top";
+  }
+}
+
+const handleScoll = () => {
+  let isRunning = false;
+  return () => {
+    if (isRunning) return;
+    isRunning = true;
+    window.requestAnimationFrame(timestamp => {
+      let scrollTop =
+          document.documentElement.scrollTop || document.body.scrollTop,
+        scrollHeight =
+          document.documentElement.scrollHeight ||
+          document.body.scrollHeight,
+        clientHeight =
+          document.documentElement.clientHeight ||
+          document.body.clientHeight;
+      isRunning = false;
+      if (scrollTop <= 1) {
+        updateIconToTop(0);
+        return;
+      }
+      if (scrollTop + clientHeight >= scrollHeight) {
+        updateIconToTop(100);
+      } else {
+        updateIconToTop(parseInt(
+          100 * scrollTop / (scrollHeight - clientHeight),
+          10
+        ));
+      }
+    });
+  };
+}
+
+const backToTop = () => {
+  let scrollTop =
+      document.documentElement.scrollTop || document.body.scrollTop,
+    delay = 10,
+    time = 200;
+  if (scrollTop <= 20) {
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    return;
+  }
+  let step = Math.ceil(scrollTop * delay / time);
+  let timer = setInterval(() => {
+    scrollTop =
+      document.documentElement.scrollTop || document.body.scrollTop;
+    if (scrollTop - step <= 0) {
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      clearInterval(timer);
+    } else {
+      document.documentElement.scrollTop = scrollTop - step;
+      document.body.scrollTop = scrollTop - step;
+    }
+  }, delay);
+}
+
+document.addEventListener("scroll", handleScoll(), false);
+
+document.querySelector(".back-to-top").addEventListener("click", backToTop, false);
+
+</script>
+
+    </div>
+
+    
+      <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML" async></script>
+<script>
+  (() => {
+    const mathjaxConfig = {
+      showProcessingMessages: false, //关闭js加载过程信息
+      messageStyle: "none", //不显示信息
+      jax: ["input/TeX", "output/HTML-CSS"],
+      tex2jax: {
+        inlineMath: [["$", "$"], ["\\(", "\\)"]], //行内公式选择符
+        displayMath: [["$$", "$$"], ["\\[", "\\]"]], //段内公式选择符
+        skipTags: ["script", "noscript", "style", "textarea", "pre", "code", "a"] //避开某些标签
+      },
+      "HTML-CSS": {
+        availableFonts: ["STIX", "TeX"], //可选字体
+        showMathMenu: false //关闭右击菜单显示
+      }
+    }
+
+    let mathjaxInterval = setInterval(() => {
+      if(!window.MathJax){
+        return;
+      }
+      window.MathJax.Hub.Config(mathjaxConfig)
+      window.MathJax.Hub.Queue(["Typeset", MathJax.Hub, document.getElementById('app')])
+
+      clearInterval(mathjaxInterval)
+    }, 10)    
+  })()
+</script>
+    
+
+    <script src="https://cdn.bootcss.com/fancybox/3.5.2/jquery.fancybox.min.js" async></script>
+<script async>
+  let fancyTimer = setInterval(function(){
+    if(!window.$){
+      return;
+    }
+    $(document).ready(function() {
+      $(".post img").each(function () {
+        if($(this).parent().get(0).tagName.toLowerCase() === "a") {
+          return;
+        }
+        // $(this).attr("data-fancybox", "gallery"); // if you add 'data-fancybox', img will display after showed
+        var element = document.createElement("a");
+        $(element).attr("data-fancybox", "gallery");
+        $(element).attr("href", $(this).attr("src"));
+        $(this).wrap(element);
+      });
+      
+      clearInterval(fancyTimer);
+    });
+  }, 10);
+</script>
+
+    
+  </body>
+
+</html>

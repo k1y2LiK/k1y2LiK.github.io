@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+  
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="董沅鑫, yuanxin.me@gmail.com" />
+  
+  
+  
+  <title>科锐c语言笔记合集 | 隐形卟</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  
+    <meta name="keywords" content="编程笔记,C语言,C语言," />
+  
+
+  <script>
+    console.log('\n%c Hexo-theme-bmw v4.0 ' + '%c 🎉 https://github.com/dongyuanxin/theme-bmw 🎉\n' + '\n%c View demo online ' + '%c 🔍 https://godbmw.com/ 🔍  \n' , 'color: #fadfa3; background: #030307; padding:3px 0;', '', 'color: #fadfa3; background: #030307; padding:3px 0;', '');
+  </script>
+
+  
+    <meta name="description" content="日常随笔">
+  
+
+  
+
+  
+    <link rel="icon" href="/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/images/touch-icon.png">
+  
+
+  <link href="https://cdn.bootcss.com/fancybox/3.5.2/jquery.fancybox.min.css" rel="stylesheet">
+  
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/icon/iconfont.css">
+<link rel="stylesheet" href="/css/github-markdown.css">
+<link rel="stylesheet" href="/css/highlight.css">
+
+
+  
+<script src="/js/util.js"></script>
+<script src="/js/valine.min.js"></script>
+
+
+  
+
+  
+    <link href="https://cdn.bootcss.com/aplayer/1.10.1/APlayer.min.css" rel="stylesheet">
+    <script src="https://cdn.bootcss.com/aplayer/1.10.1/APlayer.min.js" async></script>
+  
+
+  
+    <link href="https://cdn.bootcss.com/social-share.js/1.0.16/css/share.min.css" rel="stylesheet">
+  
+  
+  <script src="//cdn.bootcss.com/jquery/3.3.1/jquery.min.js" async></script>
+  
+  
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+  <body>
+
+    
+
+    <div id="app">
+
+      <div class="header-wrap">
+  <header>
+    <div class="site-brand">
+      <div class="site-title">
+        <a href="/">日常随笔，谁家正经人谁做笔记啊 ！！！</a>
+      </div>
+    </div>
+    <nav class="site-navigation">
+      <ul class="nav-menu">
+      
+        <li class="nav-item" data-path="/">
+          
+            <a 
+              href="/"
+              target="_self"
+            >
+              主页
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/archives/">
+          
+            <a 
+              href="/archives/"
+              target="_self"
+            >
+              归档
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/categories/">
+          
+            <a 
+              href="/categories/"
+              target="_self"
+            >
+              分类
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/tags/">
+          
+            <a 
+              href="/tags/"
+              target="_self"
+            >
+              标签
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/friends/">
+          
+            <a 
+              href="/friends/"
+              target="_self"
+            >
+              友链
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/about/">
+          
+            <a 
+              href="/about/"
+              target="_self"
+            >
+              关于
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="">
+          
+            <a href="javascript:void(0);" v-else>抓到我</a>
+            <ul class="nav-menu--dropdown">
+              
+                <li>
+                  <a 
+                    href="#" 
+                    target="_blank"
+                  >
+                    Github
+                  </a>
+                </li>
+              
+                <li>
+                  <a 
+                    href="#" 
+                    target="_blank"
+                  >
+                    知乎
+                  </a>
+                </li>
+              
+            </ul>
+          
+        </li>
+      
+      </ul>
+    </nav>
+    <i class="iconfont icon-menu"></i>
+  </header>
+</div>
+
+<script>
+  let links = document.querySelectorAll('.nav-item');
+  for(let link of links){
+    let childrenLink = link.querySelector('ul');
+    link.addEventListener('mouseenter', () => {
+      if(childrenLink) {
+        childrenLink.className = "nav-menu--dropdown active";
+      }
+    })
+    link.addEventListener('mouseleave', () => {
+      if(childrenLink) {
+        childrenLink.className = "nav-menu--dropdown";
+      }
+    })
+  }
+  let rootRealPath = getRealPath(window.location.pathname, true);
+  for(let link of links) {
+    let linkPath = link.getAttribute("data-path");
+    if(linkPath && getRealPath(linkPath, true) === rootRealPath) {
+      link.className = "nav-item hover";
+    }
+  }
+
+  let iconMenu = document.querySelector("i.iconfont.icon-menu"),
+    iconMenuClicked = false;
+  let navDOM = document.querySelector("nav.site-navigation");
+  iconMenu.addEventListener("click", () => {
+    iconMenuClicked 
+      ? navDOM.className = "site-navigation active"
+      : navDOM.className = "site-navigation";
+    iconMenuClicked = !iconMenuClicked;
+  })
+</script>
+
+      
+
+
+
+
+
+
+
+
+<div class="container post-index">
+
+  
+
+<div class="post">
+  <h1 class="article-title">
+    <span>科锐c语言笔记合集</span>
+  </h1>
+  <div class="article-top-meta">
+    <span>
+      发布 : 
+      2022-03-06
+    </span>
+    
+      <span>
+        分类 : 
+          <a href="/categories/%E7%BC%96%E7%A8%8B%E7%AC%94%E8%AE%B0/">
+            编程笔记
+          </a>
+      </span>
+    
+    
+      <span>
+        浏览 : <span class="article-timer" data-identity="科锐c语言笔记合集"></span>
+      </span>
+    
+  </div>
+
+  
+
+  <div class="article-content">
+    <div class="markdown-body">
+      <h3 id="一-字节补码"><a href="#一-字节补码" class="headerlink" title="一.字节补码"></a>一.字节补码</h3><p>一个字节等于8个bit：1 byte&#x3D;8bit<br>求补：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">1byte：0x0~0xff，16进制为0x100,表达范围为全集</span><br><span class="line">例：如有一个数值B，0x100-B得到B的值叫做补集。也叫做对B求补。（凡是补码的进位都丢掉,求补是运算，补码是编码）</span><br><span class="line">速算方法为取反+1</span><br><span class="line">故公式为：A-B=A+~B+1 ,(进位丢失)</span><br><span class="line">neg 为求补符号</span><br><span class="line">求补：A&gt;0,neg A&lt; 0,A&lt;0,neg A &gt; 0</span><br></pre></td></tr></table></figure>
+
+<p>补码：<br>在（16进制中，最高有效位大于等于8的都是负数）</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">补码规则：</span><br><span class="line">1. 最高有效位为符号位，用来表达数值的符号，如果这个数为正数，那么最高有效位必然为0，反之</span><br><span class="line">2.负数其他位求补后存放,正数不变</span><br><span class="line">例如 -58 求补</span><br><span class="line">0011 1010</span><br><span class="line">1100 0101 +1 =1100 0110=0xc6</span><br></pre></td></tr></table></figure>
+
+<p>VC6.0 常用快捷键：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">F1 帮组</span><br><span class="line">F5 调试运行</span><br><span class="line">CTRL + F5 直接运行</span><br><span class="line">F7 编译+链接</span><br><span class="line">CTRL + F7 仅编译</span><br><span class="line">F9 设置/取消断点</span><br><span class="line">F10 步过</span><br><span class="line">F11 步入</span><br></pre></td></tr></table></figure>
+
+
+<h3 id="二-内存存储方式"><a href="#二-内存存储方式" class="headerlink" title="二.内存存储方式"></a>二.内存存储方式</h3><p>小尾存储：小的数存在前面，大的数存在后面</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">如：123456</span><br><span class="line">内存中存为：654321</span><br></pre></td></tr></table></figure>
+
+<p>大尾方式则相反。<br>内存存储数据方法：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">S EEEE EEEE PPPP PPPP PPPP PPPP PPPP PPP</span><br><span class="line">s:表示符号位，0表示正数，1表示负数</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">如正数789.75f</span><br><span class="line">二进制为：11 0111 1111.11</span><br><span class="line">科学计算法：小数点往左边移动9位 得到 1.10111111111 * 10^9</span><br><span class="line">S EEEEEEEE PPPP PPPP PPPP PPPP PPPP PPP</span><br><span class="line">s=0 </span><br><span class="line">EEEEEEEE=9+127=136=1000 1000</span><br><span class="line">然后得到</span><br><span class="line">S EEEEEEEE PPPP PPPP PPPP PPPP PPPP PPP</span><br><span class="line">0 10001000 1011111111100000000</span><br><span class="line">PPPP PPPP PPPP PPPP PPP来源:二进制数 1.10111111111 存储时去掉.前面得1得到10111111111，后面补0</span><br><span class="line">分组组成16进制：</span><br><span class="line">0 10001000 10111111111000000000000</span><br><span class="line">0100 0100 0101 1111 1111 0000 0000 0000</span><br><span class="line">4	   4    5    F   F    0     0	0</span><br><span class="line">最终以小尾方式存储为：00 F0 5F 44</span><br><span class="line">		   </span><br></pre></td></tr></table></figure>
+
+
+<h3 id="三-switch与if-原理"><a href="#三-switch与if-原理" class="headerlink" title="三.switch与if 原理"></a>三.switch与if 原理</h3><p>switch</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">switch </span><br><span class="line">    1.每个case分支访问效率代价均等</span><br><span class="line">    2.不管怎么调整case的位置都不会影响它们的访问效率</span><br></pre></td></tr></table></figure>
+
+<p>if</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">if </span><br><span class="line">    1.有访问执行优先级，越是靠前的执行判断访问快</span><br><span class="line">    2.最差的访问效率，是访问n 个if else分支-1，如有8个分支，要访问7次</span><br></pre></td></tr></table></figure>
+
+
+<h3 id="四-c语言三种调用传参约定"><a href="#四-c语言三种调用传参约定" class="headerlink" title="四.c语言三种调用传参约定"></a>四.c语言三种调用传参约定</h3><p>调用约定：指在调用函数时的调用时的约束</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">调用约定主要约定以下的内容：</span><br><span class="line">1.约定函数参数的传递顺序（是左往右还是右往左）</span><br><span class="line">2.参数的存储媒介（栈或者是寄存器）</span><br><span class="line">3.谁负责释放参数空间（有且仅有一分去实施）</span><br><span class="line">4.返回值的存储媒介（栈或者寄存器）</span><br></pre></td></tr></table></figure>
+
+<p>3种调用约定<br>caller 调用者<br>callee 被调用方</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">__cdecl :函数参数按从右往左的方向传递，使用栈空间传递参数，有caller 负责释放参数空间，返回值在寄存器</span><br><span class="line">__stdcall:函数参数按从右往左的方向传递，使用栈空间传递参数，有callee 负责释放参数空间，返回值在寄存器</span><br><span class="line">__fastcall:函数参数按从右往左的方向传递，前两个参数使用寄存器传递,其余各使用栈空间传递参数，有callee 负责释放参数空间，返回值在寄存器</span><br></pre></td></tr></table></figure>
+
+<p>进入执行函数的内存栈变化</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">  传入参数</span><br><span class="line">1. 保存函数返回后应该执行的代码地址，简称为“返回地址”</span><br><span class="line">2.	保存calller的栈底位置信息</span><br><span class="line">3.	更新当前栈底到callee的栈位置</span><br><span class="line">4.	为局部变量申请空间（使用栈保存局部变量）</span><br><span class="line">在c语言使用/Zi + /Od 编译选项的时候局部空间初值初始化为0XCCCCCCCCCCCCC 中文“烫烫烫烫烫”</span><br><span class="line">5.	保存其他受影响的寄存器</span><br><span class="line">6.	执行函数体</span><br></pre></td></tr></table></figure>
+
+<p>例如</p>
+<p><img src="/images/notes/095/image-20211207224836000.jpg" alt="image-20211207224836000"></p>
+<p>mian函数人口分析</p>
+<p><img src="/images/notes/095/image-20211207224836001.jpg" alt="image-20211207224836001"></p>
+<p>mian函数调用ShowPrime函数分析</p>
+<p><img src="/images/notes/095/image-20211207224836002.jpg" alt="image-20211207224836002"></p>
+<p>执行完函数栈内存变化</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">1.	恢复保存的寄存器</span><br><span class="line">2.	释放局部变量的空间</span><br><span class="line">3.	恢复调用方的栈底</span><br><span class="line">4A. 如果是__fastcall 或者是__stdcall ,取回返回地址并按此更新流程的同时，释放参数空间</span><br><span class="line">4B.	如果是__cdecl ,取回返回地址并按此更新流程的同时，流程回到caller</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">出栈只是把栈顶的位置移到栈底的位置，修改栈顶位置，而栈里面的空间不会自动清除</span><br></pre></td></tr></table></figure>
+
+
+<h3 id="五-初识数组内存访问"><a href="#五-初识数组内存访问" class="headerlink" title="五.初识数组内存访问"></a>五.初识数组内存访问</h3><p>1.基本认识</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line">数组特性：数组元素的类型一致，排列连续</span><br><span class="line">1.数组名	：表示数组第0个元素的地址常量</span><br><span class="line"></span><br><span class="line">2.下标运算规则</span><br><span class="line">例：</span><br><span class="line"></span><br><span class="line">type ary[M];</span><br><span class="line">int n=...;</span><br><span class="line">ary[n],ary数组第n个的内存地址的计算公式是：</span><br><span class="line">(int)ary + sizeof(type)*n</span><br><span class="line"></span><br><span class="line">当n=2时，</span><br><span class="line"> &amp;ary[2]与(int)ary + sizeof(int)*2两个不同的表达是一样的</span><br><span class="line">&amp;ary[n]与(int)ary + sizeof(int)*n 一样</span><br><span class="line"></span><br><span class="line">&amp;ary[n*3-5]与(int)ary + sizeof(int)*(n*3-5) 一样</span><br><span class="line"></span><br><span class="line">规则：</span><br><span class="line">type ary[M];</span><br><span class="line">int n=...;</span><br><span class="line">ary[n],ary数组第n个的内存地址的计算公式是：</span><br><span class="line">(int)ary + sizeof(type)*n</span><br><span class="line"></span><br><span class="line">1.必须有两个操作数,一个操作数必须是某类型的地址，另一个操作数必须为整型类</span><br><span class="line">2.取出某类型的地址代入到上述公式中ary部分，</span><br><span class="line">  取出整型代入到上述公式中n部分，</span><br><span class="line">  取出数组元素的类型代入到上述公式中type部分</span><br></pre></td></tr></table></figure>
+
+<p>2.进阶运算</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line">练习实验代码(思考下面的代码能不能通过编译，是否会报错，是否会正常运行)</span><br><span class="line">int n=5;</span><br><span class="line">int ary[5]=&#123;1,2,3,4,5&#125;;</span><br><span class="line">printf(&quot;%08x\r\n&quot;,&amp;ary[2]);</span><br><span class="line">printf(&quot;%08x\r\n&quot;,&amp;ary[-2]);</span><br><span class="line">printf(&quot;%08x\r\n&quot;,&amp;ary[n+6]);</span><br><span class="line">printf(&quot;%08x\r\n&quot;,&amp;ary[ary[2]]);</span><br><span class="line">printf(&quot;%08x\r\n&quot;,&amp;n[ary]);</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">利用下标运算规则手动计算输出结果：</span><br><span class="line">(int)ary + sizeof(type)*n</span><br><span class="line">1.必须有两个操作数,一个操作数必须是某类型的地址，另一个操作数必须为整型类</span><br><span class="line">2.取出某类型的地址代入到上述公式中ary部分，</span><br><span class="line">  取出整型代入到上述公式中n部分，</span><br><span class="line">  取出数组元素的类型代入到上述公式中type部分</span><br><span class="line">//假如ary分配的内存地址为0x0018ff30</span><br><span class="line"> //int 类型占空间4个字节</span><br><span class="line">printf(&quot;%08x\r\n&quot;,&amp;ary[2]);//(int)0x0018ff30 + sizeof(4)*2=0x0018ff38</span><br><span class="line">printf(&quot;%08x\r\n&quot;,&amp;ary[-2]);//(int)0x0018ff30 + sizeof(4)*(-2)=0x0018ff30-0x8=0x0018ff28</span><br><span class="line">printf(&quot;%08x\r\n&quot;,&amp;ary[n+6]);//(int)0x0018ff30 + sizeof(4)*(5+6)=0x0018ff30+0x2c=0x0018ff5c</span><br><span class="line">printf(&quot;%08x\r\n&quot;,&amp;ary[ary[2]]);//(int)0x0018ff30 + sizeof(4)*3=0x0018ff30+0xc=0x0018ff3c</span><br><span class="line">printf(&quot;%08x\r\n&quot;,&amp;n[ary]);//(int)0x0018ff30 + sizeof(4)*5=0x0018ff30+0x14=0x0018ff44</span><br></pre></td></tr></table></figure>
+
+<p>3.访问其他内存内容</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">如有要求：我们在程序中想要访问某个内存地址的内容，该怎么访问，例如要访问内存地址0x00400000里面的4个字节的内容</span><br><span class="line">还是套用下标运算规则</span><br><span class="line">//假如ary分配的内存地址为0x0018ff30</span><br><span class="line"></span><br><span class="line">int n=5;</span><br><span class="line">int ary[5]=&#123;1,2,3,4,5&#125;;</span><br><span class="line">printf(&quot;%08x\r\n&quot;,&amp;ary[n]);</span><br><span class="line">推算过程：</span><br><span class="line">//0x00400000 &gt; 0x0018ff30</span><br><span class="line">//使(int)ary + sizeof(type)*n=0x00400000</span><br><span class="line">//(int)ary + sizeof(type)*n</span><br><span class="line">(int)ary + sizeof(type)*n=0x00400000</span><br><span class="line">sizeof(int)*n=0x00400000-(int)ary</span><br><span class="line">n=(0x00400000-(int)ary) /sizeof(int)</span><br><span class="line">printf(&quot;%08x\r\n&quot;,ary[(0x00400000-(int)ary) /sizeof(int)]);//结果显示</span><br></pre></td></tr></table></figure>
+
+<p>4.获取程序入口点内存地址</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">套用下标运算规则</span><br><span class="line">//假如ary分配的内存地址为0x0018ff30</span><br><span class="line"></span><br><span class="line">int n=5;</span><br><span class="line">int ary[5]=&#123;1,2,3,4,5&#125;;</span><br><span class="line">推算过程：</span><br><span class="line">//0x00400000 一般是程序MZ头地址，0x0040003c地址里面的值指向PE头地址，PE头+0x28字节指向的内存地址存放着一个值k，</span><br><span class="line">k+0x00400000就是程序入口点</span><br><span class="line">//使(int)ary + sizeof(type)*n=0x00400000</span><br><span class="line">//(int)ary + sizeof(type)*n</span><br><span class="line">//n=n+0x0040003c+0x28</span><br><span class="line">//获取0x0040003c地址值</span><br><span class="line">n=(0x0040003c-(int)ary) /sizeof(int)</span><br><span class="line">//获取程序入口点地址</span><br><span class="line">n=n+0x00400000+0x28</span><br><span class="line">//获取k值</span><br><span class="line">n=ary[(n-(int)ary) /sizeof(int)]</span><br><span class="line">printf(&quot;%08x\r\n&quot;,n+0x00400000);//结果显示</span><br></pre></td></tr></table></figure>
+
+
+<h3 id="六-多维数组-内存初识"><a href="#六-多维数组-内存初识" class="headerlink" title="六.多维数组 内存初识"></a>六.多维数组 内存初识</h3><p>二维数组是一个特殊的一维数组，这个数组的元素不是基本数据类型，而是数组</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line">type ary[N][M]=·······</span><br><span class="line">ary[x] address is :</span><br><span class="line">	(int)ary+sizeof(type[M])*x</span><br><span class="line"></span><br><span class="line">得到其元素一维数组的首地址</span><br><span class="line">int ary[x][y] address is:</span><br><span class="line">二维数组寻址公式：</span><br><span class="line">(int)ary +sizeof(type[M])*x +sizeof(type)*y</span><br><span class="line"></span><br><span class="line">访问数组某一个元素的内存地址，二维数组在访问的时候，编译器是通过两次计算才得到内存地址</span><br><span class="line">int ay[2][3]=&#123;</span><br><span class="line">    &#123;1,2,3&#125;,//ary[0]</span><br><span class="line">    &#123;4,5,6&#125;//ary[1]</span><br><span class="line">&#125;;</span><br><span class="line">int x=2;</span><br><span class="line">int y=7;</span><br><span class="line">//查看汇编代码结构等同</span><br><span class="line">printf(&quot;%08x\r\n&quot;,&amp;ary[x][y]);// 常规寻址，可读性强</span><br><span class="line">printf(&quot;%08x\r\n&quot;,(int)ary+sizeof(int[3])*x + sizeof(int)*y);//实际上编译器汇编寻址本质 (int)ary 得到是二维数组分配的首地址+ sizeof(int[3]) 得到是二维数组里面一维数组得数据类型地址*x +  sizeof(int)*y 一维数组具体值地址，int[3] 代表有3个连续的元素</span><br><span class="line">//等同</span><br><span class="line">printf(&quot;%08x\r\n&quot;,&amp;ary[x]);</span><br><span class="line">printf(&quot;%08x\r\n&quot;,(int)ary+sizeof(int[2])*x);// </span><br><span class="line"></span><br><span class="line">二维数组寻址公式：</span><br><span class="line">(int)ary +sizeof(type[M])*x +sizeof(type)*y</span><br><span class="line">可推导（优化为）：</span><br><span class="line">(int)ary +sizeof(type)M*x +sizeof(type)*y</span><br><span class="line">(int)ary +sizeof(type)*(M*x+y)</span><br><span class="line"></span><br><span class="line">int *p=&amp;ary[0][0];</span><br><span class="line">printf(&quot;%08x\r\n&quot;,&amp;ary[x][y]);</span><br><span class="line">printf(&quot;%08x\r\n&quot;,&amp;p(3*x+y));// </span><br></pre></td></tr></table></figure>
+
+<p>三维数组或者多维推导</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br></pre></td><td class="code"><pre><span class="line">编译器在寻址多维数组时也是逐步降维寻址</span><br><span class="line">三维</span><br><span class="line">type ary[L][N][M]=·······</span><br><span class="line"></span><br><span class="line">int ary[x][y][z] address is:</span><br><span class="line">推导公式（与二维推导一维同理）</span><br><span class="line">(int)ary + sizeof(type[N][M])*x + sizeof(type[M])*y + sizeof(type)*z</span><br><span class="line">优化得：</span><br><span class="line">(int)ary + sizeof(type)M*N*x + sizeof(type)M*y + sizeof(type)*z</span><br><span class="line">(int)ary + sizeof(type)*(M*N*x + M*y + z)</span><br><span class="line">(int)ary + sizeof(type)*(M*(N*x+y+z))</span><br><span class="line"></span><br><span class="line">代码案例</span><br><span class="line">int ay[2][3][4]=&#123;</span><br><span class="line">    &#123;</span><br><span class="line">    &#123;1,2,3,4&#125;,</span><br><span class="line">    &#123;4,5,6,7&#125;,</span><br><span class="line">    &#123;7,8,9,0&#125;</span><br><span class="line">	&#125;,</span><br><span class="line">    &#123;</span><br><span class="line">    &#123;10,20,30,40&#125;,</span><br><span class="line">    &#123;40,50,60,70&#125;,</span><br><span class="line">    &#123;70,80,90,00&#125;</span><br><span class="line">	&#125;</span><br><span class="line">&#125;;</span><br><span class="line">int x=2;</span><br><span class="line">int y=7;</span><br><span class="line">int z=-1;</span><br><span class="line"></span><br><span class="line">//等同</span><br><span class="line">printf(&quot;%08x\r\n&quot;,&amp;ary[x][y][z]);</span><br><span class="line">printf(&quot;%08x\r\n&quot;,(int)ary + sizeof(int[3][4])*2 + sizeof(int[4])*7 + sizeof(int)*(-1));// </span><br></pre></td></tr></table></figure>
+
+
+<h3 id="七-编译常识"><a href="#七-编译常识" class="headerlink" title="七.编译常识"></a>七.编译常识</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">在vc6.0中给变量初始化赋值为另外一个变量时，编译是不允许通过的。（而在c++则可以编译通过）</span><br><span class="line">如下代码</span><br><span class="line">int a=1;</span><br><span class="line">static int b=a;//编译时不允许编译，编译不通过</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">变量，常量在分配内存空间时是按照其所属性分配在同区域的内存中</span><br><span class="line">导出： 提供某个符号给其他的模块使用</span><br><span class="line">导入：使用其他模块中的符号</span><br></pre></td></tr></table></figure>
+
+<h6 id="静态局部变量"><a href="#静态局部变量" class="headerlink" title="静态局部变量"></a>静态局部变量</h6><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">静态变量的本质实际上就是受编译器按语法约束的全局变量</span><br><span class="line">定义：为标示符分配内存单元处</span><br><span class="line">声明：通知编译器标识存在，并非书写错误</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">1.静态局部变量：也是一个全局变量，只不过是编译器限制了使用范围，采用了名称粉粹命名方式，正常来说局部静态变量只初始化一次</span><br><span class="line">不同的厂商不同的编译器版本不同标准</span><br><span class="line"></span><br><span class="line">举例：</span><br><span class="line">static int snTest=999;//编译期间写给编译器看的，声明</span><br><span class="line">在编译器来看，在编译之后并没有产生实际的汇编代码，直接在编译的时候当作全局变量初始化了。</span><br><span class="line">语法解析来说这就是为什么在静态变量只执行一次，后面再也不执行赋值了</span><br><span class="line">2.当静态局部变量的初始化为常量时，编译器并不产生代码，如在定义常量时下断点会断不到初始化那一行；当为初始化定义为变量时就产生代码</span><br><span class="line">3.</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/095/image-20211219005533000.jpg" alt="image-20211219005533000"></p>
+<h6 id="为什么静态局部变量只能赋值一次"><a href="#为什么静态局部变量只能赋值一次" class="headerlink" title="为什么静态局部变量只能赋值一次"></a>为什么静态局部变量只能赋值一次</h6><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">在设计编译器在对静态局部变量赋值的时候，会在程序中多分配一个二进制位，以byte为单位给静态局部变量，用来作为标识静态局部变量是否已经赋值，如果赋值了，则设置标志位为1</span><br><span class="line">，每次赋值都判断该标志位，在如下的代码中(&amp;snTest)[-1]=0;的作用就是设置该标志位为0，之后可以每次进来这个函数都重新赋值。</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/095/image-20211219005533001.jpg" alt="image-20211219005533001"></p>
+<p><img src="/images/notes/095/image-20211219005533002.jpg" alt="image-20211219005533002"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">如当有三个静态局部变量时，都赋值完为07，二进制111</span><br><span class="line">snTest为第一位</span><br><span class="line">snTest为第二位</span><br><span class="line">snTest为第三位</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/095/image-20211219005533003.jpg" alt="image-20211219005533003"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">作用域实际上是编译器按C标准所规定的语法做出了访问限制（是在代码编译阶段实行的）</span><br><span class="line">在一定条件下可以绕过访问限制，内圈作用域绕过限制可以访问到外圈的作用域（好比全局变量是属于外圈的作用域，而内部的函数是属于内圈）</span><br><span class="line"></span><br><span class="line">变量的作用域		例子					生命周期</span><br><span class="line">块作用域：		块&#123;&#125;括号里面的变量	  函数的开始到函数的结束（结构与函数作用域一样）</span><br><span class="line">函数作用域：	    参数和局部变量		  函数的开始到函数的结束</span><br><span class="line">文件作用域		 静态全局变量			 程序开始运行到程序结束（从所处模块装载到所处模块卸载）</span><br><span class="line">工程作用域</span><br><span class="line">进程作用域		 全局变量			  程序开始运行到程序结束 （从所处模块装载到所处模块卸载）</span><br><span class="line"></span><br><span class="line">变量的生命期</span><br></pre></td></tr></table></figure>
+
+<p>各区域存储</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">只读数据区存放数据：</span><br><span class="line">1.有const声明的全局变量</span><br><span class="line">2.字符串常量</span><br></pre></td></tr></table></figure>
+
+<p>在main函数执行之前的时候会进行_cinit(),会初始化浮点胁处理器，初始化全局变量（分官方的全局变量，我们程序自己定义的全局变量）</p>
+<p><img src="/images/notes/095/image-20211219005533004.jpg" alt="image-20211219005533004"></p>
+<h3 id="八-宏"><a href="#八-宏" class="headerlink" title="八.宏"></a>八.宏</h3><p><img src="/images/notes/095/image-20220218231446000.jpg" alt="image-20220218231446000"></p>
+<p><img src="/images/notes/095/image-20220218231446001.jpg" alt="image-20220218231446001"></p>
+<p>6.编译器内置宏：获取版本号宏，等</p>
+<h5 id="宏作用"><a href="#宏作用" class="headerlink" title="宏作用"></a>宏作用</h5><p>宏有很多作用，如</p>
+<h6 id="1-兼容性宏"><a href="#1-兼容性宏" class="headerlink" title="1.兼容性宏"></a>1.兼容性宏</h6><p>看如下的for循环代码中的n,在vc6.0中，n在此的作用域是局部变量，而不是块作用域，而在vs2019等版本中，下面的代码n的作用域与vc6.0是则正相反的，会导致编译不通过<br>而要使当代码需要移植到vs2019和vc6.0环境中，都可以编译通过时，下面的代码中添加宏定义</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">#define for if(1)for</span><br><span class="line"></span><br><span class="line">编译后为</span><br><span class="line">//由于if(1) 的作用，int n就处在了if里面的作用域，int n变成了块作用域。只要是在符号&quot;&#123;&#125;&quot;里面定义的变量都是属于它这个&quot;&#123;&#125;&quot;里面的块作用域。</span><br><span class="line">if(1)</span><br><span class="line">&#123;</span><br><span class="line">	for(int n=0;n&lt;5;n++)</span><br><span class="line">    &#123;</span><br><span class="line">    	printf(&quot;Hello far&quot;);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line">if(1)</span><br><span class="line">&#123;</span><br><span class="line">	for(int n=0;n&lt;5;n++)</span><br><span class="line">    &#123;</span><br><span class="line">    	printf(&quot;Hello far&quot;);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/095/image-20220218231446002.jpg" alt="image-20220218231446002"></p>
+<h6 id="2-宏条件编译"><a href="#2-宏条件编译" class="headerlink" title="2.宏条件编译"></a>2.宏条件编译</h6><p>在开发编译过程中，有需要需要调试打印一下调试的信息，可能代码太多，需要打印的东西也很多，但在正式发行版本的时候，这些调试的信息不能显示出来，就可以使用条件编译来选择是否打印输出调试信息。</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">条件编译的结构</span><br><span class="line"></span><br><span class="line">定义宏</span><br><span class="line">#define IS_DEBUG </span><br><span class="line"></span><br><span class="line">.......</span><br><span class="line">#ifdef IS_DEBUG</span><br><span class="line">	代码块1</span><br><span class="line">#else</span><br><span class="line">	代码块2</span><br><span class="line">#endif</span><br><span class="line">......</span><br><span class="line"></span><br><span class="line">在上述代码中，如果我们需要打印输出调试信息，就定义宏IS_DEBUG,到正式发布版本时，就可以把宏 IS_DEBUG 去掉，这样代码块2的代码就会参与编译，而在整个编译完之后代码1的代码</span><br><span class="line">不会参与编译，也就是编译后的代码并没有if else分支</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/095/image-20220218231446003.jpg" alt="image-20220218231446003"></p>
+<h6 id="编码字节"><a href="#编码字节" class="headerlink" title="编码字节"></a>编码字节</h6><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">char ch=&#x27;a&#x27;;//单字节 0-FF,255 </span><br><span class="line">wchar_t wch=L&#x27;a&#x27;;//加L代表宽字节，两个字节 0-FFFF,0-65535</span><br><span class="line">在使用unicode方法存储的时候，打印输出调试也要使用相应得unicode输出打印方法</span><br></pre></td></tr></table></figure>
+
+
+<h3 id="九-指针"><a href="#九-指针" class="headerlink" title="九.指针"></a>九.指针</h3><p>指针中最要注意的两个事项<br>一、状态</p>
+<h6 id="理想的指针在任何时候都可以只可以有两种状态中的一种，有效状态和NULL状态。"><a href="#理想的指针在任何时候都可以只可以有两种状态中的一种，有效状态和NULL状态。" class="headerlink" title="理想的指针在任何时候都可以只可以有两种状态中的一种，有效状态和NULL状态。"></a>理想的指针在任何时候都可以只可以有两种状态中的一种，有效状态和NULL状态。</h6><h6 id="什么是指针，指针的声明定义方式"><a href="#什么是指针，指针的声明定义方式" class="headerlink" title="什么是指针，指针的声明定义方式"></a>什么是指针，指针的声明定义方式</h6><h6 id="指针是一个具有解释方式信息的地址"><a href="#指针是一个具有解释方式信息的地址" class="headerlink" title="指针是一个具有解释方式信息的地址"></a>指针是一个具有解释方式信息的地址</h6><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">声明方式：类型 *变量名=状态</span><br><span class="line">如：</span><br><span class="line">int *p=NULL;</span><br><span class="line"></span><br><span class="line">在声明指针之后，编译器编译时会对指针进行强类型检查，如果指针赋值的地址与指针的类型不一致，会产生编译错误。编译不通过</span><br><span class="line">在下面的案例图中，</span><br><span class="line">p=&amp;n;//是把变量n的地址存到了p，p里面的值实际上是n在内存中的地址。</span><br><span class="line">//输出的结果是999，在此过程中：由于p里面存的地址是n变量的地址，*代表还需要进行一次取p里面地址的，去访问取到的地址的值</span><br><span class="line">//*p---访问p里面的值，发现存的是一个地址--&gt;n变量的地址--&gt;访问n地址---&gt;取到999</span><br><span class="line">printf(&quot;%x\r\n&quot;,*p);//所以是间接访问</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/095/image-20220221113054000.jpg" alt="image-20220221113054000"></p>
+<p>内存图</p>
+<p><img src="/images/notes/095/image-20220221113054001.jpg" alt="image-20220221113054001"></p>
+<p>二、使用指针容易出现问题的地方</p>
+<h6 id="1-指针函数"><a href="#1-指针函数" class="headerlink" title="1.指针函数"></a>1.指针函数</h6><p>指针函数就是返回值是指针的函数<br>指针函数案例</p>
+<p><img src="/images/notes/095/image-20220221113054002.jpg" alt="image-20220221113054002"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">容易发生的错误且很难查的出来</span><br><span class="line">在下图中，GetMax函数的两个参数，是在函数分配的局部变量，然而不管最后返回的是x还是y的地址，都是GetMax函数的局部变量地址。</span><br><span class="line">在GetMax函数调用完后，该函数的分配的栈空间会被回收，然后在被其他的函数使用，从而导致GetMax函数返回的地址被覆盖其他值。最后再次输出返回值就会发生改变</span><br><span class="line">调用函数</span><br><span class="line">printf(&quot;%d\r\n&quot;,GetMax(6,8));</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/095/image-20220221113054003.jpg" alt="image-20220221113054003"></p>
+<p>案例2</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">如下图代码，在szBuf是函数*foo局部声明的变量空间，在代码最后return 回去了，返回的是指向当时szBuf的内存地址。</span><br><span class="line">*foo函数执行完后，一但有其他的函数调用就会覆盖掉szBuf所分配的地址，地址里面的&quot;Hello world&quot; 就会变成其他的值。</span><br><span class="line">（int ary[400] 是扩大了*foo所分配的栈空间，但是如果其他的函数被调用所分配的栈空间大于分配给*foo函数的栈空间，*foo返回szBuf的地址就会被覆盖）</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/095/image-20220221113054004.jpg" alt="image-20220221113054004"></p>
+<h6 id="2-函数指针"><a href="#2-函数指针" class="headerlink" title="2.函数指针"></a>2.函数指针</h6><p>什么是函数指针？</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">在一个int类型的数组中，，一个int型的数组可以存放到一个int型的数组指针，然后通过指针进行读取</span><br><span class="line">同样一个函数也可以放到这个函数类型的指针变量中，然后通过指针变量进行引用执行，这样的指针叫做函数指针</span><br><span class="line"></span><br><span class="line">如有一个函数</span><br><span class="line">void Myfun(int x)&#123;</span><br><span class="line">    printf(&quot;x=%d\n&quot;,x);</span><br><span class="line">&#125;</span><br><span class="line">那么fun的的函数指针可以这样声明：void (*fun)(int)</span><br><span class="line">调用的时候：(*fun)(2)</span><br><span class="line"></span><br><span class="line">函数指针的长度大小：</span><br><span class="line"></span><br><span class="line">fun=&amp;Myfun;</span><br><span class="line">sizeof(Myfun);//获取函数指针常量大小，为1</span><br><span class="line">sizeof(fun);//获取fun函数指针变量的大小，为4</span><br></pre></td></tr></table></figure>
+
+<p>函数指针变量是一个变量，也可以作为其他函数的参数用来使用</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br></pre></td><td class="code"><pre><span class="line">已有函数Myfun</span><br><span class="line">void Myfun(int x)&#123;</span><br><span class="line">    printf(&quot;x=%d\n&quot;,x);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">定义一个函数指针类型:typedef 函数返回类型(* 指针名称)(参数表)</span><br><span class="line">关键词 : typedef</span><br><span class="line">定义函数Myfun指针类型： typedef void(*FunType)(int);</span><br><span class="line">定义声明函数指针变量定义的方式：类型名 (调用约定* 指针变量名)()</span><br><span class="line">定义函数指针变量：void(*funType)(int); //(*funType) 右边的括号不能省略</span><br><span class="line"></span><br><span class="line">看下面的代码：</span><br><span class="line">//定义一个函数指针类型 FunType</span><br><span class="line">typedef void(*FunType)(int);</span><br><span class="line"></span><br><span class="line">//有三个函数A，B，C</span><br><span class="line">void myFunA(int x)</span><br><span class="line">&#123;</span><br><span class="line">    printf(&quot;myFunA: %d\n&quot;,x);</span><br><span class="line">&#125;</span><br><span class="line">void myFunB(int x)</span><br><span class="line">&#123;</span><br><span class="line">    printf(&quot;myFunB: %d\n&quot;,x);</span><br><span class="line">&#125;</span><br><span class="line">void myFunC(int x)</span><br><span class="line">&#123;</span><br><span class="line">    printf(&quot;myFunC: %d\n&quot;,x);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">//设计一个FunType函数类型作为参数进行传参</span><br><span class="line">void callFun(FunType fp,int x)</span><br><span class="line">&#123;</span><br><span class="line">    fp(x);//通过fp的指针执行传递进来的函数，注意fp所指的函数有一个参数</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">主函数main:</span><br><span class="line">//传入函数指针常量，作为回调函数</span><br><span class="line">callFun(myFunA,11);</span><br></pre></td></tr></table></figure>
+
+<p>函数指针的特点作用：运行时可以修改程序的行为，运行前无法预知调用何处</p>
+<h6 id="设计理念"><a href="#设计理念" class="headerlink" title="设计理念"></a>设计理念</h6><p>斗地主，可以选择方法性洗牌，在PlayCard中可以通过参数的形式来选择洗牌发牌后的排序方法。</p>
+<p><img src="/images/notes/095/image-20220221113054005.jpg" alt="image-20220221113054005"></p>
+<h5 id="3-指针数组"><a href="#3-指针数组" class="headerlink" title="3.指针数组"></a>3.指针数组</h5><p>指针数组，就是一个数组，但是它的类型为指针，常说的变长字符串数组就是一个指针数组<br>我们来看定长数组与变长数组的定义声明方式与内存存储区别</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">定长数组：char szBuf[][3]=&#123;</span><br><span class="line">	&quot;abc&quot;,</span><br><span class="line">    &quot;123&quot;,</span><br><span class="line">    &quot;456&quot;</span><br><span class="line">&#125;</span><br><span class="line">在定长数组中，存储的字符串长度不能超过3个字节，一旦超过将会无法通过编译，且该数组在内存中分配的空间是一个连续定长的，直接存储的就是数组的内容。</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/095/image-20220221113054006.jpg" alt="image-20220221113054006"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">指针数组(变长数组)：char *szBuf[]=&#123;</span><br><span class="line">	&quot;abcde&quot;,</span><br><span class="line">    &quot;hello world!&quot;</span><br><span class="line">    &quot;C and C++&quot;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">指针数组中可以随意存储任意长度的字符串，在内存中数组存储的是每一个字符串的内存地址，要经过再次访问字符串的内存地址才可以访问到字符串，也就是间接访问。</span><br><span class="line">指针内存地址作为数组的元素，可以使存储更紧凑，访问效率也高一些。</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/095/image-20220221113054007.jpg" alt="image-20220221113054007"></p>
+<h6 id="指针数组的访问公式"><a href="#指针数组的访问公式" class="headerlink" title="指针数组的访问公式"></a>指针数组的访问公式</h6><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">指针数组公式</span><br><span class="line">[数组名]是[数组第0个元素]类型的指针常量</span><br><span class="line">[二维数组]的元素是[一维数组]</span><br><span class="line">[对某类型的指针]做*运算，得到[某类型]的标示符引用</span><br><span class="line"></span><br><span class="line">指针加法公式</span><br><span class="line">type *p=...;</span><br><span class="line">int n=...;</span><br><span class="line">p + n == (type *const)((int)p + sizeof(type)*n)</span><br><span class="line">p+n得到type*类型的指针常量</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/095/image-20220221113054008.jpg" alt="image-20220221113054008"></p>
+<p>如下计算输出的结果<br>题目及内存地址：</p>
+<p><img src="/images/notes/095/image-20220221113054009.jpg" alt="image-20220221113054009"></p>
+<p>正确的结果：<br>套用公式</p>
+<p><img src="/images/notes/095/image-20220221113054010.jpg" alt="image-20220221113054010"></p>
+<p><img src="/images/notes/095/image-20220221113054011.jpg" alt="image-20220221113054011"></p>
+<h5 id="4-数组指针"><a href="#4-数组指针" class="headerlink" title="4.数组指针"></a>4.数组指针</h5><p>指向数组的指针叫数组指针</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">int ary[2][4]=&#123;</span><br><span class="line">&#123;0x10,0x20,0x30,0x40&#125;,</span><br><span class="line">&#123;0x50,0x60,0x70,0x80&#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">定义一个指针ary数组的指针，由于ary的元素是int[4];</span><br><span class="line">int (*p)[4]=ary;</span><br><span class="line">在下图内存中，p与ary的内存地址都是指向同一个0x0018ff28 </span><br></pre></td></tr></table></figure>
+
+<p>做题测试</p>
+<p><img src="/images/notes/095/image-20220221113054012.jpg" alt="image-20220221113054012"></p>
+<p>手动计算出上面打印输出的结果<br>解题结果及过程</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">int ary[2][4]=&#123;</span><br><span class="line">&#123;0x10,0x20,0x30,0x40&#125;,</span><br><span class="line">&#123;0x50,0x60,0x70,0x80&#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">定义一个指针ary数组的指针，由于ary的元素是int[4];</span><br><span class="line">int (*p)[4]=ary;</span><br><span class="line">在这代码中，p与ary数组同级别，ary的是两个一维数组，所以ary的元素是int[4]类型，所以p指针类型也是int[4]</span><br><span class="line">在计算过程中[对某类型的指针]做*运算，得到[某类型]的标示符引用：就是对ary做*ary的相关运算就是对int类型运算，p同理</span><br><span class="line">再做**ary运算的时候，就是取到真正的值了，此时再做运算就是十进制的类型了。</span><br><span class="line"></span><br><span class="line">在此指针p中，</span><br><span class="line">p[1]==*(p+1)</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/095/image-20220221113054013.jpg" alt="image-20220221113054013"></p>
+<p><img src="/images/notes/095/image-20220221113054014.jpg" alt="image-20220221113054014"></p>
+<p><img src="/images/notes/095/image-20220221113054015.jpg" alt="image-20220221113054015"></p>
+<p>5.指向指针的指针</p>
+<p><img src="/images/notes/095/image-20220221113054016.jpg" alt="image-20220221113054016"></p>
+<h3 id="十、结构体"><a href="#十、结构体" class="headerlink" title="十、结构体"></a>十、结构体</h3><h5 id="结构体内存对齐"><a href="#结构体内存对齐" class="headerlink" title="结构体内存对齐"></a>结构体内存对齐</h5><p>在定义结构体中，给结构体的成员变量分配内存空间中涉及到内存对齐的问题。<br>下面是结构体内存对齐的计算方法及案例：<br>计算公式如图：</p>
+<p><img src="/images/notes/095/image-20220306233740000.jpg" alt="image-20220306233740000"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">根据图可以得出想要知道结构体的内存分配大小及对齐，需要知道三个条件：</span><br><span class="line">1. Zp</span><br><span class="line">2.offset</span><br><span class="line">3.Align</span><br><span class="line"></span><br><span class="line">其中在VC6中Zp的默认值是8 byte，</span><br><span class="line">在编译选项中可以设置Zp</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/095/image-20220306233740001.jpg" alt="image-20220306233740001"></p>
+<p>计算案例：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">有结构体 tagPerson</span><br><span class="line"></span><br><span class="line">struct tagPerson</span><br><span class="line">&#123;</span><br><span class="line">	int nID;</span><br><span class="line">    double dblScore;</span><br><span class="line">    char Szname[5];</span><br><span class="line">    unsigned short int nAge;</span><br><span class="line">    char cGender;</span><br><span class="line">    float fHeight;</span><br><span class="line">    float fWeight;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line">第一步：计算成员size</span><br><span class="line"></span><br><span class="line">默认对齐Zp为8 byte</span><br><span class="line">成员变量在结构体中的偏移量为offset</span><br><span class="line">计算公式为：offset要满足 offset % min(Zp,sizeof(member type))==0</span><br><span class="line">int nID;//为结构体第一个成员，offset为0,由于int占4 字节</span><br><span class="line">double dblScore;//offser=0+4=4,代入公式：offset % min(Zp,sizeof(member type))==0；4 % min(8,sizeof(double))==0；4 % min(8,8)==0；由于4%8不等于0，4会一直++，直到8%8=0，最终offset=8，由于double还需要占8个字节，到下一个成员变量时offset为8+8=16</span><br><span class="line">char Szname[5];//offset=16;代入公式计算offset是否满足16 % min(8,1)==0；16%1==0，满足加上char数组占的5个字节，offset=16+5;</span><br><span class="line">unsigned short int nAge;//offset=21，21 % min(8,2)==0；offset++，22%2=0</span><br><span class="line">char cGender;//offset=22+2=24; 24% min(8,1)==0；</span><br><span class="line">float fHeight;//offset=24+1=25; 25% min(8,4)==0；offset++,28%4==0</span><br><span class="line">float fWeight;//offset=28+4=32; 32% min(8,4)==0；最后成员size等于32+4=36</span><br><span class="line"></span><br><span class="line">第二步：计算结构体自身成员变量对齐值 Align</span><br><span class="line">Align满足条件：</span><br><span class="line">Align等于所有成员变量中类型占内存空间最大的值，Align=max(sizeof(member1 type),sizeof(member12 type),.....,sizeof(memberN type))，在这一步成员变量类型中double类型最大8字节</span><br><span class="line">得到成员Align之后，再与Zp比较取最小的</span><br><span class="line">Align=min(Zp,Align)；//Align=min(8,8)</span><br><span class="line"></span><br><span class="line">第三步：计算结构体真正占用的内存空间 size</span><br><span class="line">size满足：</span><br><span class="line">size%Align==0；</span><br><span class="line">在第一步中得到size为36字节，第二步得到Align为8</span><br><span class="line">36%8!=0,size++,最后40%8==0，所以最后结构体对齐后的内存大小为40</span><br></pre></td></tr></table></figure>
+
+
+<h3 id="C语言指针理解"><a href="#C语言指针理解" class="headerlink" title="C语言指针理解"></a>C语言指针理解</h3><p>c语言数据类型，占用宽度大小</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">在c语言中，每一种类型数据都应该要知道它的特性：占用宽度大小，可以进行什么运算，怎么赋值。</span><br><span class="line"></span><br><span class="line">char 类型，字符类型：占用1个字节</span><br><span class="line">short 类型 ，短整型：占用2个字节</span><br><span class="line">int 类型，整型型：占用4个字节</span><br><span class="line"></span><br><span class="line">结构体：是根据结构体内有多少个什么类型的变量来决定它的占用字节</span><br></pre></td></tr></table></figure>
+
+<p>c语言指针</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br></pre></td><td class="code"><pre><span class="line">在任何一个数据类型后面加上一个或者多个“*”符号就是一个新的类型数据，这种类型叫指针：</span><br><span class="line">int* x; char** a; short*** b;</span><br><span class="line">标准写法：类型* +变量名，如 int* x;</span><br><span class="line">标准赋值： 类型* + 变量名=(类型*)+值,如 int** x=(int**)100;</span><br><span class="line"></span><br><span class="line">带*类型占用宽度字节大小：</span><br><span class="line">只要是带*类型都是占用4个字节宽度大小。不管它是 short* ,还是char*，或者int*</span><br><span class="line"></span><br><span class="line">可以进行的运算特征：</span><br><span class="line">带*符号类型能进行加减操作，但是类型必须要一直，如int* 只能和int* 进行加减，不能和int**，进行加减，带*符号数量一定要一致。</span><br><span class="line">运算规则：结果=（类型* - 一个*的宽度）-（类型* - 一个*的宽度），如</span><br><span class="line">带*类型变量 + N  =  带*类型变量 + N*(去掉一个*后类型的宽度)						</span><br><span class="line">带*类型变量 - N  =  带*类型变量 - N*(去掉一个*后类型的宽度)	</span><br><span class="line"></span><br><span class="line">short* a;</span><br><span class="line">short* b;</span><br><span class="line">a=(short*)50</span><br><span class="line">b=(short*)30</span><br><span class="line">short c=a-b;//结果等于20，short* 是占4个类型，去掉一个*之后变为short占用2个字节</span><br><span class="line">	</span><br><span class="line">总结：</span><br><span class="line">1、两个类型相同的带*类型的变量可以进行减法操作.						</span><br><span class="line">2、想减的结果要除以去掉一个*的数据的宽度.					</span><br><span class="line"></span><br><span class="line">						</span><br></pre></td></tr></table></figure>
+
+    </div>
+  </div>
+  
+    <div class="copy-right">
+      <div class="markdown-body">
+        <blockquote>
+        
+        
+          本文作者 : 隐形卟 <br/>
+        
+        原文链接 : <a href="">https://k1y2lik.github.io/2022/03/06/%E7%A7%91%E9%94%90c%E8%AF%AD%E8%A8%80%E7%AC%94%E8%AE%B0%E5%90%88%E9%9B%86/</a><br>
+        版权声明 : 本博客所有文章仅用于学习，禁止用来进行一切非法用途！
+        </blockquote>
+      </div>
+    </div>
+  
+  
+  
+    <div class="social-share"
+  style="margin-top: -2rem"
+  data-wechat-qrcode-title="<p>微信扫一扫</p>"
+  data-wechat-qrcode-helper="<p>微信右上角, 扫一扫分享</p>"
+   data-sites="qzone, qq, weibo, wechat, douban, google, facebook, twitter" 
+  
+>
+  <span style="color: #6b7487; font-size: 1.4rem;">分享到: </span>
+</div>
+<script src="https://cdn.bootcss.com/social-share.js/1.0.16/js/social-share.min.js" async>
+  
+
+  
+
+  <div class="article-footer">
+    <div class="article-meta pull-left">
+      <span>
+        
+          <i class="iconfont icon-06tags"></i>标签: 
+          
+          <span class="span--tag">
+            <a href="/tags/C%E8%AF%AD%E8%A8%80/">
+              #C语言
+            </a>
+          </span>
+          
+        
+      </span>
+    </div>
+    <div class="article-meta pull-right">
+    </div>
+  </div>
+</div>
+
+
+  <aside id="sidebar">
+    <p id="sidebar-header"></p>
+    <ol id="sidebar-toc"></ol>
+  </aside>
+  <script async>setTimeout(generateToc, 10);</script>
+
+
+  <nav class="post-navigation">
+    
+      <div class="nav-pre">
+        <i class="iconfont icon-prev"></i>
+        上一篇:
+        <a href="/2022/02/15/%E5%AE%9A%E4%BD%8D%E5%9F%9F%E5%86%85%E7%AE%A1%E7%90%86%E5%91%98%E5%9F%9F%E7%99%BB%E5%BD%95%E7%94%A8%E6%88%B7/" target="_self">定位域内管理员域登录用户</a>
+      </div>
+    
+    
+      <div class="nav-next">
+        下一篇:
+        <a href="/2022/03/07/CVE-2021-4034%20%E6%BC%8F%E6%B4%9E%20polkit%20%E6%8F%90%E6%9D%83/" target="_self">CVE-2021-4034 漏洞 polkit 提权</a>
+        <i class="iconfont icon-next"></i>
+      </div>
+    
+  </nav>
+
+  
+    <a href="#comment" class="comment-anchor"></a>
+<div class="comment-title"><i class="iconfont icon-footprint"></i> 留下足迹 <i class="iconfont icon-footprint"></i></div>
+<div id="vcomments"></div>
+
+<script defer>
+  if( true ) {
+    let path = getRealPath()
+    new Valine({
+      el: "#vcomments",
+      appId: "",
+      appKey: "",
+      notify: false,
+      verify: false,
+      avatar: "robohash",
+      placeholder: "正确填写邮箱, 才能及时收到回复哦♪(^∇^*)",
+      path
+    });
+  }
+</script>
+   
+
+  
+    <script defer>
+const valineAPI = (() => {
+  try {
+    AV.init("", "");
+  } catch(error) {}
+  const isExist = (identity) => {
+    identity = identity || getRealPath();
+    let query = new AV.Query('Timer');
+    return new Promise((resolve, reject) => {
+      query.equalTo("identity", identity);
+      query.find().then(results => {
+        resolve(results.length > 0);
+      }, error => reject(error));
+    })
+  }
+
+  const _get = (identity) => {
+    let query = null;
+    if(identity && identity instanceof Array){
+      let querys = [];
+      for(let i = 0; i < identity.length; ++i) {
+        querys[i] = new AV.Query('Timer');
+        querys[i].equalTo('identity', identity[i]);
+      }
+      query = AV.Query.or.apply(null ,querys);
+    } else {
+      identity = identity || getRealPath();
+      query = new AV.Query("Timer");
+      query.equalTo("identity", identity);
+    }
+
+    return new Promise((resolve, reject) => {
+      query.find()
+      .then(results => resolve(results))
+      .catch(error => reject(error))
+    })
+  }
+
+  const create = (identity) => {
+    identity = identity || getRealPath();
+    return new Promise((resolve, reject) => {
+      let Todo = AV.Object.extend('Timer');
+      let todo = new Todo();
+      todo.set("times", 1);
+      todo.set("identity", identity);
+      todo.save().then(res => resolve(true), error => reject(error));
+    })
+  }
+
+  const update = (identity) => {
+    identity = identity || getRealPath();
+    return new Promise((resolve, reject) => {
+      let query = new AV.Query('Timer');
+      query.equalTo("identity", identity);
+      query.find().then(todos => {
+        todos.forEach(todo => {
+          todo.set("times", todo.attributes.times + 1);
+        });
+        return AV.Object.saveAll(todos);
+      }).then(todos => resolve(true), error => reject(error));
+    })
+  }
+
+  return {
+    isExist,
+    _get,
+    update,
+    create
+  }
+})()
+
+const calcAndWriteTimes = () => {
+  let isPost = true;
+
+  let timerAllDOM = document.querySelectorAll(".article-timer");
+
+  if(isPost) {
+    let identity = timerAllDOM[0].getAttribute("data-identity");
+    valineAPI.isExist(identity)
+    .then(exist => {
+      if(exist) {
+        return valineAPI.update(identity);
+      }
+      return new Promise(resolve => resolve(true));
+    })
+    .then( succuess => valineAPI._get(identity))
+    .then( result => timerAllDOM[0].innerText = result[0].attributes.times)
+    .catch(error => console.log(error.message))
+    return ;
+  }
+
+  let timerDOMCache = {};
+
+  for(let timerDOM of timerAllDOM) {
+    let identity = timerDOM.getAttribute("data-identity");
+    if(timerDOMCache.hasOwnProperty(identity)){
+      timerDOMCache[identity].dom.push(timerDOM);
+    }else{
+      timerDOMCache[identity] = {
+        dom: [timerDOM],
+        times: undefined
+      };
+    }
+  }
+
+  let identities = Object.keys(timerDOMCache);
+  valineAPI._get(identities).then(results => {
+    for(let result of results) {
+      let {identity, times} = result.attributes;
+      timerDOMCache[identity].times = times;
+      timerDOMCache[identity].dom.map(item => item.innerText = times);
+    }
+    for(let identity of identities) {
+      if(timerDOMCache[identity].times){
+        continue;
+      }
+      timerDOMCache[identity].dom.map(item => item.innerText = 1);
+      valineAPI.create(identity);
+    }
+  }).catch(error => console.log(error.message))
+}
+
+if(true){
+  calcAndWriteTimes();
+}
+</script>
+   
+
+</div>
+
+
+      <footer>
+  <p class="site-info">
+    博客已萌萌哒运行<span id="time-to-now"></span><span class="my-face">(●'◡'●)ﾉ♥</span>
+    <br>
+    
+    <br>
+    
+  </p>
+</footer>
+
+
+
+<script>
+const timeToNowDOM = document.querySelector("#time-to-now");
+const startTimestamp = new Date(2020, 7, 10).getTime();
+
+const updateTimeStr = () => {
+  let offset = parseInt(
+      (new Date().getTime() - startTimestamp) / 1000,
+      10
+    ),
+    day = Math.floor(offset / 86400),
+    hour = Math.floor((offset % 86400) / 3600),
+    minute = Math.floor(((offset % 86400) % 3600) / 60),
+    second = Math.floor(((offset % 86400) % 3600) % 60);
+  timeToNowDOM.innerHTML =
+    day + "天" + hour + "小时" + minute + "分钟" + second + "秒";
+  setTimeout(updateTimeStr, 500);
+}
+
+setTimeout(updateTimeStr, 500);
+</script>
+
+
+      <div class="back-to-top hidden">
+  <span>
+    <i class="iconfont icon-60"></i><span></span>%
+  </span>
+</div>
+
+<script>
+const updateIconToTop = percent => {
+  let dom = document.querySelector(".back-to-top span span");
+  dom.innerText = percent;
+  if(percent < 1) {
+    document.querySelector(".back-to-top").className = "back-to-top hidden";
+  } else {
+    document.querySelector(".back-to-top").className = "back-to-top";
+  }
+}
+
+const handleScoll = () => {
+  let isRunning = false;
+  return () => {
+    if (isRunning) return;
+    isRunning = true;
+    window.requestAnimationFrame(timestamp => {
+      let scrollTop =
+          document.documentElement.scrollTop || document.body.scrollTop,
+        scrollHeight =
+          document.documentElement.scrollHeight ||
+          document.body.scrollHeight,
+        clientHeight =
+          document.documentElement.clientHeight ||
+          document.body.clientHeight;
+      isRunning = false;
+      if (scrollTop <= 1) {
+        updateIconToTop(0);
+        return;
+      }
+      if (scrollTop + clientHeight >= scrollHeight) {
+        updateIconToTop(100);
+      } else {
+        updateIconToTop(parseInt(
+          100 * scrollTop / (scrollHeight - clientHeight),
+          10
+        ));
+      }
+    });
+  };
+}
+
+const backToTop = () => {
+  let scrollTop =
+      document.documentElement.scrollTop || document.body.scrollTop,
+    delay = 10,
+    time = 200;
+  if (scrollTop <= 20) {
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    return;
+  }
+  let step = Math.ceil(scrollTop * delay / time);
+  let timer = setInterval(() => {
+    scrollTop =
+      document.documentElement.scrollTop || document.body.scrollTop;
+    if (scrollTop - step <= 0) {
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      clearInterval(timer);
+    } else {
+      document.documentElement.scrollTop = scrollTop - step;
+      document.body.scrollTop = scrollTop - step;
+    }
+  }, delay);
+}
+
+document.addEventListener("scroll", handleScoll(), false);
+
+document.querySelector(".back-to-top").addEventListener("click", backToTop, false);
+
+</script>
+
+    </div>
+
+    
+      <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML" async></script>
+<script>
+  (() => {
+    const mathjaxConfig = {
+      showProcessingMessages: false, //关闭js加载过程信息
+      messageStyle: "none", //不显示信息
+      jax: ["input/TeX", "output/HTML-CSS"],
+      tex2jax: {
+        inlineMath: [["$", "$"], ["\\(", "\\)"]], //行内公式选择符
+        displayMath: [["$$", "$$"], ["\\[", "\\]"]], //段内公式选择符
+        skipTags: ["script", "noscript", "style", "textarea", "pre", "code", "a"] //避开某些标签
+      },
+      "HTML-CSS": {
+        availableFonts: ["STIX", "TeX"], //可选字体
+        showMathMenu: false //关闭右击菜单显示
+      }
+    }
+
+    let mathjaxInterval = setInterval(() => {
+      if(!window.MathJax){
+        return;
+      }
+      window.MathJax.Hub.Config(mathjaxConfig)
+      window.MathJax.Hub.Queue(["Typeset", MathJax.Hub, document.getElementById('app')])
+
+      clearInterval(mathjaxInterval)
+    }, 10)    
+  })()
+</script>
+    
+
+    <script src="https://cdn.bootcss.com/fancybox/3.5.2/jquery.fancybox.min.js" async></script>
+<script async>
+  let fancyTimer = setInterval(function(){
+    if(!window.$){
+      return;
+    }
+    $(document).ready(function() {
+      $(".post img").each(function () {
+        if($(this).parent().get(0).tagName.toLowerCase() === "a") {
+          return;
+        }
+        // $(this).attr("data-fancybox", "gallery"); // if you add 'data-fancybox', img will display after showed
+        var element = document.createElement("a");
+        $(element).attr("data-fancybox", "gallery");
+        $(element).attr("href", $(this).attr("src"));
+        $(this).wrap(element);
+      });
+      
+      clearInterval(fancyTimer);
+    });
+  }, 10);
+</script>
+
+    
+  </body>
+
+</html>

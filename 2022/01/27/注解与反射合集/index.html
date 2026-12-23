@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+  
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="董沅鑫, yuanxin.me@gmail.com" />
+  
+  
+  
+  <title>注解与反射合集 | 隐形卟</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+  
+    <meta name="keywords" content="编程笔记,Java,Java," />
+  
+
+  <script>
+    console.log('\n%c Hexo-theme-bmw v4.0 ' + '%c 🎉 https://github.com/dongyuanxin/theme-bmw 🎉\n' + '\n%c View demo online ' + '%c 🔍 https://godbmw.com/ 🔍  \n' , 'color: #fadfa3; background: #030307; padding:3px 0;', '', 'color: #fadfa3; background: #030307; padding:3px 0;', '');
+  </script>
+
+  
+    <meta name="description" content="日常随笔">
+  
+
+  
+
+  
+    <link rel="icon" href="/images/favicon.ico">
+    <link rel="apple-touch-icon" href="/images/touch-icon.png">
+  
+
+  <link href="https://cdn.bootcss.com/fancybox/3.5.2/jquery.fancybox.min.css" rel="stylesheet">
+  
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/icon/iconfont.css">
+<link rel="stylesheet" href="/css/github-markdown.css">
+<link rel="stylesheet" href="/css/highlight.css">
+
+
+  
+<script src="/js/util.js"></script>
+<script src="/js/valine.min.js"></script>
+
+
+  
+
+  
+    <link href="https://cdn.bootcss.com/aplayer/1.10.1/APlayer.min.css" rel="stylesheet">
+    <script src="https://cdn.bootcss.com/aplayer/1.10.1/APlayer.min.js" async></script>
+  
+
+  
+    <link href="https://cdn.bootcss.com/social-share.js/1.0.16/css/share.min.css" rel="stylesheet">
+  
+  
+  <script src="//cdn.bootcss.com/jquery/3.3.1/jquery.min.js" async></script>
+  
+  
+
+<meta name="generator" content="Hexo 8.1.1"></head>
+
+  <body>
+
+    
+
+    <div id="app">
+
+      <div class="header-wrap">
+  <header>
+    <div class="site-brand">
+      <div class="site-title">
+        <a href="/">日常随笔，谁家正经人谁做笔记啊 ！！！</a>
+      </div>
+    </div>
+    <nav class="site-navigation">
+      <ul class="nav-menu">
+      
+        <li class="nav-item" data-path="/">
+          
+            <a 
+              href="/"
+              target="_self"
+            >
+              主页
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/archives/">
+          
+            <a 
+              href="/archives/"
+              target="_self"
+            >
+              归档
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/categories/">
+          
+            <a 
+              href="/categories/"
+              target="_self"
+            >
+              分类
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/tags/">
+          
+            <a 
+              href="/tags/"
+              target="_self"
+            >
+              标签
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/friends/">
+          
+            <a 
+              href="/friends/"
+              target="_self"
+            >
+              友链
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="/about/">
+          
+            <a 
+              href="/about/"
+              target="_self"
+            >
+              关于
+            </a>
+          
+        </li>
+      
+        <li class="nav-item" data-path="">
+          
+            <a href="javascript:void(0);" v-else>抓到我</a>
+            <ul class="nav-menu--dropdown">
+              
+                <li>
+                  <a 
+                    href="#" 
+                    target="_blank"
+                  >
+                    Github
+                  </a>
+                </li>
+              
+                <li>
+                  <a 
+                    href="#" 
+                    target="_blank"
+                  >
+                    知乎
+                  </a>
+                </li>
+              
+            </ul>
+          
+        </li>
+      
+      </ul>
+    </nav>
+    <i class="iconfont icon-menu"></i>
+  </header>
+</div>
+
+<script>
+  let links = document.querySelectorAll('.nav-item');
+  for(let link of links){
+    let childrenLink = link.querySelector('ul');
+    link.addEventListener('mouseenter', () => {
+      if(childrenLink) {
+        childrenLink.className = "nav-menu--dropdown active";
+      }
+    })
+    link.addEventListener('mouseleave', () => {
+      if(childrenLink) {
+        childrenLink.className = "nav-menu--dropdown";
+      }
+    })
+  }
+  let rootRealPath = getRealPath(window.location.pathname, true);
+  for(let link of links) {
+    let linkPath = link.getAttribute("data-path");
+    if(linkPath && getRealPath(linkPath, true) === rootRealPath) {
+      link.className = "nav-item hover";
+    }
+  }
+
+  let iconMenu = document.querySelector("i.iconfont.icon-menu"),
+    iconMenuClicked = false;
+  let navDOM = document.querySelector("nav.site-navigation");
+  iconMenu.addEventListener("click", () => {
+    iconMenuClicked 
+      ? navDOM.className = "site-navigation active"
+      : navDOM.className = "site-navigation";
+    iconMenuClicked = !iconMenuClicked;
+  })
+</script>
+
+      
+
+
+
+
+
+
+
+
+<div class="container post-index">
+
+  
+
+<div class="post">
+  <h1 class="article-title">
+    <span>注解与反射合集</span>
+  </h1>
+  <div class="article-top-meta">
+    <span>
+      发布 : 
+      2022-01-27
+    </span>
+    
+      <span>
+        分类 : 
+          <a href="/categories/%E7%BC%96%E7%A8%8B%E7%AC%94%E8%AE%B0/">
+            编程笔记
+          </a>
+      </span>
+    
+    
+      <span>
+        浏览 : <span class="article-timer" data-identity="注解与反射合集"></span>
+      </span>
+    
+  </div>
+
+  
+
+  <div class="article-content">
+    <div class="markdown-body">
+      <h3 id="反射-reflection"><a href="#反射-reflection" class="headerlink" title="反射 reflection"></a>反射 reflection</h3><p>java，c，c++是属于静态语言，所谓静态语言，就是在运行时结构不可变的语言，但是由于java中反射机制的存在，可以利用反射机制获得类似动态语言的特性，使java称为”准动态语言”，使java在编程时更加灵活。<br>反射</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">反射机制允许程序在执行期借助于Reflection API取得任何类的内部信息，并能直接操作任意对象的内部属性及方法</span><br><span class="line">正常方式:引入需要的&quot;包类名称&quot;---&gt;通过new实例化---&gt;取得实例化对象</span><br><span class="line">反射方式:实例化对象---&gt;getClass()方法----&gt;得到完整的&quot;包类名称&quot;</span><br></pre></td></tr></table></figure>
+
+<p>具有class对象得类型</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">class：外部类，成员内部类，静态内部类，局部内部类，匿名内部类</span><br><span class="line">interface:接口</span><br><span class="line">[]： 数组</span><br><span class="line">enum:枚举</span><br><span class="line">Annotation:注解@inteface</span><br><span class="line">primitive type：基本数据类型</span><br><span class="line">void </span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line">一个类在内存中只有一个class对象</span><br><span class="line">一个类被加载后，类的整体结构都会被封装在class对象中</span><br><span class="line"></span><br><span class="line">package com.reflection;</span><br><span class="line"></span><br><span class="line">public class demo1 &#123;</span><br><span class="line">    public static void main(String[] args) throws ClassNotFoundException&#123;</span><br><span class="line">        //通过反射获取类的class对象</span><br><span class="line">        Class c1=Class.forName(&quot;com.reflection.User&quot;);</span><br><span class="line">        System.out.println(c1);</span><br><span class="line">        Class c2=Class.forName(&quot;com.reflection.User&quot;);</span><br><span class="line">        Class c3=Class.forName(&quot;com.reflection.User&quot;);</span><br><span class="line">        Class c4=Class.forName(&quot;com.reflection.User&quot;);</span><br><span class="line">        //一个类在内存中只有一个class对象</span><br><span class="line">        //一个类被加载后，类的整体结构都会被封装在class对象中</span><br><span class="line">        System.out.println(c1.hashCode());</span><br><span class="line">        System.out.println(c2.hashCode());</span><br><span class="line">        System.out.println(c3.hashCode());</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line">class User&#123;</span><br><span class="line">    private String  name;</span><br><span class="line">    private  String id;</span><br><span class="line">    private String  age;</span><br><span class="line"></span><br><span class="line">    public User(String name,String id,String age) &#123;</span><br><span class="line">        this.name=name;</span><br><span class="line">        this.id=id;</span><br><span class="line">        this.age=age;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">最后输出的class对象的hashcode都是一样的</span><br></pre></td></tr></table></figure>
+
+<p>class类常用方法</p>
+<p><img src="/images/notes/102/image-20220127005422000.jpg" alt="image-20220127005422000"></p>
+<p>获取类的class对象的几种方法</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">//1.直接通过实例化对象获取Class类名</span><br><span class="line">//2.通过Class.forName获得</span><br><span class="line">//3.直接通过类名.class 获得</span><br><span class="line">//获取父类getSuperclass()</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br></pre></td><td class="code"><pre><span class="line">package com.reflection;</span><br><span class="line"></span><br><span class="line">import java.nio.channels.ClosedSelectorException;</span><br><span class="line"></span><br><span class="line">public class demo2 &#123;</span><br><span class="line">    public static void main (String[] args) throws ClassNotFoundException&#123;</span><br><span class="line">        //创建一个实例化对象</span><br><span class="line">        Person person=new Student();</span><br><span class="line">        System.out.println(&quot;这个人是:&quot;+person.name);</span><br><span class="line">        //1.直接通过实例化对象获取Class类名</span><br><span class="line">        Class c1=person.getClass();</span><br><span class="line">        System.out.println(c1+&quot;哈希是:&quot;+c1.hashCode());</span><br><span class="line">        //2.通过forName获得</span><br><span class="line">        Class c2=Class.forName(&quot;com.reflection.Student&quot;);</span><br><span class="line">        System.out.println(c2+&quot;哈希是:&quot;+c2.hashCode());</span><br><span class="line">        //3.直接通过类名.class 获得</span><br><span class="line">        Class c3=Student.class;</span><br><span class="line">        System.out.println(c3+&quot;哈希是:&quot;+c3.hashCode());</span><br><span class="line">        //获取Student父类类型</span><br><span class="line">        Class cperson=c1.getSuperclass();</span><br><span class="line">        System.out.println(cperson+&quot;父类哈希是:&quot;+cperson.hashCode());</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line">class Person&#123;</span><br><span class="line">    String name;</span><br><span class="line">    public Person() &#123;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    public Person(String name) &#123;</span><br><span class="line">        this.name = name;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    @Override</span><br><span class="line">    public String toString() &#123;</span><br><span class="line">        return &quot;Person&#123;&quot; +</span><br><span class="line">                &quot;name=&#x27;&quot; + name + &#x27;\&#x27;&#x27; +</span><br><span class="line">                &#x27;&#125;&#x27;;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line">class Student extends Person&#123;</span><br><span class="line">    public Student() &#123;</span><br><span class="line">        this.name=&quot;学生&quot;;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>发生类的初始化的情况：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">类的引用分为两种情况：</span><br><span class="line">一、类的主动引用（一定会发生初始化）</span><br><span class="line">1.当虚拟机启动时，先初始化main所在方法的类</span><br><span class="line">2.new一个类的对象</span><br><span class="line">3.调用类的静态成员（除final常量）和静态方法</span><br><span class="line">4.使用java.lang.reflection包的方法对类进行反射调用</span><br><span class="line">5.当初始化一个类，如果父类没有被初始化，先会初始化它的父类</span><br><span class="line"></span><br><span class="line">二、类的被动引用（不会发生初始化）</span><br><span class="line">1.当访问一个静态域时，只有真正声明这个域的类才会被初始化。（当通过子类引用父类的静态变量，不会导致子类初始化）</span><br><span class="line">2.通过数组定义类引用，不会触发此类的初始化（Student[] s=new Student[6],只是分配了空间并没有初始化）</span><br></pre></td></tr></table></figure>
+
+
+<h3 id="反射动态创建对象"><a href="#反射动态创建对象" class="headerlink" title="反射动态创建对象"></a>反射动态创建对象</h3><p>1.newInstance() 方法</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">可以通过用newInstance()方法创建一个类的对象；</span><br><span class="line">newInstance() 本质是创建一个无参的构造方法的对象，所以要创建的对象需要有一个无参构造方法，而且要具备类的构造器访问权限。</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">创建一个User类对象</span><br><span class="line">Class c1=Class.forName(&quot;com.reflection.User&quot;);</span><br><span class="line">User user= (User) c1.newInstance();// 通过newInstance() 方法本质上是调用的无参构造方法</span><br></pre></td></tr></table></figure>
+
+<p>2.指定有参构造器创建对象</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">可以通过getDeclaredConstructor() 方法获取指定的有参构造方法，再通newInstance方法创建一个有参对象</span><br><span class="line">Class c1=Class.forName(&quot;com.reflection.User&quot;);</span><br><span class="line">Constructor constructor=c1.getDeclaredConstructor(String.class,String.class,String.class);//获取指定有参构造方法</span><br><span class="line">User user2= (User) constructor.newInstance(&quot;管理员&quot;,&quot;1&quot;,&quot;18&quot;);//指定有参构造方法创建</span><br><span class="line">System.out.println(&quot;通过构造器创建对象&quot;+user2.toString());</span><br></pre></td></tr></table></figure>
+
+<p>在有了一个类的对象实例时，如果想要调用这个对象的方法或者修改属性的值，就可以通过反射对这个对象进这些操作<br>3.通过反射调用对象的普通方法</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"> //通过反射调用类的普通方法</span><br><span class="line">    </span><br><span class="line">Class c1=Class.forName(&quot;com.reflection.User&quot;);</span><br><span class="line">User user3=(User) c1.newInstance();//创建一个对象</span><br><span class="line">Method setName=c1.getDeclaredMethod(&quot;setName&quot;, String.class);//获取到对象类的指定成员方法，需要参数</span><br><span class="line">setName.invoke(user3,&quot;admin&quot;);//invoke() 方法激活；使用方法invoke(绑定的对象，激活方法的参数)</span><br><span class="line">System.out.println(user3.getName());</span><br></pre></td></tr></table></figure>
+
+<p>4.通过反射修改类的属性值</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">setAccessible作用是启动和禁用访问安全检查的开关。</span><br><span class="line">类的Method和Field、Constructor对象都有setAccessible()方法。</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"> //通过反射修改类的属性值</span><br><span class="line">Class c1=Class.forName(&quot;com.reflection.User&quot;);    </span><br><span class="line">User user4=(User) c1.newInstance();</span><br><span class="line">Field id=c1.getDeclaredField(&quot;id&quot;);//获取对象类的指定方法</span><br><span class="line">id.setAccessible(true);//此处关闭程序的安全模式，id是属于private，无法直接操作。</span><br><span class="line">id.set(user4,&quot;001&quot;);//绑定对象，修改属性值</span><br><span class="line">System.out.println(user4.getId());</span><br></pre></td></tr></table></figure>
+
+
+<h3 id="注解"><a href="#注解" class="headerlink" title="注解"></a>注解</h3><p>1.注解（Annotation）<br>常见的注解</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">注解前面是@符号开头</span><br><span class="line">@Override 重写注解</span><br><span class="line">@Deprecated	不鼓励不建议程序员使用这样的元素，通常的原因是它很危险或者存在更好的选择</span><br><span class="line">@SUppressWarnings  镇压警告的注解</span><br><span class="line"></span><br><span class="line">自定义注解</span><br><span class="line">声明一个注解：public @interface 注解名&#123;</span><br><span class="line">    </span><br><span class="line">   \\定义内容</span><br><span class="line">    \\注解的参数：参数类型+参数名（）；</span><br><span class="line">    String name();</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>2.元注解：是负责注解其他注解</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line">自定义注解 </span><br><span class="line"> 四个元注解</span><br><span class="line">1.@Target() \\表示我们的注解可以作用在什么地方，是类还是函数</span><br><span class="line">2.@Retention \\表示我们的注解在什么地方还有效，如在源码中，程序运行中</span><br><span class="line">3.@Documented \\ 表示是否将我们的注解包含在javadoc中</span><br><span class="line">4.@Inherited \\说明子类是否可以继承父类中的该注解</span><br><span class="line"></span><br><span class="line">声明一个有元注解的注解：</span><br><span class="line"></span><br><span class="line">public class demo1 &#123;</span><br><span class="line"></span><br><span class="line">    @MyAnnotation1(name=&quot;test&quot;)</span><br><span class="line">    public void test()&#123;</span><br><span class="line">        System.out.println(&quot;注解&quot;);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line">//元注解，注解可以有参数</span><br><span class="line">@Target(&#123;ElementType.TYPE,ElementType.METHOD&#125;)</span><br><span class="line">@Retention(RetentionPolicy.RUNTIME)</span><br><span class="line">@interface MyAnnotation1&#123;</span><br><span class="line">    String name() default &quot; &quot;;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+
+<h3 id="类加载器与类的属性"><a href="#类加载器与类的属性" class="headerlink" title="类加载器与类的属性"></a>类加载器与类的属性</h3><p>一、了解类加载器<br>类加载器的作用：</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">类加载器会将class文件字节码内容加载到内存中，并将静态数据转换成方法区的运行时的数据结构，如何在堆中生成一个代表这个类的java.lang.Calss对象</span><br><span class="line">作为方法区中类数据的访问入口</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/102/image-20220127161908000.jpg" alt="image-20220127161908000"></p>
+<p>JVM规范定义如下类型的加载器</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">1.引导类加载器：由C++	编写，JVM自带的类加载器，负责java平台核心库，无法直接获取（java 坏境中的rt.jar包）</span><br><span class="line">2.扩展类加载器：负责jre/lib/ext目录下的jar包或者-D java.ext.dirs 指定目录下的jar包装入工作库</span><br><span class="line">3.系统类加载器：负责java -classpath 或者-D java.class.path 所指的目录下的类与jar包装入工作，最常用的加载器</span><br></pre></td></tr></table></figure>
+
+<p>获取加载器</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">package com.reflection;</span><br><span class="line"></span><br><span class="line">public class demo3 &#123;</span><br><span class="line">    public static void main(String[] args) &#123;</span><br><span class="line">        //获取当前系统类的加载器</span><br><span class="line">        ClassLoader systemClassLoder=ClassLoader.getSystemClassLoader();</span><br><span class="line">        System.out.println(systemClassLoder);</span><br><span class="line">        //获取系统的类加载器的父类加载器（扩展加载器）</span><br><span class="line">        ClassLoader parent=systemClassLoder.getParent();</span><br><span class="line">        System.out.println(parent);</span><br><span class="line">        //获取扩展加载器的父类加载器（根加载器 c/c++编写的）</span><br><span class="line">        ClassLoader parentRoot=parent.getParent();</span><br><span class="line">        System.out.println(parentRoot);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/102/image-20220127161908001.png" alt="image-20220127161908001"></p>
+<p>由此可以看出系统加载器—&gt;扩展加载器—&gt;引导类加载器(根加载器)</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"> //获取当前类使用的加载器</span><br><span class="line">ClassLoader demo3ClassLoader= Class.forName(&quot;com.reflection.demo3&quot;).getClassLoader();</span><br><span class="line">System.out.println(demo3ClassLoader);</span><br><span class="line"></span><br><span class="line">//获取系统类加载器可以加载的路径</span><br><span class="line">System.out.println(System.getProperty(&quot;java.class.path&quot;));</span><br></pre></td></tr></table></figure>
+
+<p>二、通过反射获取到类的属性，方法<br>获取类的成员属性</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">//获取User类对象，</span><br><span class="line">Class c1=Class.forName(&quot;com.reflection.User&quot;);//参数需要填写完整的包名+类名</span><br><span class="line"></span><br><span class="line">System.out.println(c1.getName());//获取到User类的包名+类名</span><br><span class="line"></span><br><span class="line">System.out.println(c1.getSimpleName());//只获取类名</span><br><span class="line"></span><br><span class="line">//获取类的属性值，getDeclaredFields 方法能够获取到全部的属性值，包括private</span><br><span class="line">Field[] f=c1.getDeclaredFields();</span><br><span class="line">for(Field field:f)&#123;</span><br><span class="line">    System.out.println(field);</span><br><span class="line"> &#125;</span><br><span class="line">获取指定的属性：getDeclaredField(&quot;name&quot;)</span><br></pre></td></tr></table></figure>
+
+<p>获取类的成员方法</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">//获取类的成员方法,getMethods 与getDeclaredMethods的区别，getMethods会获取本类以及父类的public方法，</span><br><span class="line">而getDeclaredMethods只会获取本类的方法，但是getDeclaredMethods可以获取到本类的私有(private)方法，</span><br><span class="line">Method[] md=c1.getMethods();</span><br><span class="line">for (Method m:md) &#123;</span><br><span class="line">    System.out.println(&quot;获取类的方法&quot;+m);</span><br><span class="line">&#125;</span><br><span class="line">md=c1.getDeclaredMethods();</span><br><span class="line">for (Method m:md) &#123;</span><br><span class="line">    System.out.println(&quot;本类的方法&quot;+m);</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>获取类的构造方法</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">1.getConstructors 获取类的pblic构造方法</span><br><span class="line">Constructor[] csr=c1.getConstructors();</span><br><span class="line">for (Constructor constructor : csr) &#123;</span><br><span class="line">    System.out.println(constructor);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">2.getDeclaredConstructors获取所有的构造方法</span><br><span class="line">csr=c1.getDeclaredConstructors();</span><br><span class="line">for (Constructor constructor : csr) &#123;</span><br><span class="line">    System.out.println(constructor);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">3.getDeclaredConstructor 获取指定的构造方法</span><br></pre></td></tr></table></figure>
+
+<p>反射获取泛型信息</p>
+<p><img src="/images/notes/102/image-20220127161908002.jpg" alt="image-20220127161908002"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">当一个方法或者类的参数是一个泛型的时候</span><br><span class="line">对应的使用泛型的方法进行获取</span><br><span class="line">ParameterizedType 表示一种参数化类型，比如Collection&lt;String&gt;</span><br><span class="line">GenericArrayType 表示一种元素类型是参数化类型或者类型变量的数组类型</span><br><span class="line">TypeVariable 各种类型变量的公共父接口</span><br></pre></td></tr></table></figure>
+
+<p><img src="/images/notes/102/image-20220127161908003.jpg" alt="image-20220127161908003"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><span class="line">public class demo6 &#123;</span><br><span class="line">    //泛类型方法</span><br><span class="line">    public void test1(Map&lt;String,User&gt;map, List&lt;User&gt;list)&#123;</span><br><span class="line">        System.out.println(&quot;test1&quot;);</span><br><span class="line"></span><br><span class="line">    &#125;</span><br><span class="line">    public Map&lt;String,User&gt; Test2()&#123;</span><br><span class="line">        System.out.println(&quot;test2&quot;);</span><br><span class="line">        return  null;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    public static void main(String[] args) throws NoSuchMethodException &#123;</span><br><span class="line">        //使用getMethod方法获取当前class类的自定义泛类型test1方法</span><br><span class="line">        Method method = demo6.class.getMethod(&quot;test1&quot;, Map.class, List.class);</span><br><span class="line">        //获取泛类型方法参数类型</span><br><span class="line">        Type[] getGenericParameterTypes = method.getGenericParameterTypes();</span><br><span class="line">        for (Type getGenericParameterType : getGenericParameterTypes) &#123;</span><br><span class="line">            System.out.println(&quot;泛型参数类型:&quot;+getGenericParameterType);</span><br><span class="line">            //判断参数类型是否等于一个结构化参数类型</span><br><span class="line">            if (getGenericParameterType instanceof ParameterizedType)&#123;</span><br><span class="line">                //获取最终的真实的参数类型</span><br><span class="line">                Type[] actualTypeArguments = ((ParameterizedType) getGenericParameterType).getActualTypeArguments();</span><br><span class="line">                for (Type actualTypeArgument : actualTypeArguments) &#123;</span><br><span class="line">                    System.out.println(actualTypeArgument);</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line"></span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+    </div>
+  </div>
+  
+    <div class="copy-right">
+      <div class="markdown-body">
+        <blockquote>
+        
+        
+          本文作者 : 隐形卟 <br/>
+        
+        原文链接 : <a href="">https://k1y2lik.github.io/2022/01/27/%E6%B3%A8%E8%A7%A3%E4%B8%8E%E5%8F%8D%E5%B0%84%E5%90%88%E9%9B%86/</a><br>
+        版权声明 : 本博客所有文章仅用于学习，禁止用来进行一切非法用途！
+        </blockquote>
+      </div>
+    </div>
+  
+  
+  
+    <div class="social-share"
+  style="margin-top: -2rem"
+  data-wechat-qrcode-title="<p>微信扫一扫</p>"
+  data-wechat-qrcode-helper="<p>微信右上角, 扫一扫分享</p>"
+   data-sites="qzone, qq, weibo, wechat, douban, google, facebook, twitter" 
+  
+>
+  <span style="color: #6b7487; font-size: 1.4rem;">分享到: </span>
+</div>
+<script src="https://cdn.bootcss.com/social-share.js/1.0.16/js/social-share.min.js" async>
+  
+
+  
+
+  <div class="article-footer">
+    <div class="article-meta pull-left">
+      <span>
+        
+          <i class="iconfont icon-06tags"></i>标签: 
+          
+          <span class="span--tag">
+            <a href="/tags/Java/">
+              #Java
+            </a>
+          </span>
+          
+        
+      </span>
+    </div>
+    <div class="article-meta pull-right">
+    </div>
+  </div>
+</div>
+
+
+  <aside id="sidebar">
+    <p id="sidebar-header"></p>
+    <ol id="sidebar-toc"></ol>
+  </aside>
+  <script async>setTimeout(generateToc, 10);</script>
+
+
+  <nav class="post-navigation">
+    
+      <div class="nav-pre">
+        <i class="iconfont icon-prev"></i>
+        上一篇:
+        <a href="/2022/01/06/%E6%B8%85%E9%99%A4windows%E5%85%A5%E4%BE%B5%E7%B3%BB%E7%BB%9F%E6%97%A5%E5%BF%97/" target="_self">清除windows入侵系统日志</a>
+      </div>
+    
+    
+      <div class="nav-next">
+        下一篇:
+        <a href="/2022/02/03/%E8%87%AA%E5%AE%9A%E4%B9%89%E7%B1%BB%E5%8A%A0%E8%BD%BD%E5%99%A8%EF%BC%88ClassLoader%EF%BC%89/" target="_self">自定义类加载器（ClassLoader）</a>
+        <i class="iconfont icon-next"></i>
+      </div>
+    
+  </nav>
+
+  
+    <a href="#comment" class="comment-anchor"></a>
+<div class="comment-title"><i class="iconfont icon-footprint"></i> 留下足迹 <i class="iconfont icon-footprint"></i></div>
+<div id="vcomments"></div>
+
+<script defer>
+  if( true ) {
+    let path = getRealPath()
+    new Valine({
+      el: "#vcomments",
+      appId: "",
+      appKey: "",
+      notify: false,
+      verify: false,
+      avatar: "robohash",
+      placeholder: "正确填写邮箱, 才能及时收到回复哦♪(^∇^*)",
+      path
+    });
+  }
+</script>
+   
+
+  
+    <script defer>
+const valineAPI = (() => {
+  try {
+    AV.init("", "");
+  } catch(error) {}
+  const isExist = (identity) => {
+    identity = identity || getRealPath();
+    let query = new AV.Query('Timer');
+    return new Promise((resolve, reject) => {
+      query.equalTo("identity", identity);
+      query.find().then(results => {
+        resolve(results.length > 0);
+      }, error => reject(error));
+    })
+  }
+
+  const _get = (identity) => {
+    let query = null;
+    if(identity && identity instanceof Array){
+      let querys = [];
+      for(let i = 0; i < identity.length; ++i) {
+        querys[i] = new AV.Query('Timer');
+        querys[i].equalTo('identity', identity[i]);
+      }
+      query = AV.Query.or.apply(null ,querys);
+    } else {
+      identity = identity || getRealPath();
+      query = new AV.Query("Timer");
+      query.equalTo("identity", identity);
+    }
+
+    return new Promise((resolve, reject) => {
+      query.find()
+      .then(results => resolve(results))
+      .catch(error => reject(error))
+    })
+  }
+
+  const create = (identity) => {
+    identity = identity || getRealPath();
+    return new Promise((resolve, reject) => {
+      let Todo = AV.Object.extend('Timer');
+      let todo = new Todo();
+      todo.set("times", 1);
+      todo.set("identity", identity);
+      todo.save().then(res => resolve(true), error => reject(error));
+    })
+  }
+
+  const update = (identity) => {
+    identity = identity || getRealPath();
+    return new Promise((resolve, reject) => {
+      let query = new AV.Query('Timer');
+      query.equalTo("identity", identity);
+      query.find().then(todos => {
+        todos.forEach(todo => {
+          todo.set("times", todo.attributes.times + 1);
+        });
+        return AV.Object.saveAll(todos);
+      }).then(todos => resolve(true), error => reject(error));
+    })
+  }
+
+  return {
+    isExist,
+    _get,
+    update,
+    create
+  }
+})()
+
+const calcAndWriteTimes = () => {
+  let isPost = true;
+
+  let timerAllDOM = document.querySelectorAll(".article-timer");
+
+  if(isPost) {
+    let identity = timerAllDOM[0].getAttribute("data-identity");
+    valineAPI.isExist(identity)
+    .then(exist => {
+      if(exist) {
+        return valineAPI.update(identity);
+      }
+      return new Promise(resolve => resolve(true));
+    })
+    .then( succuess => valineAPI._get(identity))
+    .then( result => timerAllDOM[0].innerText = result[0].attributes.times)
+    .catch(error => console.log(error.message))
+    return ;
+  }
+
+  let timerDOMCache = {};
+
+  for(let timerDOM of timerAllDOM) {
+    let identity = timerDOM.getAttribute("data-identity");
+    if(timerDOMCache.hasOwnProperty(identity)){
+      timerDOMCache[identity].dom.push(timerDOM);
+    }else{
+      timerDOMCache[identity] = {
+        dom: [timerDOM],
+        times: undefined
+      };
+    }
+  }
+
+  let identities = Object.keys(timerDOMCache);
+  valineAPI._get(identities).then(results => {
+    for(let result of results) {
+      let {identity, times} = result.attributes;
+      timerDOMCache[identity].times = times;
+      timerDOMCache[identity].dom.map(item => item.innerText = times);
+    }
+    for(let identity of identities) {
+      if(timerDOMCache[identity].times){
+        continue;
+      }
+      timerDOMCache[identity].dom.map(item => item.innerText = 1);
+      valineAPI.create(identity);
+    }
+  }).catch(error => console.log(error.message))
+}
+
+if(true){
+  calcAndWriteTimes();
+}
+</script>
+   
+
+</div>
+
+
+      <footer>
+  <p class="site-info">
+    博客已萌萌哒运行<span id="time-to-now"></span><span class="my-face">(●'◡'●)ﾉ♥</span>
+    <br>
+    
+    <br>
+    
+  </p>
+</footer>
+
+
+
+<script>
+const timeToNowDOM = document.querySelector("#time-to-now");
+const startTimestamp = new Date(2020, 7, 10).getTime();
+
+const updateTimeStr = () => {
+  let offset = parseInt(
+      (new Date().getTime() - startTimestamp) / 1000,
+      10
+    ),
+    day = Math.floor(offset / 86400),
+    hour = Math.floor((offset % 86400) / 3600),
+    minute = Math.floor(((offset % 86400) % 3600) / 60),
+    second = Math.floor(((offset % 86400) % 3600) % 60);
+  timeToNowDOM.innerHTML =
+    day + "天" + hour + "小时" + minute + "分钟" + second + "秒";
+  setTimeout(updateTimeStr, 500);
+}
+
+setTimeout(updateTimeStr, 500);
+</script>
+
+
+      <div class="back-to-top hidden">
+  <span>
+    <i class="iconfont icon-60"></i><span></span>%
+  </span>
+</div>
+
+<script>
+const updateIconToTop = percent => {
+  let dom = document.querySelector(".back-to-top span span");
+  dom.innerText = percent;
+  if(percent < 1) {
+    document.querySelector(".back-to-top").className = "back-to-top hidden";
+  } else {
+    document.querySelector(".back-to-top").className = "back-to-top";
+  }
+}
+
+const handleScoll = () => {
+  let isRunning = false;
+  return () => {
+    if (isRunning) return;
+    isRunning = true;
+    window.requestAnimationFrame(timestamp => {
+      let scrollTop =
+          document.documentElement.scrollTop || document.body.scrollTop,
+        scrollHeight =
+          document.documentElement.scrollHeight ||
+          document.body.scrollHeight,
+        clientHeight =
+          document.documentElement.clientHeight ||
+          document.body.clientHeight;
+      isRunning = false;
+      if (scrollTop <= 1) {
+        updateIconToTop(0);
+        return;
+      }
+      if (scrollTop + clientHeight >= scrollHeight) {
+        updateIconToTop(100);
+      } else {
+        updateIconToTop(parseInt(
+          100 * scrollTop / (scrollHeight - clientHeight),
+          10
+        ));
+      }
+    });
+  };
+}
+
+const backToTop = () => {
+  let scrollTop =
+      document.documentElement.scrollTop || document.body.scrollTop,
+    delay = 10,
+    time = 200;
+  if (scrollTop <= 20) {
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    return;
+  }
+  let step = Math.ceil(scrollTop * delay / time);
+  let timer = setInterval(() => {
+    scrollTop =
+      document.documentElement.scrollTop || document.body.scrollTop;
+    if (scrollTop - step <= 0) {
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      clearInterval(timer);
+    } else {
+      document.documentElement.scrollTop = scrollTop - step;
+      document.body.scrollTop = scrollTop - step;
+    }
+  }, delay);
+}
+
+document.addEventListener("scroll", handleScoll(), false);
+
+document.querySelector(".back-to-top").addEventListener("click", backToTop, false);
+
+</script>
+
+    </div>
+
+    
+      <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/MathJax.js?config=TeX-MML-AM_CHTML" async></script>
+<script>
+  (() => {
+    const mathjaxConfig = {
+      showProcessingMessages: false, //关闭js加载过程信息
+      messageStyle: "none", //不显示信息
+      jax: ["input/TeX", "output/HTML-CSS"],
+      tex2jax: {
+        inlineMath: [["$", "$"], ["\\(", "\\)"]], //行内公式选择符
+        displayMath: [["$$", "$$"], ["\\[", "\\]"]], //段内公式选择符
+        skipTags: ["script", "noscript", "style", "textarea", "pre", "code", "a"] //避开某些标签
+      },
+      "HTML-CSS": {
+        availableFonts: ["STIX", "TeX"], //可选字体
+        showMathMenu: false //关闭右击菜单显示
+      }
+    }
+
+    let mathjaxInterval = setInterval(() => {
+      if(!window.MathJax){
+        return;
+      }
+      window.MathJax.Hub.Config(mathjaxConfig)
+      window.MathJax.Hub.Queue(["Typeset", MathJax.Hub, document.getElementById('app')])
+
+      clearInterval(mathjaxInterval)
+    }, 10)    
+  })()
+</script>
+    
+
+    <script src="https://cdn.bootcss.com/fancybox/3.5.2/jquery.fancybox.min.js" async></script>
+<script async>
+  let fancyTimer = setInterval(function(){
+    if(!window.$){
+      return;
+    }
+    $(document).ready(function() {
+      $(".post img").each(function () {
+        if($(this).parent().get(0).tagName.toLowerCase() === "a") {
+          return;
+        }
+        // $(this).attr("data-fancybox", "gallery"); // if you add 'data-fancybox', img will display after showed
+        var element = document.createElement("a");
+        $(element).attr("data-fancybox", "gallery");
+        $(element).attr("href", $(this).attr("src"));
+        $(this).wrap(element);
+      });
+      
+      clearInterval(fancyTimer);
+    });
+  }, 10);
+</script>
+
+    
+  </body>
+
+</html>
