@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
   
-    <meta name="keywords" content="内网渗透,域渗透,域渗透,漏洞复现,枚举," />
+    <meta name="keywords" content="域渗透,域渗透,信息收集," />
   
 
   <script>
@@ -235,8 +235,8 @@
     
       <span>
         分类 : 
-          <a href="/categories/%E5%86%85%E7%BD%91%E6%B8%97%E9%80%8F/">
-            内网渗透
+          <a href="/categories/%E5%9F%9F%E6%B8%97%E9%80%8F/">
+            域渗透
           </a>
       </span>
     
@@ -252,13 +252,13 @@
   <div class="article-content">
     <div class="markdown-body">
       <h4 id="域用户枚举"><a href="#域用户枚举" class="headerlink" title="域用户枚举"></a>域用户枚举</h4><p>在kerberos协议的认证过程中的第一步发起AS请求TGT票据时，用户名存在与不存在的AS_REQ包返回内容不一致。可以利用此漏洞来枚举域内用户。</p>
-<h4 id="当域用户不存在时："><a href="#当域用户不存在时：" class="headerlink" title="当域用户不存在时："></a>当域用户不存在时：</h4><p><img src="/images/notes/072/image-20221209001533000.jpg" alt="image-20221209001533000"></p>
+<h4 id="当域用户不存在时："><a href="#当域用户不存在时：" class="headerlink" title="当域用户不存在时："></a>当域用户不存在时：</h4><p><img src="/images/notes/070/image-20221209001533000.jpg" alt="image-20221209001533000"></p>
 <p>当域用户存在而密码不正确时：<br>枚举域用户的工具<strong>1、Kerbrute</strong></p>
-<p><img src="/images/notes/072/image-20221209001533001.jpg" alt="image-20221209001533001"></p>
+<p><img src="/images/notes/070/image-20221209001533001.jpg" alt="image-20221209001533001"></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">工具链接：https://github.com/ropnop/kerbrute/releases/tag/v1.0.3  </span><br><span class="line">windows，linux都可以使用，Kerbrute通过发送没有预认证的TGT请求，不会导致用户被锁定</span><br><span class="line"></span><br><span class="line">枚举用户</span><br><span class="line"> ./kerbrute_linux_amd64 userenum --dc 172.22.6.12 -d xiaorang.lab user.txt </span><br></pre></td></tr></table></figure>
 
 <p><strong>2、pyKerbrute</strong></p>
-<p><img src="/images/notes/072/image-20221209001533002.png" alt="image-20221209001533002"></p>
+<p><img src="/images/notes/070/image-20221209001533002.png" alt="image-20221209001533002"></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">工具链接：https://github.com/3gstudent/pyKerbrute</span><br><span class="line"></span><br><span class="line">python2 EnumADUser.py 域控ip 域名 ~/user.txt udp</span><br></pre></td></tr></table></figure>
 
 <p>AS_REPRoasting 漏洞是一种针对kerberos协议的攻击技术，不需要认证就可以获取到用户的密码hash值，需要用户开启不使用Kerberos预认证（Do not require Kerberos preauthentication，通过发送Kerberos AS-REP请求，直接获取到经过用户的hash加密过TGT票据，默认是没有开启不使用Kerberos预认证。可以使用kerbrute工具或者其他工具进行获取存在漏洞的域用户GetNPUsers.pyImpacket工具包下的 GetNPUsers.py</p>
@@ -314,14 +314,8 @@
           </span>
           
           <span class="span--tag">
-            <a href="/tags/%E6%BC%8F%E6%B4%9E%E5%A4%8D%E7%8E%B0/">
-              #漏洞复现
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/%E6%9E%9A%E4%B8%BE/">
-              #枚举
+            <a href="/tags/%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86/">
+              #信息收集
             </a>
           </span>
           

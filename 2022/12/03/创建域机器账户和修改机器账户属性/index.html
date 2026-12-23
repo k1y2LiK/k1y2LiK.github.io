@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
   
-    <meta name="keywords" content="内网渗透,域渗透,域渗透," />
+    <meta name="keywords" content="域渗透,域渗透," />
   
 
   <script>
@@ -235,8 +235,8 @@
     
       <span>
         分类 : 
-          <a href="/categories/%E5%86%85%E7%BD%91%E6%B8%97%E9%80%8F/">
-            内网渗透
+          <a href="/categories/%E5%9F%9F%E6%B8%97%E9%80%8F/">
+            域渗透
           </a>
       </span>
     
@@ -256,14 +256,14 @@
 <h4 id="impacket-addcomputer-py创建域机器账户"><a href="#impacket-addcomputer-py创建域机器账户" class="headerlink" title="impacket addcomputer.py创建域机器账户"></a>impacket addcomputer.py创建域机器账户</h4><p>addcomputer.py脚本可以指定使用SAMR协议或者LDAPS协议创建</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">#LDAPS协议远程创建机器用户</span><br><span class="line">python3 addcomputer.py -computer-name &#x27;new$&#x27; -computer-pass &#x27;12345&#x27; -dc-ip 192.168.216.160 &#x27;wtf.com/test:123456&#x27; -method LDAPS -debug</span><br><span class="line">#SAMR协议远程创建机器用户</span><br><span class="line">python3 addcomputer.py -computer-name &#x27;new$&#x27; -computer-pass &#x27;12345&#x27; -dc-ip 192.168.216.160 &#x27;wtf.com/test:123456&#x27; -method SAMR -debug</span><br><span class="line"></span><br><span class="line">python3 addcomputer.py -computer-name  &#x27;创建的机器用户名&#x27; -computer-pass &#x27;机器用户密码&#x27; -dc-ip &#x27;域控dc的ip&#x27; 	-method 协议 --debug</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/056/image-20221203004128000.jpg" alt="image-20221203004128000"></p>
+<p><img src="/images/notes/054/image-20221203004128000.jpg" alt="image-20221203004128000"></p>
 <h4 id="Powershell脚本创建域机器账户"><a href="#Powershell脚本创建域机器账户" class="headerlink" title="Powershell脚本创建域机器账户"></a>Powershell脚本创建域机器账户</h4><p>该方式创建的域机器用户也拥有SPN和dNSHostName属性</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Import-Module .\New-MachineAccount.ps1</span><br><span class="line">New-MachineAccount -MachineAccount new -Password 123456</span><br></pre></td></tr></table></figure>
 
 <p>Powermad.ps1脚本创建</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">powershell.exe -exec bypass -command &quot;&amp;&#123;$Secure_String_Pwd = ConvertTo-SecureString &quot;test123&quot; -AsPlainText -Force;Import-Module .\Powermad.ps1;New-MachineAccount -MachineAccount newuser -Password $Secure_String_Pwd  -Domain wtfy.com -DomainController WIN-5838VUQ100G.wtfy.com -Verbose &#125;&quot;</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/056/image-20221203004128001.png" alt="image-20221203004128001"></p>
+<p><img src="/images/notes/054/image-20221203004128001.png" alt="image-20221203004128001"></p>
 <h4 id="certipy创建域机器账户"><a href="#certipy创建域机器账户" class="headerlink" title="certipy创建域机器账户"></a>certipy创建域机器账户</h4><p>创建的域机器账户密码是随机生成，拥有SPN和dNSHostName属性</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">certipy account create &quot;wtf.com/test:123456@PUMN.wtf.com&quot; -dc-ip 192.168.216.160 -user &quot;new&quot; -dns &#x27;PUMN.wtf.com&#x27; -debug</span><br><span class="line">#</span><br><span class="line">-dns 指定dNSHostName属性</span><br></pre></td></tr></table></figure>
 

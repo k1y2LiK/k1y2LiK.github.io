@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
   
-    <meta name="keywords" content="内网渗透,域渗透,域渗透," />
+    <meta name="keywords" content="域渗透,域渗透,信息收集," />
   
 
   <script>
@@ -235,8 +235,8 @@
     
       <span>
         分类 : 
-          <a href="/categories/%E5%86%85%E7%BD%91%E6%B8%97%E9%80%8F/">
-            内网渗透
+          <a href="/categories/%E5%9F%9F%E6%B8%97%E9%80%8F/">
+            域渗透
           </a>
       </span>
     
@@ -254,38 +254,38 @@
       <h4 id="AdFind-exe"><a href="#AdFind-exe" class="headerlink" title="AdFind.exe"></a>AdFind.exe</h4><p>Adfind 是一款很常用的域内信息收集工具，使用Adfind进行域内信息收集的前提条件是当前登录用户是域用户</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">1. 列出域控dc </span><br><span class="line">AdFind -sc dclist</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/073/image-20220817102428000.png" alt="image-20220817102428000"></p>
+<p><img src="/images/notes/071/image-20220817102428000.png" alt="image-20220817102428000"></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">2.查看域控dc的版本</span><br><span class="line">AdFind -schema -s base objectversion</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/073/image-20220817102428001.png" alt="image-20220817102428001"></p>
+<p><img src="/images/notes/071/image-20220817102428001.png" alt="image-20220817102428001"></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">3.查看当前存活的域内主机，显示主机名和系统版本</span><br><span class="line">AdFind -sc computers_active name operatingSystem</span><br><span class="line"></span><br><span class="line">查询所有域内主机，显示主机名和系统版本</span><br><span class="line">AdFind -f &quot;objectcategory=computer&quot; name operatingSystem</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/073/image-20220817102428002.png" alt="image-20220817102428002"></p>
+<p><img src="/images/notes/071/image-20220817102428002.png" alt="image-20220817102428002"></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">查询所有域用户</span><br><span class="line">AdFind -users name</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/073/image-20220817102428003.png" alt="image-20220817102428003"></p>
+<p><img src="/images/notes/071/image-20220817102428003.png" alt="image-20220817102428003"></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">查询域GPO组策略信息</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/073/image-20220817102428004.png" alt="image-20220817102428004"></p>
+<p><img src="/images/notes/071/image-20220817102428004.png" alt="image-20220817102428004"></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">查询域管账户</span><br><span class="line">AdFind -default -f &quot;(&amp;(|(&amp;(objectCategory=person)(objectClass=user))(objectCategory=group))(adminCount=1))&quot; -dn</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/073/image-20220817102428005.png" alt="image-20220817102428005"></p>
+<p><img src="/images/notes/071/image-20220817102428005.png" alt="image-20220817102428005"></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">查询wtf.com 域内非约束委派主机：</span><br><span class="line">AdFind.exe -b &quot;DC=wtf,DC=com&quot; -f &quot;(&amp;(samAccountType=805306369)(userAccountControl:1.2.840.113556.1.4.803:=524288))&quot;  cn distinguishedName　</span><br><span class="line"></span><br><span class="line">查询wtf.com 域内的非约束委派用户</span><br><span class="line">AdFind.exe -b &quot;DC=wtf,DC=com&quot; -f &quot;(&amp;(samAccountType=805306368)(userAccountControl:1.2.840.113556.1.4.803:=524288))&quot; cn distinguishedName</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/073/image-20220817102428006.png" alt="image-20220817102428006"></p>
+<p><img src="/images/notes/071/image-20220817102428006.png" alt="image-20220817102428006"></p>
 <h4 id="域外查询目录信息"><a href="#域外查询目录信息" class="headerlink" title="域外查询目录信息"></a>域外查询目录信息</h4><p>执行查询的主机可以不用在域内，需要知道一个域账户的账户密码，通过连接ldap服务的389进行查询</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">#设置域账户密码</span><br><span class="line">$uname=&quot;test1&quot;                                                    </span><br><span class="line">$pwd=ConvertTo-SecureString -String &quot;ppt1234!&quot; -AsPlainText -Force                  </span><br><span class="line">$cred=New-Object System.Management.Automation.PSCredential($uname,$pwd)        </span><br><span class="line"></span><br><span class="line">#允许执行ps1 powershell脚本</span><br><span class="line">set-ExecutionPolicy Bypass -Scope process</span><br><span class="line">#导入</span><br><span class="line">Import-Module .\PowerView.ps1</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/073/image-20220817102428007.png" alt="image-20220817102428007"></p>
+<p><img src="/images/notes/071/image-20220817102428007.png" alt="image-20220817102428007"></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">#查询所有域账户</span><br><span class="line">Get-NetUser -Domain wtf.com -DomainController 192.168.216.160 -ADSpath &quot;LDAP://DC=wtf,DC=com&quot; -Credential $cred | fl name</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/073/image-20220817102428008.png" alt="image-20220817102428008"></p>
+<p><img src="/images/notes/071/image-20220817102428008.png" alt="image-20220817102428008"></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">#查询所有域内主机</span><br><span class="line">Get-NetComputer -Domain wtf.com -DomainController 192.168.216.160 -ADSpath &quot;LDAP://DC=wtf,DC=com&quot; -Credential $cred | fl name</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/073/image-20220817102428009.png" alt="image-20220817102428009"></p>
+<p><img src="/images/notes/071/image-20220817102428009.png" alt="image-20220817102428009"></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">#查询域所有组</span><br><span class="line">Get-NetGroup -Domain wtf.com -DomainController 192.168.216.160 -ADSpath &quot;LDAP://DC=wtf,DC=com&quot; -Credential $cred | fl name</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/073/image-20220817102428010.png" alt="image-20220817102428010"></p>
+<p><img src="/images/notes/071/image-20220817102428010.png" alt="image-20220817102428010"></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line">Power View的常用命令如下。</span><br><span class="line">Get-NetdDomain:获取当前用户所在域的名称。</span><br><span class="line">Get-NetUser:获取所有用户的详细信息。</span><br><span class="line">Get-NetDomain Controller:获取所有域控制器的信息</span><br><span class="line">Get-NetComputer:获取域内所有机器的详细信息。</span><br><span class="line"></span><br><span class="line">Ge- NetOU:获取域中的OU信息</span><br><span class="line">Get-NetGroup:获取所有域内组和组成员的信息。</span><br><span class="line">Get-NetFileServer:根据SPN获取当前域使用的文件服务器信息。</span><br><span class="line">Get- NetShare:获取当前域内所有的网络共享信息。</span><br><span class="line">Get-NetSession:获取指定服务器的会话。</span><br><span class="line">Get- NetRDPSession:获取指定服务器的远程连接。</span><br><span class="line">Get- NetProcess:获取远程主机的进程。</span><br><span class="line">Get-UserEvent:获取指定用户的日志。</span><br><span class="line">Get-ADObject:获取活动目录的对象。</span><br><span class="line">Get- NetGPO:获取域内所有的组策略对象。</span><br><span class="line">Get-DomainPolicy:获取域默认策略或域控制器策略。</span><br><span class="line">Invoke- UserHunter:获取域用户登录的计算机信息及该用户是否有本地管理员权限。</span><br><span class="line">Invoke- ProcessHunter:通过查询域内所有的机器进程找到特定用户。</span><br><span class="line">Invoke- UserEventHunter:根据用户日志查询某域用户登录过哪些域机器。</span><br><span class="line"></span><br><span class="line"> </span><br></pre></td></tr></table></figure>
 
     </div>
@@ -329,6 +329,12 @@
           <span class="span--tag">
             <a href="/tags/%E5%9F%9F%E6%B8%97%E9%80%8F/">
               #域渗透
+            </a>
+          </span>
+          
+          <span class="span--tag">
+            <a href="/tags/%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86/">
+              #信息收集
             </a>
           </span>
           

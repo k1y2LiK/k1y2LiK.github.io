@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
   
-    <meta name="keywords" content="内网渗透,域渗透,域渗透,内网渗透,Windows,MSF,PowerShell," />
+    <meta name="keywords" content="内网渗透,信息收集,权限维持," />
   
 
   <script>
@@ -271,15 +271,15 @@
 <p>主机B 查看net session 会话</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">可以看到主机A的ip是：192.168.216.160，对本机进行了net use 连接</span><br><span class="line">由于主机B是以本地账户登录的，无法对域控进行请求</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/055/image-20220803225900000.png" alt="image-20220803225900000"></p>
+<p><img src="/images/notes/053/image-20220803225900000.png" alt="image-20220803225900000"></p>
 <h3 id="net-use-开启远程共享"><a href="#net-use-开启远程共享" class="headerlink" title="net use 开启远程共享"></a>net use 开启远程共享</h3><p>第一步：建立连接ipc$</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">net use \\远程IP地址\ipc$ 密码 /user:用户名</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/055/image-20210626013501000.png" alt="image-20210626013501000"></p>
+<p><img src="/images/notes/053/image-20210626013501000.png" alt="image-20210626013501000"></p>
 <p>第二步：开启C盘共享</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">net use \\远程IP\C$</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/055/image-20210626013501001.jpg" alt="image-20210626013501001"></p>
+<p><img src="/images/notes/053/image-20210626013501001.jpg" alt="image-20210626013501001"></p>
 <p>第三步：映射远程C盘到本地为z盘</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">net use z: \\远程IP\C$</span><br></pre></td></tr></table></figure>
 
@@ -293,11 +293,11 @@
 <h3 id="msf-psexec-error"><a href="#msf-psexec-error" class="headerlink" title="msf psexec error"></a>msf psexec error</h3><p>错误</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">[-] 192.168.93.20:445 - Exploit failed [no-access]: Rex::Proto::SMB::Exceptions::LoginError Login Failed: Socket read returned nil</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/055/image-20221123132911000.png" alt="image-20221123132911000"></p>
+<p><img src="/images/notes/053/image-20221123132911000.png" alt="image-20221123132911000"></p>
 <p>设置</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">set SMB::AlwaysEncrypt false</span><br><span class="line">set SMB::ProtocolVersion 1</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/055/image-20221123132911001.png" alt="image-20221123132911001"></p>
+<p><img src="/images/notes/053/image-20221123132911001.png" alt="image-20221123132911001"></p>
 <h3 id="windows本地administraotra权限提升到system权限"><a href="#windows本地administraotra权限提升到system权限" class="headerlink" title="windows本地administraotra权限提升到system权限"></a>windows本地administraotra权限提升到system权限</h3><h6 id="1、msf-Meterpreter中的提权"><a href="#1、msf-Meterpreter中的提权" class="headerlink" title="1、msf Meterpreter中的提权"></a>1、msf Meterpreter中的提权</h6><p>当Meterpreter 会话是administrator权限时可以通过getsystem 提权到system权限</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">getsystem</span><br></pre></td></tr></table></figure>
 
@@ -309,9 +309,9 @@
 <h6 id="smbpasswd"><a href="#smbpasswd" class="headerlink" title="smbpasswd"></a>smbpasswd</h6><p>smbpasswd是impacket包下的一个工具模块，可以进行远程修改重置密码</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python3 smbpasswd.py 域名/域用户名:过期的密码@域控 -newpass 新密码</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/055/image-20221223222348000.jpg" alt="image-20221223222348000"></p>
+<p><img src="/images/notes/053/image-20221223222348000.jpg" alt="image-20221223222348000"></p>
 <p>普通机器<br>可以通过kali安装的redsktop ，xfreerdp 工具进行远程登录修改<br>只要登录进到了远程桌面登录界面就有机会修改</p>
-<p><img src="/images/notes/055/image-20221223222348001.jpg" alt="image-20221223222348001"></p>
+<p><img src="/images/notes/053/image-20221223222348001.jpg" alt="image-20221223222348001"></p>
 <h3 id="powershell-隐藏窗口"><a href="#powershell-隐藏窗口" class="headerlink" title="powershell 隐藏窗口"></a>powershell 隐藏窗口</h3><p>1.powershell 后台隐藏执行.ps1脚本</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">作用：用来防止被挤下线，无法进行后面的操作，故注销等等一些后续操作，定时炸弹，类似定时任务</span><br><span class="line">启动PowerShell时隐藏自己的窗口</span><br><span class="line">延迟20分钟自动注销脚本</span><br><span class="line">PowerShell.exe -WindowStyle Hidden -file &quot;logoff.ps1&quot;</span><br></pre></td></tr></table></figure>
 
@@ -332,7 +332,7 @@
 <h3 id="“Access-is-denied-（访问被拒绝）”，使用smb进行内网连接渗透攻击，或者进行net-use-网络磁盘映射报错"><a href="#“Access-is-denied-（访问被拒绝）”，使用smb进行内网连接渗透攻击，或者进行net-use-网络磁盘映射报错" class="headerlink" title="“Access is denied.（访问被拒绝）”，使用smb进行内网连接渗透攻击，或者进行net use 网络磁盘映射报错"></a>“Access is denied.（访问被拒绝）”，使用smb进行内网连接渗透攻击，或者进行net use 网络磁盘映射报错</h3><p>1.问题描述：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">在使用smb进行域内渗透连接时，即使创建了一个administrators用户组成员账户，也无法使用该账户还有其他</span><br><span class="line">非administrator用户进行net use 映射盘符，psexec 或者wmiexec连接报错Access is denied（访问被拒绝）。</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/055/image-20210904214132000.png" alt="image-20210904214132000"></p>
+<p><img src="/images/notes/053/image-20210904214132000.png" alt="image-20210904214132000"></p>
 <p>2.解决方法一</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">可能是属于uac问题：</span><br><span class="line">在非域用户登陆到win2008和2012中,只有administrator账户可以登陆成功,其他账户会出现ERROR提示: Access is denied（访问被拒绝）。</span><br><span class="line"></span><br><span class="line">在获取到其他shell的情况下进行修改注册表，修改成功后即可正常连接：</span><br><span class="line">reg add HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\system /v LocalAccountTokenFilterPolicy /t REG_DWORD /d 1 /f</span><br></pre></td></tr></table></figure>
 
@@ -387,32 +387,14 @@
           <i class="iconfont icon-06tags"></i>标签: 
           
           <span class="span--tag">
-            <a href="/tags/%E5%9F%9F%E6%B8%97%E9%80%8F/">
-              #域渗透
+            <a href="/tags/%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86/">
+              #信息收集
             </a>
           </span>
           
           <span class="span--tag">
-            <a href="/tags/%E5%86%85%E7%BD%91%E6%B8%97%E9%80%8F/">
-              #内网渗透
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/Windows/">
-              #Windows
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/MSF/">
-              #MSF
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/PowerShell/">
-              #PowerShell
+            <a href="/tags/%E6%9D%83%E9%99%90%E7%BB%B4%E6%8C%81/">
+              #权限维持
             </a>
           </span>
           

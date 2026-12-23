@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
   
-    <meta name="keywords" content="蓝队,溯源分析,溯源分析," />
+    <meta name="keywords" content="蓝队防守,应急响应," />
   
 
   <script>
@@ -235,8 +235,8 @@
     
       <span>
         分类 : 
-          <a href="/categories/%E8%93%9D%E9%98%9F/">
-            蓝队
+          <a href="/categories/%E8%93%9D%E9%98%9F%E9%98%B2%E5%AE%88/">
+            蓝队防守
           </a>
       </span>
     
@@ -255,28 +255,28 @@
 <ol>
 <li>查询rdns，得到是属于静态ip（ipip.net）<br>2.nslookup 查询rdns3.<a target="_blank" rel="noopener" href="http://ipwhois.cnnic.net.cn/">http://ipwhois.cnnic.net.cn/</a> 中国信息中心查询，ASSIGNED NON-PORTABLE 代表的是 静态ip，ALLOCATED PORTABLE 是动态ip</li>
 </ol>
-<p><img src="/images/notes/106/image-20210324141440000.png" alt="image-20210324141440000"></p>
-<p><img src="/images/notes/106/image-20210324141440001.png" alt="image-20210324141440001"></p>
+<p><img src="/images/notes/104/image-20210324141440000.png" alt="image-20210324141440000"></p>
+<p><img src="/images/notes/104/image-20210324141440001.png" alt="image-20210324141440001"></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ALLOCATED PORTABLE  #动态ip，家庭宽带，5g，4g(有时候云vps也会识别成这个)</span><br><span class="line">ASSIGNED NON-PORTABLE  #静态ip，企业出口，IDC机房</span><br></pre></td></tr></table></figure>
 
 <p><a target="_blank" rel="noopener" href="https://censys.io/ipv4">https://censys.io/ipv4</a> 查找ip整个c段，查看一些端口的开启情况来判断是属于家庭宽带ip段，还是企业，或者IDC服务的ip段。如果是企业或者IDC的ip出口，这个段的端口服务开发会多一点，例如80，443，3389，22，21，8080等等一些常见服务端口。（小常识:政府或者企业单位购买静态ip，是最少拥有是4个ip，而且是连续的ip，开头一个，结尾一个，网关一个，能用的一个）ip物理地址查询：如果IP是属于静态ip，那么可以直接尝试使用高精度地图进行搜索（如果ip不是属于三大运营商的话，查IP物理地址是会变化的，走的城域网的cdn技术）搜索到一个区的范围之后，可以使用高德地图，百度地图或者其他的地图搜索附件的一些公司，信息科技，网络科技等公司，进行基本的甄别。查看有没有关于公司内部员工的一些人的评论什么的4.查询ip运营商,来判断是vps ip还是企业静态国外ip查询思路一样查询网站：myip.ms（查ip国外供应商），community.riskiq.com（域名信息，关联信息），virustotal.com（ip历史域名解析，域名关联，威胁关联），<a target="_blank" rel="noopener" href="https://otx.alienvault.com/%EF%BC%88%E5%A8%81%E8%83%81%E6%83%85%E6%8A%A5%E5%85%B3%E8%81%94%EF%BC%8C%E7%97%85%E6%AF%92%EF%BC%8C%E8%A0%95%E8%99%AB%EF%BC%8C%E8%9C%9C%E7%BD%90%E6%89%AB%E6%8F%8F%EF%BC%89%E5%8F%8D%E6%9F%A5%E5%9F%9F%E5%90%8Dip%E5%8F%8D%E6%9F%A5%E5%9F%9F%E5%90%8D%EF%BC%8C%EF%BC%88%E5%AD%90%E5%9F%9F%E5%90%8D%EF%BC%8C%E6%A0%B9%E6%8D%AE%E5%AD%90%E5%9F%9F%E5%90%8D%E5%8E%BB%E6%BA%AF%E6%BA%90%EF%BC%89%E5%8E%86%E5%8F%B2%E8%A7%A3%E6%9E%90%E5%9F%9F%E5%90%8D%EF%BC%8Cip%E5%BC%80%E6%94%BE%E7%AB%AF%E5%8F%A3%E3%80%82%E5%A8%81%E8%83%81%E6%83%85%E6%8A%A5%E5%8E%86%E5%8F%B2%E8%AF%81%E4%B9%A6%EF%BC%8C%E6%A0%B9%E6%8D%AE%E8%AF%81%E4%B9%A6%E6%9F%A5%E8%AF%A2%E6%90%9C%E7%B4%A2%E5%BC%95%E6%93%8E%E6%94%B6%E9%9B%86%E4%BF%A1%E6%81%AFgoogle%EF%BC%8Cbaidu%EF%BC%8Cbing">https://otx.alienvault.com/（威胁情报关联，病毒，蠕虫，蜜罐扫描）反查域名ip反查域名，（子域名，根据子域名去溯源）历史解析域名，ip开放端口。威胁情报历史证书，根据证书查询搜索引擎收集信息google，baidu，bing</a> 等等社工库搜索ip 社工库服务商信息泄露</p>
-<p><img src="/images/notes/106/image-20210324141440002.png" alt="image-20210324141440002"></p>
-<p><img src="/images/notes/106/image-20210324141440003.png" alt="image-20210324141440003"></p>
-<p><img src="/images/notes/106/image-20210324141440004.png" alt="image-20210324141440004"></p>
-<p><img src="/images/notes/106/image-20210324141440005.png" alt="image-20210324141440005"></p>
-<p><img src="/images/notes/106/image-20210324141440006.png" alt="image-20210324141440006"></p>
-<p><img src="/images/notes/106/image-20210324141440007.jpg" alt="image-20210324141440007"></p>
-<p><img src="/images/notes/106/image-20210324141440008.jpg" alt="image-20210324141440008"></p>
+<p><img src="/images/notes/104/image-20210324141440002.png" alt="image-20210324141440002"></p>
+<p><img src="/images/notes/104/image-20210324141440003.png" alt="image-20210324141440003"></p>
+<p><img src="/images/notes/104/image-20210324141440004.png" alt="image-20210324141440004"></p>
+<p><img src="/images/notes/104/image-20210324141440005.png" alt="image-20210324141440005"></p>
+<p><img src="/images/notes/104/image-20210324141440006.png" alt="image-20210324141440006"></p>
+<p><img src="/images/notes/104/image-20210324141440007.jpg" alt="image-20210324141440007"></p>
+<p><img src="/images/notes/104/image-20210324141440008.jpg" alt="image-20210324141440008"></p>
 <h4 id="寻找漏洞"><a href="#寻找漏洞" class="headerlink" title="寻找漏洞"></a>寻找漏洞</h4><p>收集ip信息，域名服务，进行渗透测试</p>
 <h4 id="案例流程"><a href="#案例流程" class="headerlink" title="案例流程"></a>案例流程</h4><p>1.ip网络空间定位</p>
-<p><img src="/images/notes/106/image-20210324141440009.jpg" alt="image-20210324141440009"></p>
+<p><img src="/images/notes/104/image-20210324141440009.jpg" alt="image-20210324141440009"></p>
 <p>2.威胁情报关联，木马样本，邮件模板钓鱼。根据攻击者命名文件规律分析，ip 服务商，攻击者是否有习惯在一个服务商上买ip或者域名（用来信息关联）</p>
-<p><img src="/images/notes/106/image-20210324141440010.jpg" alt="image-20210324141440010"></p>
+<p><img src="/images/notes/104/image-20210324141440010.jpg" alt="image-20210324141440010"></p>
 <p>2.历史端口开发收集</p>
-<p><img src="/images/notes/106/image-20210324141440011.jpg" alt="image-20210324141440011"></p>
+<p><img src="/images/notes/104/image-20210324141440011.jpg" alt="image-20210324141440011"></p>
 <h3 id="百度贴吧"><a href="#百度贴吧" class="headerlink" title="百度贴吧"></a>百度贴吧</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">https://tieba.baidu.com/home/main?un=&#123;百度贴吧昵称&#125;&amp;ie=utf-8</span><br><span class="line"></span><br><span class="line">wsguangcheng</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/106/image-20210406135054000.jpg" alt="image-20210406135054000"></p>
+<p><img src="/images/notes/104/image-20210406135054000.jpg" alt="image-20210406135054000"></p>
 
     </div>
   </div>
@@ -317,8 +317,8 @@
           <i class="iconfont icon-06tags"></i>标签: 
           
           <span class="span--tag">
-            <a href="/tags/%E6%BA%AF%E6%BA%90%E5%88%86%E6%9E%90/">
-              #溯源分析
+            <a href="/tags/%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%94/">
+              #应急响应
             </a>
           </span>
           

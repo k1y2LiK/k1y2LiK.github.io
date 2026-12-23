@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
   
-    <meta name="keywords" content="蓝队,应急响应,应急响应,Windows," />
+    <meta name="keywords" content="蓝队防守,应急响应," />
   
 
   <script>
@@ -235,8 +235,8 @@
     
       <span>
         分类 : 
-          <a href="/categories/%E8%93%9D%E9%98%9F/">
-            蓝队
+          <a href="/categories/%E8%93%9D%E9%98%9F%E9%98%B2%E5%AE%88/">
+            蓝队防守
           </a>
       </span>
     
@@ -261,47 +261,47 @@
 <h3 id="线索来源"><a href="#线索来源" class="headerlink" title="线索来源"></a><strong>线索来源</strong></h3><h4 id="1-从流量侧发现线索"><a href="#1-从流量侧发现线索" class="headerlink" title="1.从流量侧发现线索"></a>1.从流量侧发现线索</h4><h4 id="a-web攻击"><a href="#a-web攻击" class="headerlink" title="a. web攻击"></a>a. web攻击</h4><h4 id="2-外界情报（某系统），全盘检查"><a href="#2-外界情报（某系统），全盘检查" class="headerlink" title="2.外界情报（某系统），全盘检查"></a>2.外界情报（某系统），全盘检查</h4><h4 id="3-被入侵后，造成后果发现，被勒索，业务挂了"><a href="#3-被入侵后，造成后果发现，被勒索，业务挂了" class="headerlink" title="3.被入侵后，造成后果发现，被勒索，业务挂了"></a>3.被入侵后，造成后果发现，被勒索，业务挂了</h4><h4 id="4-安全监控设备（终端杀软，EDR）"><a href="#4-安全监控设备（终端杀软，EDR）" class="headerlink" title="4.安全监控设备（终端杀软，EDR）"></a>4.安全监控设备（终端杀软，EDR）</h4><h4 id="基本思路"><a href="#基本思路" class="headerlink" title="基本思路"></a>基本思路</h4><p>1.可以利用工具（Everything）快速查找到主机服务器上的web目录，查找web服务的脚本后缀，如:asp,jsp,php等等</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Everything 多功能搜索，</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/108/image-20210321162745000.jpg" alt="image-20210321162745000"></p>
+<p><img src="/images/notes/106/image-20210321162745000.jpg" alt="image-20210321162745000"></p>
 <p>2.对于告警系统可疑文件可以进行沙箱上传分析是否恶意，或者下载回来手动分析。利用搜索引擎搜索特征帮助分析</p>
-<p><img src="/images/notes/108/image-20210321162745001.jpg" alt="image-20210321162745001"></p>
-<p><img src="/images/notes/108/image-20210321162745002.jpg" alt="image-20210321162745002"></p>
+<p><img src="/images/notes/106/image-20210321162745001.jpg" alt="image-20210321162745001"></p>
+<p><img src="/images/notes/106/image-20210321162745002.jpg" alt="image-20210321162745002"></p>
 <p>3.时间线索分析，根据入侵检测告警的时间线，去查找在这个时间段内修改，创建其他操作的文件分析，关联。<br>黑客入侵后可能清除痕迹不彻底，会存留蛛丝马迹的日志，仔细挖掘<br>jsp的代码是可以修改服务器返回的响应码404</p>
 <h4 id="webshell应急思路"><a href="#webshell应急思路" class="headerlink" title="webshell应急思路"></a>webshell应急思路</h4><p>1.找到webshell<br>2.找到webshell的真正时间点<br>3.webshell时间点-web日志找到连接webshell的ip<br>4.根据ip遍历所有日志<br>5.时间点几天左右的所有文件创建.<br>（源ip什么时间第一次连接，webshell创建是什么时间，服务器第一次被这些ip访问是什么时间）<br>windows图形化应急响应遍历内容工具<br>6.了解服务器的服务，是不是只有web服务，限于找web漏洞，隐藏的webshell，以及mysql触发后门，NTFS隐藏等了解<br>其他：服务器网络策略，能不能对外联网，出网，CS，或者NPS隧道（完全禁止，DNS，ICMP协议）。<br>7.端口复用的情况<br>一些情况，受到大批量不同ip攻击，注意内网方面。可能是在用大批量ip吸引注意力</p>
 <h3 id="标准应急流程"><a href="#标准应急流程" class="headerlink" title="标准应急流程"></a>标准应急流程</h3><h4 id="1-断网"><a href="#1-断网" class="headerlink" title="1.断网"></a>1.断网</h4><h4 id="2-确定线索，是通过什么方式进来的。应急目前所处在的一个情况"><a href="#2-确定线索，是通过什么方式进来的。应急目前所处在的一个情况" class="headerlink" title="2.确定线索，是通过什么方式进来的。应急目前所处在的一个情况"></a>2.确定线索，是通过什么方式进来的。应急目前所处在的一个情况</h4><p>a.通过其他漏洞利用成功（修复漏洞后尽快上线，确定是否有横向动作，查找是否存在webshell或者内网横向移动的一些黑客工具，NPS，SSF）<br>b.拿到webshell（确定是否有横向动作，查找是否存在webshell或者内网横向移动的一些黑客工具，NPS，SSF）<br>c.对方已处于内网渗透（确定影响范围，第一次接触的时间，到目前为止，判断分析对方攻击者是否团队多人作案，进度情况）</p>
 <h3 id="安全设备是通过什么发现异常外联的（比如恶意域名-恶意ip，通过ICO指标关联到）"><a href="#安全设备是通过什么发现异常外联的（比如恶意域名-恶意ip，通过ICO指标关联到）" class="headerlink" title="安全设备是通过什么发现异常外联的（比如恶意域名&#x2F;恶意ip，通过ICO指标关联到）"></a>安全设备是通过什么发现异常外联的（比如恶意域名&#x2F;恶意ip，通过ICO指标关联到）</h3><h4 id="1-通过ICO，恶意域名，恶意IP，恶意的hash，DGA域名（查清楚，确定IP是怎么恶意的，溯源威胁情报。无法确定是真的恶意，分析不出来的情况下，使用实时网络连接工具查看网络连接情况，确定出是哪一个进程程序发出的外联或者安装sysmon）"><a href="#1-通过ICO，恶意域名，恶意IP，恶意的hash，DGA域名（查清楚，确定IP是怎么恶意的，溯源威胁情报。无法确定是真的恶意，分析不出来的情况下，使用实时网络连接工具查看网络连接情况，确定出是哪一个进程程序发出的外联或者安装sysmon）" class="headerlink" title="1.通过ICO，恶意域名，恶意IP，恶意的hash，DGA域名（查清楚，确定IP是怎么恶意的，溯源威胁情报。无法确定是真的恶意，分析不出来的情况下，使用实时网络连接工具查看网络连接情况，确定出是哪一个进程程序发出的外联或者安装sysmon）"></a>1.通过ICO，恶意域名，恶意IP，恶意的hash，DGA域名（查清楚，确定IP是怎么恶意的，溯源威胁情报。无法确定是真的恶意，分析不出来的情况下，使用实时网络连接工具查看网络连接情况，确定出是哪一个进程程序发出的外联或者安装sysmon）</h4><h5 id="案例-：异常外联（误报）"><a href="#案例-：异常外联（误报）" class="headerlink" title="案例 ：异常外联（误报）"></a>案例 ：异常外联（误报）</h5><p>1.筛选找到几条http请求，查该外联ip是什么</p>
-<p><img src="/images/notes/108/image-20210321162745003.jpg" alt="image-20210321162745003"></p>
+<p><img src="/images/notes/106/image-20210321162745003.jpg" alt="image-20210321162745003"></p>
 <p>2.vt查询到该ip绑定很多的域名，还标记很多文件，属于facebook,初步确认该服务器为cdn</p>
-<p><img src="/images/notes/108/image-20210321162745004.jpg" alt="image-20210321162745004"></p>
+<p><img src="/images/notes/106/image-20210321162745004.jpg" alt="image-20210321162745004"></p>
 <p>搜索该ip获得信息，为facebook的cdn</p>
-<p><img src="/images/notes/108/image-20210321162745005.jpg" alt="image-20210321162745005"></p>
+<p><img src="/images/notes/106/image-20210321162745005.jpg" alt="image-20210321162745005"></p>
 <p>3.搜索异常外联请求的资源，UA头，host域名，最终了解到是属于微软的一个服务请求证书认证。由于是cdn绑定了很多域名，被标记了一些恶意的指标，触发规则。</p>
-<p><img src="/images/notes/108/image-20210321162745006.jpg" alt="image-20210321162745006"></p>
+<p><img src="/images/notes/106/image-20210321162745006.jpg" alt="image-20210321162745006"></p>
 <p>4.如果外联情况还存在，使用网络连接工具进行一个进程查找，找到发出外联的程序，文件判断是否恶意（网络连接—&gt;进程—–&gt;进程文件-分析）</p>
-<p><img src="/images/notes/108/image-20210321162745007.jpg" alt="image-20210321162745007"></p>
+<p><img src="/images/notes/106/image-20210321162745007.jpg" alt="image-20210321162745007"></p>
 <p>查看进程网络连接动作工具。</p>
-<p><img src="/images/notes/108/image-20210321162745008.jpg" alt="image-20210321162745008"></p>
-<p><img src="/images/notes/108/image-20210321162745009.jpg" alt="image-20210321162745009"></p>
+<p><img src="/images/notes/106/image-20210321162745008.jpg" alt="image-20210321162745008"></p>
+<p><img src="/images/notes/106/image-20210321162745009.jpg" alt="image-20210321162745009"></p>
 <p>5.外联情况突然消失了，安装sysmon，方便记录下次再异常外联记录事件（微软的一个多功能的日志事件记录器，轻量化的工具，不会对系统有什么影响）</p>
-<p><img src="/images/notes/108/image-20210321162745010.jpg" alt="image-20210321162745010"></p>
+<p><img src="/images/notes/106/image-20210321162745010.jpg" alt="image-20210321162745010"></p>
 <h4 id="2-安全设备检测模型（检测到NPS上线了，CS上线了，SSF挂出去了）"><a href="#2-安全设备检测模型（检测到NPS上线了，CS上线了，SSF挂出去了）" class="headerlink" title="2.安全设备检测模型（检测到NPS上线了，CS上线了，SSF挂出去了）"></a>2.安全设备检测模型（检测到NPS上线了，CS上线了，SSF挂出去了）</h4><h4 id="还原攻击过程"><a href="#还原攻击过程" class="headerlink" title="还原攻击过程"></a>还原攻击过程</h4><p>1.流量还原文件<br>工具 networkMiner，使用方法把pcap流量包用该工具打开，可以查看得到主机信息，传输了什么文件等</p>
-<p><img src="/images/notes/108/image-20210321162745011.jpg" alt="image-20210321162745011"></p>
+<p><img src="/images/notes/106/image-20210321162745011.jpg" alt="image-20210321162745011"></p>
 <ol start="2">
 <li>dns缓存记录（主机ip关联到一个黑域名了，请求了黑域名，查一下主机的dns里面有没有去请求过这个黑域名，不一定准确，可能抓不到，重启后缓存没了或者dns）</li>
 </ol>
-<p><img src="/images/notes/108/image-20210321162745012.jpg" alt="image-20210321162745012"></p>
-<h4 id="文件分析（客户敏感信息文件不要随便上传到网上公开得网站分析）"><a href="#文件分析（客户敏感信息文件不要随便上传到网上公开得网站分析）" class="headerlink" title="文件分析（客户敏感信息文件不要随便上传到网上公开得网站分析）"></a>文件分析（客户敏感信息文件不要随便上传到网上公开得网站分析）</h4><p><img src="/images/notes/108/image-20210321162745013.jpg" alt="image-20210321162745013"></p>
-<p><img src="/images/notes/108/image-20210321162745014.jpg" alt="image-20210321162745014"></p>
+<p><img src="/images/notes/106/image-20210321162745012.jpg" alt="image-20210321162745012"></p>
+<h4 id="文件分析（客户敏感信息文件不要随便上传到网上公开得网站分析）"><a href="#文件分析（客户敏感信息文件不要随便上传到网上公开得网站分析）" class="headerlink" title="文件分析（客户敏感信息文件不要随便上传到网上公开得网站分析）"></a>文件分析（客户敏感信息文件不要随便上传到网上公开得网站分析）</h4><p><img src="/images/notes/106/image-20210321162745013.jpg" alt="image-20210321162745013"></p>
+<p><img src="/images/notes/106/image-20210321162745014.jpg" alt="image-20210321162745014"></p>
 <h4 id="1-md5算法威胁情报"><a href="#1-md5算法威胁情报" class="headerlink" title="1.md5算法威胁情报"></a>1.md5算法威胁情报</h4><p>windows 文件算MD5值</p>
-<p><img src="/images/notes/108/image-20210321162745015.jpg" alt="image-20210321162745015"></p>
+<p><img src="/images/notes/106/image-20210321162745015.jpg" alt="image-20210321162745015"></p>
 <p>上传md5值到威胁情报分析，可以得到程序的真实名称，再通过真实名称可以搜索其他信息，还有一个报毒信息，文件最近上传的时间信息等（如果没有人传过是没有分析情报的，webshell变形可能，查不到，MD5值改变大）</p>
-<p><img src="/images/notes/108/image-20210321162745016.jpg" alt="image-20210321162745016"></p>
+<p><img src="/images/notes/106/image-20210321162745016.jpg" alt="image-20210321162745016"></p>
 <h4 id="2-文件沙箱分析"><a href="#2-文件沙箱分析" class="headerlink" title="2.文件沙箱分析"></a>2.文件沙箱分析</h4><p>a.在恶意文件搜索不到信息情况下，进行沙箱检测分析（在线沙箱分析：<a target="_blank" rel="noopener" href="https://app.any.run)/">https://app.any.run）</a><br>b.本机沙箱分析，使用进程查看工具进行监控行为分析（win10自带沙箱sanbox，或者是虚拟机）</p>
 <h3 id="内存马"><a href="#内存马" class="headerlink" title="内存马"></a>内存马</h3><h4 id="1-注入内存马（PE）"><a href="#1-注入内存马（PE）" class="headerlink" title="1.注入内存马（PE）"></a>1.注入内存马（PE）</h4><p>进程注入，进程转移（msf 注入进程）</p>
 <h4 id="2-webshell（内存马）"><a href="#2-webshell（内存马）" class="headerlink" title="2.webshell（内存马）"></a>2.webshell（内存马）</h4><p>webshell从外面可以访问，在主机上找不到<br>webshell 内存马 是jsp的tomcat服务（php,aps的内存马目前为止没有见过）</p>
-<h4 id="检测"><a href="#检测" class="headerlink" title="检测"></a>检测</h4><p><img src="/images/notes/108/image-20210321162745017.jpg" alt="image-20210321162745017"></p>
+<h4 id="检测"><a href="#检测" class="headerlink" title="检测"></a>检测</h4><p><img src="/images/notes/106/image-20210321162745017.jpg" alt="image-20210321162745017"></p>
 <p>webshell内存马</p>
-<p><img src="/images/notes/108/image-20210321162745018.jpg" alt="image-20210321162745018"></p>
-<p><img src="/images/notes/108/image-20210321162745019.jpg" alt="image-20210321162745019"></p>
+<p><img src="/images/notes/106/image-20210321162745018.jpg" alt="image-20210321162745018"></p>
+<p><img src="/images/notes/106/image-20210321162745019.jpg" alt="image-20210321162745019"></p>
 <p>结束内存马所在的进程，内存马即可被杀掉</p>
 
     </div>
@@ -345,12 +345,6 @@
           <span class="span--tag">
             <a href="/tags/%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%94/">
               #应急响应
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/Windows/">
-              #Windows
             </a>
           </span>
           

@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
   
-    <meta name="keywords" content="web安全,框架漏洞,框架漏洞,phpmyadmin," />
+    <meta name="keywords" content="漏洞复现,信息收集," />
   
 
   <script>
@@ -235,8 +235,8 @@
     
       <span>
         分类 : 
-          <a href="/categories/web%E5%AE%89%E5%85%A8/">
-            web安全
+          <a href="/categories/%E6%BC%8F%E6%B4%9E%E5%A4%8D%E7%8E%B0/">
+            漏洞复现
           </a>
       </span>
     
@@ -254,7 +254,7 @@
       <p>可以通过访问phpadmin版本的默认版本信息url来确认</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">在phpmyadmin路径下拼接url路径：如http://xxx.xxx.xxx.xx/phpmyadmin/readme.php</span><br><span class="line"></span><br><span class="line">常见的默认版本信息url路径有：</span><br><span class="line">readme.php</span><br><span class="line">README</span><br><span class="line">changelog.php</span><br><span class="line">Change</span><br><span class="line">Documetation.html</span><br><span class="line">Documetation.txt</span><br><span class="line">translators.html</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/027/image-20211119095558000.png" alt="image-20211119095558000"></p>
+<p><img src="/images/notes/025/image-20211119095558000.png" alt="image-20211119095558000"></p>
 <p>获取phpmyadmin网站的的绝对路径</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">可以尝试输入下面的url来让phpmyadmin爆出绝对路径，不一定可行</span><br><span class="line">    phpMyAdmin/libraries/selectlang.lib.php</span><br><span class="line"></span><br><span class="line">    phpMyAdmin/darkblueorange/layout.inc.php phpMyAdmin/index.php?lang[]=1</span><br><span class="line"></span><br><span class="line">    phpmyadmin/themes/darkblue_orange/layout.inc.php</span><br></pre></td></tr></table></figure>
 
@@ -297,14 +297,8 @@
           <i class="iconfont icon-06tags"></i>标签: 
           
           <span class="span--tag">
-            <a href="/tags/%E6%A1%86%E6%9E%B6%E6%BC%8F%E6%B4%9E/">
-              #框架漏洞
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/phpmyadmin/">
-              #phpmyadmin
+            <a href="/tags/%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86/">
+              #信息收集
             </a>
           </span>
           

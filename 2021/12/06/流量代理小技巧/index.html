@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
   
-    <meta name="keywords" content="内网渗透,代理转发,内网渗透,代理转发,reGeorg,流量分析," />
+    <meta name="keywords" content="内网渗透,代理隧道," />
   
 
   <script>
@@ -254,9 +254,9 @@
       <h3 id="Neo-reGeorg-png格式基础绕过检测"><a href="#Neo-reGeorg-png格式基础绕过检测" class="headerlink" title="Neo-reGeorg png格式基础绕过检测"></a>Neo-reGeorg png格式基础绕过检测</h3><p>某次在拿到webshell权限的时候，打算先做个Neo-reGeorg 正向代理。不巧主机上有卡巴斯基，一上传Neo-reGeorg下的tunnel.php代理文件，访问的时候被杀了。</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">在tunnel.php文件前面加上一个png图片头</span><br><span class="line">上传执行</span><br><span class="line">python neoreg.py -k 123456 -u  http://xxxx/xxx/xxx/xxx/xxxpale.php </span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/092/image-20211206221511000.png" alt="image-20211206221511000"></p>
+<p><img src="/images/notes/090/image-20211206221511000.png" alt="image-20211206221511000"></p>
 <p>运行出错，</p>
-<p><img src="/images/notes/092/image-20211206221511001.png" alt="image-20211206221511001"></p>
+<p><img src="/images/notes/090/image-20211206221511001.png" alt="image-20211206221511001"></p>
 <p>上传<br>2. 使用Neo-reGeorg正常连接访问会提示文件代码有偏移，这里Neo-reGeorg已经自动帮我们计算出来偏移多少个位置了。在后面加上给出的参数运行就可以了</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">--cut-left   #往左边砍掉多少个字节</span><br><span class="line">--cut-right	 #往右边砍掉多少个字节</span><br><span class="line"></span><br><span class="line">最后运行</span><br><span class="line">python neoreg.py -k 123456 -u  http://xxxx/xxx/xxx/xxx/xxxpale.php  --cut-left 11</span><br></pre></td></tr></table></figure>
 
@@ -267,19 +267,19 @@
 <p>frp 多级流量代理<br>B能连接到A，C能和B通信，C不能直接和A连接，B作为跳板建立socke流量代理</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">A：frps 配置</span><br><span class="line">执行 frps.exe -c frps.ini</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/092/image-20210802151512000.jpg" alt="image-20210802151512000"></p>
+<p><img src="/images/notes/090/image-20210802151512000.jpg" alt="image-20210802151512000"></p>
 <p>B主机配置：需要上传frps和frpc 两个端的frp文件<br>frps.ini 配置</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">执行 frps.exe -c frps.ini #开启服务端</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/092/image-20210802151512001.jpg" alt="image-20210802151512001"></p>
+<p><img src="/images/notes/090/image-20210802151512001.jpg" alt="image-20210802151512001"></p>
 <p>frpc.ini 配置</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">执行：frpc.exe -c frpc.ini #与A 攻击机建立隧道连接</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/092/image-20210802151512002.jpg" alt="image-20210802151512002"></p>
+<p><img src="/images/notes/090/image-20210802151512002.jpg" alt="image-20210802151512002"></p>
 <p>C：子域控制器 配置</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">frpc.ini 配置，与B主机建立连接</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/092/image-20210802151512003.jpg" alt="image-20210802151512003"></p>
+<p><img src="/images/notes/090/image-20210802151512003.jpg" alt="image-20210802151512003"></p>
 <h3 id="参考文章（CSDN）"><a href="#参考文章（CSDN）" class="headerlink" title="参考文章（CSDN）"></a>参考文章（CSDN）</h3><p><a target="_blank" rel="noopener" href="https://blog.csdn.net/weixin_44604541/article/details/118522563">https://blog.csdn.net/weixin_44604541/article/details/118522563</a></p>
 
     </div>
@@ -321,26 +321,8 @@
           <i class="iconfont icon-06tags"></i>标签: 
           
           <span class="span--tag">
-            <a href="/tags/%E5%86%85%E7%BD%91%E6%B8%97%E9%80%8F/">
-              #内网渗透
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/%E4%BB%A3%E7%90%86%E8%BD%AC%E5%8F%91/">
-              #代理转发
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/reGeorg/">
-              #reGeorg
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90/">
-              #流量分析
+            <a href="/tags/%E4%BB%A3%E7%90%86%E9%9A%A7%E9%81%93/">
+              #代理隧道
             </a>
           </span>
           

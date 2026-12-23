@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
   
-    <meta name="keywords" content="编程笔记,Java,Java," />
+    <meta name="keywords" content="代码审计,反序列化,代码审计,编程基础," />
   
 
   <script>
@@ -235,8 +235,8 @@
     
       <span>
         分类 : 
-          <a href="/categories/%E7%BC%96%E7%A8%8B%E7%AC%94%E8%AE%B0/">
-            编程笔记
+          <a href="/categories/%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1/">
+            代码审计
           </a>
       </span>
     
@@ -264,11 +264,11 @@
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line">package com.testRMI;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">import java.rmi.Naming;</span><br><span class="line">import java.rmi.Remote;</span><br><span class="line">import java.rmi.RemoteException;</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">//模拟客户端进行rmi请求</span><br><span class="line">public class DemoClinet1 &#123;</span><br><span class="line"></span><br><span class="line">    public interface IRemoteHelloWorld extends Remote&#123;</span><br><span class="line">        public String hello() throws RemoteException;</span><br><span class="line">    &#125;</span><br><span class="line">    public static void main(String[] args) throws Exception&#123;</span><br><span class="line">        //使⽤ Naming.lookup 在server端Registry中寻找到名字是Hello的对象,</span><br><span class="line">        //在这里调用远程rmi server端的方法时，我们是需要知道server的方法是怎么样的。所以这里定义的DemoServer1.IRemoteHelloWorld接口方法，注意只是接口，具体方法是由Naming.lookup 向远程服务端调用回来的</span><br><span class="line">        DemoServer1.IRemoteHelloWorld hello=(DemoServer1.IRemoteHelloWorld) Naming.lookup(&quot;rmi://192.168.0.4:1099/Hello&quot;);</span><br><span class="line">        //得到方法之后进行执行hello()方法</span><br><span class="line">        String retHello = hello.hello();</span><br><span class="line">        System.out.println(retHello);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p>启动服务端：</p>
-<p><img src="/images/notes/101/image-20220324230908000.png" alt="image-20220324230908000"></p>
+<p><img src="/images/notes/099/image-20220324230908000.png" alt="image-20220324230908000"></p>
 <p>启动之后，clinet端进行请求：可以看到客户端成功远程执行了hello方法，得到了hello方法的返回值</p>
-<p><img src="/images/notes/101/image-20220324230908001.png" alt="image-20220324230908001"></p>
+<p><img src="/images/notes/099/image-20220324230908001.png" alt="image-20220324230908001"></p>
 <p>此时服务端的hello方法被执行了（为什么客户端进行rmi远程方法调用时，服务端输出了hello 方法被调用了，而客户端只是拿到了返回值）</p>
-<p><img src="/images/notes/101/image-20220324230908002.png" alt="image-20220324230908002"></p>
+<p><img src="/images/notes/099/image-20220324230908002.png" alt="image-20220324230908002"></p>
 <p>整个请求执行过程</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">客户端连接Registry---&gt;Registry寻找Name是hello的方法的对象</span><br><span class="line">Registry返回⼀个序列化的数据(找到Name是hello的方法的对象)---&gt;客户端收到后发现是个远程对象，在像数据中的地址进行了请求连接(数据中包含了要请求的地址端口)</span><br><span class="line">最后才执行真正的远程方法调用hello()方法</span><br></pre></td></tr></table></figure>
 
@@ -282,9 +282,9 @@
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line">//RMIClinet.java</span><br><span class="line"></span><br><span class="line">import java.io.Serializable;</span><br><span class="line">import java.rmi.Naming;</span><br><span class="line">import java.util.ArrayList;</span><br><span class="line">import java.util.Arrays;</span><br><span class="line">import java.util.List;</span><br><span class="line"></span><br><span class="line">public class RMIClinet implements Serializable &#123;</span><br><span class="line">    public class Payload extends ArrayList&lt;Integer&gt;&#123;&#125;</span><br><span class="line">    public void lookup() throws Exception&#123;</span><br><span class="line">        ICalc r=(ICalc) Naming.lookup(&quot;rmi://192.168.216.147:1099/calc&quot;);</span><br><span class="line">        List&lt;Integer&gt;li=new Payload();</span><br><span class="line">        li.add(1);</span><br><span class="line">        li.add(2);</span><br><span class="line">        li.add(3);</span><br><span class="line">        System.out.println(r.sum(li));</span><br><span class="line"></span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    public static void main(String[] args) throws Exception&#123;</span><br><span class="line">        new RMIClinet().lookup();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p>分别编译：javac *java<br>rmiserver启动<br>java -Djava.rmi.server.hostname&#x3D;192.168.216.147 -Djava.rmi.server.useCodebaseOnly&#x3D;false -Djava.security.policy&#x3D;client.policy RMIserver</p>
-<p><img src="/images/notes/101/image-20220324230908003.png" alt="image-20220324230908003"></p>
+<p><img src="/images/notes/099/image-20220324230908003.png" alt="image-20220324230908003"></p>
 <p>clinet 启动访问请求<br>java -Djava.rmi.server.useCodebaseOnly&#x3D;false -Djava.rmi.server.codebase&#x3D;<a target="_blank" rel="noopener" href="http://example.com/">http://example.com/</a> RMIClinet</p>
-<p><img src="/images/notes/101/image-20220324230908004.png" alt="image-20220324230908004"></p>
+<p><img src="/images/notes/099/image-20220324230908004.png" alt="image-20220324230908004"></p>
 
     </div>
   </div>
@@ -325,8 +325,20 @@
           <i class="iconfont icon-06tags"></i>标签: 
           
           <span class="span--tag">
-            <a href="/tags/Java/">
-              #Java
+            <a href="/tags/%E5%8F%8D%E5%BA%8F%E5%88%97%E5%8C%96/">
+              #反序列化
+            </a>
+          </span>
+          
+          <span class="span--tag">
+            <a href="/tags/%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1/">
+              #代码审计
+            </a>
+          </span>
+          
+          <span class="span--tag">
+            <a href="/tags/%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80/">
+              #编程基础
             </a>
           </span>
           

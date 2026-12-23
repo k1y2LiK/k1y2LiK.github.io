@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
   
-    <meta name="keywords" content="web安全,信息收集,信息收集,MySQL,配置文件," />
+    <meta name="keywords" content="Web安全,信息收集," />
   
 
   <script>
@@ -235,8 +235,8 @@
     
       <span>
         分类 : 
-          <a href="/categories/web%E5%AE%89%E5%85%A8/">
-            web安全
+          <a href="/categories/Web%E5%AE%89%E5%85%A8/">
+            Web安全
           </a>
       </span>
     
@@ -261,35 +261,35 @@
 <h3 id="MYSQL-密码获取"><a href="#MYSQL-密码获取" class="headerlink" title="MYSQL 密码获取"></a>MYSQL 密码获取</h3><ol>
 <li>MYSQL数据库用户密码都保存在user.MYD文件中，具体路径在：MySQL\data\mysql\下<br>从shell 中找到MySQL\data\mysql\user.MYD，user.frm ，user.MYI下载回来<br>2.在本地服务器搭建一个mysql 数据库，先停止mysqld 服务。把下载回来的三个文件复制替换掉本地的mysql配置文件3. 在本地替换完3个mysql配置文件后，到mysql\bin目录下，启动mysqld服务命令：mysqld –skip-grant-tables该命令作用是跳过授权表，直接不用输入密码。4.之后再打开一个新的cmd窗口，使用命令: mysql -u root 直接登陆再执行sql查询语句：select user,password from mysql.user;得到所有登陆用户还有hash值。5. cmd5 站点解密，</li>
 </ol>
-<p><img src="/images/notes/041/image-20201202171039000.png" alt="image-20201202171039000"></p>
-<p><img src="/images/notes/041/image-20201202171039001.png" alt="image-20201202171039001"></p>
-<p><img src="/images/notes/041/image-20201202171039002.png" alt="image-20201202171039002"></p>
-<p><img src="/images/notes/041/image-20201202171039003.png" alt="image-20201202171039003"></p>
-<p><img src="/images/notes/041/image-20201202171039004.png" alt="image-20201202171039004"></p>
+<p><img src="/images/notes/039/image-20201202171039000.png" alt="image-20201202171039000"></p>
+<p><img src="/images/notes/039/image-20201202171039001.png" alt="image-20201202171039001"></p>
+<p><img src="/images/notes/039/image-20201202171039002.png" alt="image-20201202171039002"></p>
+<p><img src="/images/notes/039/image-20201202171039003.png" alt="image-20201202171039003"></p>
+<p><img src="/images/notes/039/image-20201202171039004.png" alt="image-20201202171039004"></p>
 <h3 id="宝塔配置文件读取"><a href="#宝塔配置文件读取" class="headerlink" title="宝塔配置文件读取"></a>宝塔配置文件读取</h3><p>宝塔登陆密码配置 文件保存的路径在：&#x2F;BtSoft&#x2F;panel&#x2F;data&#x2F;default.db，default.db文件记录了登陆宝塔的用户名还有密码<br>宝塔登陆入口记录文件：&#x2F;BtSoft&#x2F;panel&#x2F;data&#x2F;admin_path.pl<br>需要条件：能够进行访问其他目录的权限，上传下载权限</p>
 <ol>
 <li>找到&#x2F;BtSoft&#x2F;panel&#x2F;data&#x2F;目录下的default.db文件和admin_path.pl 文件下载回来。</li>
 </ol>
-<p><img src="/images/notes/041/image-20201203094236000.png" alt="image-20201203094236000"></p>
+<p><img src="/images/notes/039/image-20201203094236000.png" alt="image-20201203094236000"></p>
 <ol start="2">
 <li>把下载的default.db文件用SQLiteStudio工具导入数据库，</li>
 </ol>
-<p><img src="/images/notes/041/image-20201203094236001.png" alt="image-20201203094236001"></p>
+<p><img src="/images/notes/039/image-20201203094236001.png" alt="image-20201203094236001"></p>
 <ol start="3">
 <li>找到users表，可以得到用户名，还有密码md5加密后的密文，拿到密文尝试解密，解得出来可以直接登录。</li>
 </ol>
-<p><img src="/images/notes/041/image-20201203094236002.png" alt="image-20201203094236002"></p>
+<p><img src="/images/notes/039/image-20201203094236002.png" alt="image-20201203094236002"></p>
 <p>4.这里解不出来，给default.db 添加一个密码，进行md5加密<br>生成aa123456的密文：8a6f2805b4515ac12058e79e66539be9</p>
-<p><img src="/images/notes/041/image-20201203094236003.png" alt="image-20201203094236003"></p>
+<p><img src="/images/notes/039/image-20201203094236003.png" alt="image-20201203094236003"></p>
 <p>添加完</p>
-<p><img src="/images/notes/041/image-20201203094236004.png" alt="image-20201203094236004"></p>
+<p><img src="/images/notes/039/image-20201203094236004.png" alt="image-20201203094236004"></p>
 <p>查看admin_path.pl文件 得到 记录的登陆入口： &#x2F;mpFl1M9r</p>
-<p><img src="/images/notes/041/image-20201203094236005.png" alt="image-20201203094236005"></p>
+<p><img src="/images/notes/039/image-20201203094236005.png" alt="image-20201203094236005"></p>
 <p>5.再把刚刚修改过的default.db文件进行上传替换</p>
-<p><img src="/images/notes/041/image-20201203094236006.png" alt="image-20201203094236006"></p>
+<p><img src="/images/notes/039/image-20201203094236006.png" alt="image-20201203094236006"></p>
 <p>6.即可登陆成功</p>
-<p><img src="/images/notes/041/image-20201203094236007.png" alt="image-20201203094236007"></p>
-<p><img src="/images/notes/041/image-20201203094236008.jpg" alt="image-20201203094236008"></p>
+<p><img src="/images/notes/039/image-20201203094236007.png" alt="image-20201203094236007"></p>
+<p><img src="/images/notes/039/image-20201203094236008.jpg" alt="image-20201203094236008"></p>
 
     </div>
   </div>
@@ -332,18 +332,6 @@
           <span class="span--tag">
             <a href="/tags/%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86/">
               #信息收集
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/MySQL/">
-              #MySQL
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6/">
-              #配置文件
             </a>
           </span>
           

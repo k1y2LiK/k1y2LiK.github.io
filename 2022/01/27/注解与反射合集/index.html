@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
   
-    <meta name="keywords" content="编程笔记,Java,Java," />
+    <meta name="keywords" content="编程基础,编程基础," />
   
 
   <script>
@@ -235,8 +235,8 @@
     
       <span>
         分类 : 
-          <a href="/categories/%E7%BC%96%E7%A8%8B%E7%AC%94%E8%AE%B0/">
-            编程笔记
+          <a href="/categories/%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80/">
+            编程基础
           </a>
       </span>
     
@@ -260,7 +260,7 @@
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line">一个类在内存中只有一个class对象</span><br><span class="line">一个类被加载后，类的整体结构都会被封装在class对象中</span><br><span class="line"></span><br><span class="line">package com.reflection;</span><br><span class="line"></span><br><span class="line">public class demo1 &#123;</span><br><span class="line">    public static void main(String[] args) throws ClassNotFoundException&#123;</span><br><span class="line">        //通过反射获取类的class对象</span><br><span class="line">        Class c1=Class.forName(&quot;com.reflection.User&quot;);</span><br><span class="line">        System.out.println(c1);</span><br><span class="line">        Class c2=Class.forName(&quot;com.reflection.User&quot;);</span><br><span class="line">        Class c3=Class.forName(&quot;com.reflection.User&quot;);</span><br><span class="line">        Class c4=Class.forName(&quot;com.reflection.User&quot;);</span><br><span class="line">        //一个类在内存中只有一个class对象</span><br><span class="line">        //一个类被加载后，类的整体结构都会被封装在class对象中</span><br><span class="line">        System.out.println(c1.hashCode());</span><br><span class="line">        System.out.println(c2.hashCode());</span><br><span class="line">        System.out.println(c3.hashCode());</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line">class User&#123;</span><br><span class="line">    private String  name;</span><br><span class="line">    private  String id;</span><br><span class="line">    private String  age;</span><br><span class="line"></span><br><span class="line">    public User(String name,String id,String age) &#123;</span><br><span class="line">        this.name=name;</span><br><span class="line">        this.id=id;</span><br><span class="line">        this.age=age;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">最后输出的class对象的hashcode都是一样的</span><br></pre></td></tr></table></figure>
 
 <p>class类常用方法</p>
-<p><img src="/images/notes/102/image-20220127005422000.jpg" alt="image-20220127005422000"></p>
+<p><img src="/images/notes/100/image-20220127005422000.jpg" alt="image-20220127005422000"></p>
 <p>获取类的class对象的几种方法</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">//1.直接通过实例化对象获取Class类名</span><br><span class="line">//2.通过Class.forName获得</span><br><span class="line">//3.直接通过类名.class 获得</span><br><span class="line">//获取父类getSuperclass()</span><br></pre></td></tr></table></figure>
 
@@ -295,14 +295,14 @@
 <h3 id="类加载器与类的属性"><a href="#类加载器与类的属性" class="headerlink" title="类加载器与类的属性"></a>类加载器与类的属性</h3><p>一、了解类加载器<br>类加载器的作用：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">类加载器会将class文件字节码内容加载到内存中，并将静态数据转换成方法区的运行时的数据结构，如何在堆中生成一个代表这个类的java.lang.Calss对象</span><br><span class="line">作为方法区中类数据的访问入口</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/102/image-20220127161908000.jpg" alt="image-20220127161908000"></p>
+<p><img src="/images/notes/100/image-20220127161908000.jpg" alt="image-20220127161908000"></p>
 <p>JVM规范定义如下类型的加载器</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">1.引导类加载器：由C++	编写，JVM自带的类加载器，负责java平台核心库，无法直接获取（java 坏境中的rt.jar包）</span><br><span class="line">2.扩展类加载器：负责jre/lib/ext目录下的jar包或者-D java.ext.dirs 指定目录下的jar包装入工作库</span><br><span class="line">3.系统类加载器：负责java -classpath 或者-D java.class.path 所指的目录下的类与jar包装入工作，最常用的加载器</span><br></pre></td></tr></table></figure>
 
 <p>获取加载器</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">package com.reflection;</span><br><span class="line"></span><br><span class="line">public class demo3 &#123;</span><br><span class="line">    public static void main(String[] args) &#123;</span><br><span class="line">        //获取当前系统类的加载器</span><br><span class="line">        ClassLoader systemClassLoder=ClassLoader.getSystemClassLoader();</span><br><span class="line">        System.out.println(systemClassLoder);</span><br><span class="line">        //获取系统的类加载器的父类加载器（扩展加载器）</span><br><span class="line">        ClassLoader parent=systemClassLoder.getParent();</span><br><span class="line">        System.out.println(parent);</span><br><span class="line">        //获取扩展加载器的父类加载器（根加载器 c/c++编写的）</span><br><span class="line">        ClassLoader parentRoot=parent.getParent();</span><br><span class="line">        System.out.println(parentRoot);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/102/image-20220127161908001.png" alt="image-20220127161908001"></p>
+<p><img src="/images/notes/100/image-20220127161908001.png" alt="image-20220127161908001"></p>
 <p>由此可以看出系统加载器—&gt;扩展加载器—&gt;引导类加载器(根加载器)</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"> //获取当前类使用的加载器</span><br><span class="line">ClassLoader demo3ClassLoader= Class.forName(&quot;com.reflection.demo3&quot;).getClassLoader();</span><br><span class="line">System.out.println(demo3ClassLoader);</span><br><span class="line"></span><br><span class="line">//获取系统类加载器可以加载的路径</span><br><span class="line">System.out.println(System.getProperty(&quot;java.class.path&quot;));</span><br></pre></td></tr></table></figure>
 
@@ -316,10 +316,10 @@
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line">1.getConstructors 获取类的pblic构造方法</span><br><span class="line">Constructor[] csr=c1.getConstructors();</span><br><span class="line">for (Constructor constructor : csr) &#123;</span><br><span class="line">    System.out.println(constructor);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">2.getDeclaredConstructors获取所有的构造方法</span><br><span class="line">csr=c1.getDeclaredConstructors();</span><br><span class="line">for (Constructor constructor : csr) &#123;</span><br><span class="line">    System.out.println(constructor);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">3.getDeclaredConstructor 获取指定的构造方法</span><br></pre></td></tr></table></figure>
 
 <p>反射获取泛型信息</p>
-<p><img src="/images/notes/102/image-20220127161908002.jpg" alt="image-20220127161908002"></p>
+<p><img src="/images/notes/100/image-20220127161908002.jpg" alt="image-20220127161908002"></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">当一个方法或者类的参数是一个泛型的时候</span><br><span class="line">对应的使用泛型的方法进行获取</span><br><span class="line">ParameterizedType 表示一种参数化类型，比如Collection&lt;String&gt;</span><br><span class="line">GenericArrayType 表示一种元素类型是参数化类型或者类型变量的数组类型</span><br><span class="line">TypeVariable 各种类型变量的公共父接口</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/102/image-20220127161908003.jpg" alt="image-20220127161908003"></p>
+<p><img src="/images/notes/100/image-20220127161908003.jpg" alt="image-20220127161908003"></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br></pre></td><td class="code"><pre><span class="line">public class demo6 &#123;</span><br><span class="line">    //泛类型方法</span><br><span class="line">    public void test1(Map&lt;String,User&gt;map, List&lt;User&gt;list)&#123;</span><br><span class="line">        System.out.println(&quot;test1&quot;);</span><br><span class="line"></span><br><span class="line">    &#125;</span><br><span class="line">    public Map&lt;String,User&gt; Test2()&#123;</span><br><span class="line">        System.out.println(&quot;test2&quot;);</span><br><span class="line">        return  null;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    public static void main(String[] args) throws NoSuchMethodException &#123;</span><br><span class="line">        //使用getMethod方法获取当前class类的自定义泛类型test1方法</span><br><span class="line">        Method method = demo6.class.getMethod(&quot;test1&quot;, Map.class, List.class);</span><br><span class="line">        //获取泛类型方法参数类型</span><br><span class="line">        Type[] getGenericParameterTypes = method.getGenericParameterTypes();</span><br><span class="line">        for (Type getGenericParameterType : getGenericParameterTypes) &#123;</span><br><span class="line">            System.out.println(&quot;泛型参数类型:&quot;+getGenericParameterType);</span><br><span class="line">            //判断参数类型是否等于一个结构化参数类型</span><br><span class="line">            if (getGenericParameterType instanceof ParameterizedType)&#123;</span><br><span class="line">                //获取最终的真实的参数类型</span><br><span class="line">                Type[] actualTypeArguments = ((ParameterizedType) getGenericParameterType).getActualTypeArguments();</span><br><span class="line">                for (Type actualTypeArgument : actualTypeArguments) &#123;</span><br><span class="line">                    System.out.println(actualTypeArgument);</span><br><span class="line">                &#125;</span><br><span class="line">            &#125;</span><br><span class="line"></span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
     </div>
@@ -361,8 +361,8 @@
           <i class="iconfont icon-06tags"></i>标签: 
           
           <span class="span--tag">
-            <a href="/tags/Java/">
-              #Java
+            <a href="/tags/%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80/">
+              #编程基础
             </a>
           </span>
           

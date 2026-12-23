@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
   
-    <meta name="keywords" content="编程笔记,PHP代码审计,反序列化,PHP代码审计," />
+    <meta name="keywords" content="代码审计,反序列化,代码审计," />
   
 
   <script>
@@ -235,8 +235,8 @@
     
       <span>
         分类 : 
-          <a href="/categories/%E7%BC%96%E7%A8%8B%E7%AC%94%E8%AE%B0/">
-            编程笔记
+          <a href="/categories/%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1/">
+            代码审计
           </a>
       </span>
     
@@ -251,19 +251,19 @@
 
   <div class="article-content">
     <div class="markdown-body">
-      <h3 id="php危险函数记"><a href="#php危险函数记" class="headerlink" title="php危险函数记"></a>php危险函数记</h3><h4 id="php审计基础"><a href="#php审计基础" class="headerlink" title="php审计基础"></a>php审计基础</h4><p><img src="/images/notes/097/image-20220526202047000.jpg" alt="image-20220526202047000"></p>
-<p><img src="/images/notes/097/image-20220526202047001.jpg" alt="image-20220526202047001"></p>
-<p><img src="/images/notes/097/image-20220526202047002.jpg" alt="image-20220526202047002"></p>
-<p><img src="/images/notes/097/image-20220526202047003.jpg" alt="image-20220526202047003"></p>
+      <h3 id="php危险函数记"><a href="#php危险函数记" class="headerlink" title="php危险函数记"></a>php危险函数记</h3><h4 id="php审计基础"><a href="#php审计基础" class="headerlink" title="php审计基础"></a>php审计基础</h4><p><img src="/images/notes/095/image-20220526202047000.jpg" alt="image-20220526202047000"></p>
+<p><img src="/images/notes/095/image-20220526202047001.jpg" alt="image-20220526202047001"></p>
+<p><img src="/images/notes/095/image-20220526202047002.jpg" alt="image-20220526202047002"></p>
+<p><img src="/images/notes/095/image-20220526202047003.jpg" alt="image-20220526202047003"></p>
 <h4 id="php危险函数记-1"><a href="#php危险函数记-1" class="headerlink" title="php危险函数记"></a>php危险函数记</h4><p>1.call_user_func，call_user_func是一个回调函数，可以根据提供的函数名而去调用这个函数。<br>用法：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">第一种无参数函数调用</span><br><span class="line">call_user_func(函数名);</span><br><span class="line">第二种有参数函数调用</span><br><span class="line">call_user_func(函数名,第一个参数);</span><br><span class="line">call_user_func(函数名,第一个参数，第二个参数，....);</span><br></pre></td></tr></table></figure>
 
 <p>如，无参数phpinfo函数调用</p>
-<p><img src="/images/notes/097/image-20220620102509000.png" alt="image-20220620102509000"></p>
-<p><img src="/images/notes/097/image-20220620102509001.png" alt="image-20220620102509001"></p>
+<p><img src="/images/notes/095/image-20220620102509000.png" alt="image-20220620102509000"></p>
+<p><img src="/images/notes/095/image-20220620102509001.png" alt="image-20220620102509001"></p>
 <p>有参函数调用</p>
-<p><img src="/images/notes/097/image-20220620102509002.png" alt="image-20220620102509002"></p>
-<p><img src="/images/notes/097/image-20220620102509003.png" alt="image-20220620102509003"></p>
+<p><img src="/images/notes/095/image-20220620102509002.png" alt="image-20220620102509002"></p>
+<p><img src="/images/notes/095/image-20220620102509003.png" alt="image-20220620102509003"></p>
 <h3 id="常见的特殊字符过滤函数"><a href="#常见的特殊字符过滤函数" class="headerlink" title="常见的特殊字符过滤函数"></a>常见的特殊字符过滤函数</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">intval() ：取整函数，通常是对输入的参数进行转化为整型类型的参数，有过滤作用</span><br></pre></td></tr></table></figure>
 
 <h5 id="get-magic-quotes-gpc-魔术方法"><a href="#get-magic-quotes-gpc-魔术方法" class="headerlink" title="get_magic_quotes_gpc: 魔术方法"></a>get_magic_quotes_gpc: 魔术方法</h5><p>get_magic_quotes_gpc 是获取系统系统是否开启了魔术方法，属于PHP 系统功能， 0 表示关闭本功能；返回 1 表示本功能打开。magic_quotes_gpc可在php.ini设置<br>如果开启了get_magic_qutoes-gpc功能，则会调用 deep_addslashes() 方法进行特殊字符转义。<br>在php5.3.4及之前是默认开启的，而在5.3开始magic_quotes_gpc被废弃了，在5.4之后移除了。</p>
@@ -279,24 +279,24 @@
 
 
 <h3 id="MVC路由"><a href="#MVC路由" class="headerlink" title="MVC路由"></a>MVC路由</h3><p>路由文件：route.php</p>
-<p><img src="/images/notes/097/image-20220425100815000.png" alt="image-20220425100815000"></p>
+<p><img src="/images/notes/095/image-20220425100815000.png" alt="image-20220425100815000"></p>
 <p>当访问页面时url：index.php&#x2F;about&#x2F;1</p>
-<p><img src="/images/notes/097/image-20220425100815001.png" alt="image-20220425100815001"></p>
+<p><img src="/images/notes/095/image-20220425100815001.png" alt="image-20220425100815001"></p>
 <p>路由理解<br>静态路由，自定义路由:理解为在路由文件里面有定义路由访问路径的，如下<br>在about 控制器中添加新的方法testab</p>
-<p><img src="/images/notes/097/image-20220425100815002.png" alt="image-20220425100815002"></p>
+<p><img src="/images/notes/095/image-20220425100815002.png" alt="image-20220425100815002"></p>
 <p>根据前面访问和路由理解，添加自定义静态路由</p>
-<p><img src="/images/notes/097/image-20220425100815003.png" alt="image-20220425100815003"></p>
+<p><img src="/images/notes/095/image-20220425100815003.png" alt="image-20220425100815003"></p>
 <p>至此，路由的参数等理解</p>
-<p><img src="/images/notes/097/image-20220425100815004.png" alt="image-20220425100815004"></p>
+<p><img src="/images/notes/095/image-20220425100815004.png" alt="image-20220425100815004"></p>
 <p>动态路由：控制器有方法，没有在route文件里面声明的<br>在route文件里面寻找没有定义路由的控制器文件，此处MessageContorler.php 就没有<br>在MessageContorler.php 控制器中添加一个自定义方法testa2</p>
-<p><img src="/images/notes/097/image-20220425100815005.png" alt="image-20220425100815005"></p>
+<p><img src="/images/notes/095/image-20220425100815005.png" alt="image-20220425100815005"></p>
 <p>如何访问：控制器+方法名</p>
-<p><img src="/images/notes/097/image-20220425100815006.png" alt="image-20220425100815006"></p>
+<p><img src="/images/notes/095/image-20220425100815006.png" alt="image-20220425100815006"></p>
 <h3 id="PHP-SoapClient原生类反序列化学习"><a href="#PHP-SoapClient原生类反序列化学习" class="headerlink" title="PHP SoapClient原生类反序列化学习"></a>PHP SoapClient原生类反序列化学习</h3><p>SoapClient 是php中原生的一个类，可以进行发送http请求。<br>SoapClient类中存在__call 魔术方法，当调用不存在或者不可访问的方法时，就会触发__call 魔术方法。<br>public __call(string $name, array $args)</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">&lt;?php</span><br><span class="line"></span><br><span class="line">$target = &#x27;http://192.168.216.144:8000/&#x27;;</span><br><span class="line">$post_string = &#x27;abc=123&#x27;;</span><br><span class="line">$a = new SoapClient(null,array(&#x27;location&#x27; =&gt; $target,&#x27;user_agent&#x27;=&gt;&#x27;test^^X-Forwarded-For:192.168.216.144,192.168.216.144^^Content-Type: application/x-www-form-urlencoded&#x27;.&#x27;^^Content-Length: &#x27;.(string)strlen($post_string).&#x27;^^^^&#x27;.$post_string,&#x27;uri&#x27;=&gt; &quot;flag&quot;));</span><br><span class="line">$b = serialize($a);</span><br><span class="line">echo($b.&quot;\n&quot;);</span><br><span class="line">$d = str_replace(&#x27;^^&#x27;,&quot;\r\n&quot;,$b);</span><br><span class="line">echo($d);</span><br><span class="line">$c = unserialize($d);</span><br><span class="line">$c -&gt; a();//调用不存在的方法，让SoapClient调用__call</span><br><span class="line">?&gt;</span><br></pre></td></tr></table></figure>
 
 <p>构造user-agent头部时使用^符号进行占位，在序列化之后，符号^^替换为\r\n 形成回车换行，就可以构造处headers头部信息。<br>这里user-agent是可控参数，可以构造特殊的user-agent形成一个正常的header头部信息</p>
-<p><img src="/images/notes/097/image-20221028140428000.png" alt="image-20221028140428000"></p>
+<p><img src="/images/notes/095/image-20221028140428000.png" alt="image-20221028140428000"></p>
 
     </div>
   </div>
@@ -343,8 +343,8 @@
           </span>
           
           <span class="span--tag">
-            <a href="/tags/PHP%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1/">
-              #PHP代码审计
+            <a href="/tags/%E4%BB%A3%E7%A0%81%E5%AE%A1%E8%AE%A1/">
+              #代码审计
             </a>
           </span>
           

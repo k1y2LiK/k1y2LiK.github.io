@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
   
-    <meta name="keywords" content="内网渗透,域渗透,域渗透,Kerberos," />
+    <meta name="keywords" content="域渗透,域渗透," />
   
 
   <script>
@@ -235,8 +235,8 @@
     
       <span>
         分类 : 
-          <a href="/categories/%E5%86%85%E7%BD%91%E6%B8%97%E9%80%8F/">
-            内网渗透
+          <a href="/categories/%E5%9F%9F%E6%B8%97%E9%80%8F/">
+            域渗透
           </a>
       </span>
     
@@ -252,7 +252,7 @@
   <div class="article-content">
     <div class="markdown-body">
       <p>什么是kerberos协议？<br>kerberos是一种网络身份认证协议，设计目标是为了通过秘钥系统为C&#x2F;S应用程序提供一种可靠的认证协议。它是双向验证的，即在保证客户端访问的服务端是安全可靠的情况下，也保证服务端回复的客户端也是安全可靠的。为什么会有这个协议，举例来说，我们所知的https协议，通过证书和非对称加密的方式，让客户端可以安全的访问服务端，通过校验，客户端可以保证服务端是安全可靠的，而服务端却无法得知客户端是不是安全可靠的。而kerberos可以支持双向认证，就是说，可以保证客户端访问的服务端是安全可靠的，服务端回复的客户端也是安全可靠的。kerberos就是为这样的一个双向认证安全而设计的。<br>为什么要学习kerberos协议，在内网域渗透过程中，kerberos是用于域环境中身份认证的，而实现黄金票据与白银票据工具的实现原理就是在kerberos协议的认证中进行利用，因此学习了解kerberos协议是有必要的，可以更好的理解该漏洞的原理。<br>网上常见的kerberos协议认证图</p>
-<p><img src="/images/notes/054/image-20220204105654000.jpg" alt="image-20220204105654000"></p>
+<p><img src="/images/notes/052/image-20220204105654000.jpg" alt="image-20220204105654000"></p>
 <p>在kerberos协议中的出现的名词解释</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">KDC（key distributed center 中文 密钥分发中心）：作用用于票据生成管理服务，它包含AS与TGS（主体：域控DC）</span><br><span class="line">AS （authentication service 中文 身份验证服务）：为客户端生成TGT（主体：域控DC）</span><br><span class="line">TGS（ticket granting service 中文 票证分发服务）：为客户端生成某个服务的ticket（主体：域控DC）</span><br><span class="line">AD（account database 中文 账户数据库）：存储客户端白名单，只有位于白名单中的客户端才能申请TGT，就像SAM数据库一样（AD数据库所在的主机上）</span><br><span class="line">TGT（ticket granting ticket 中文 签发的登录票据）：用于获取ticket的一种票据</span><br><span class="line">SK（session key 中文 会话密钥）：用户与域控的加密秘钥</span><br><span class="line">client：想访问某个server的客户端</span><br><span class="line">server：提供某种业务的服务</span><br></pre></td></tr></table></figure>
 
@@ -280,7 +280,7 @@
 <p>在此kerberos认证流程中</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">1.AS 生成了session key ，并用clinet的ntlm加密了session key返回给clinet端密文K1，同时还返回了用krbtgt用户的ntlm加密的session key,clinet端,时间戳为TGT</span><br><span class="line">登录票据，用来下一步登录TGS校验的。</span><br><span class="line">2.clinet 客户端发送加密密文K2,还有TGT给TGS</span><br><span class="line">3.然后TGS到TGT与clinet加密的密文之后，进行解密比较是否一致，一致，再生成新的session key加密clinet，时间戳信息，返回用服务端ntlm hash加密的，密文K3</span><br><span class="line">与信息ticket票据给客户端clinet</span><br><span class="line">4.客户端再拿K3与ticket向服务端发起请求</span><br><span class="line">5.服务端进行解密比较</span><br><span class="line"></span><br><span class="line">在此认证过程中正常来说，客户端clinet不知道krbtgt账户的ntlm hash，也不知道服务端的ntlm hash。</span><br><span class="line">如果知道了krbtgt账户的ntlm hash信息，是不是可以解开TGT的密文，得到session key，就可以伪造访问任意的服务访问的TGT（对应黄金票据）</span><br><span class="line">或者如果知道了某个服务的的ntlm hash信息，是不是可以解开ticket票据的密文，得到session key，伪造密文K3（对应白银票据）</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/054/image-20220204105654001.jpg" alt="image-20220204105654001"></p>
+<p><img src="/images/notes/052/image-20220204105654001.jpg" alt="image-20220204105654001"></p>
 
     </div>
   </div>
@@ -323,12 +323,6 @@
           <span class="span--tag">
             <a href="/tags/%E5%9F%9F%E6%B8%97%E9%80%8F/">
               #域渗透
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/Kerberos/">
-              #Kerberos
             </a>
           </span>
           

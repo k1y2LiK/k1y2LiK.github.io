@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
   
-    <meta name="keywords" content="蓝队,流量分析,流量分析," />
+    <meta name="keywords" content="蓝队防守,应急响应," />
   
 
   <script>
@@ -235,8 +235,8 @@
     
       <span>
         分类 : 
-          <a href="/categories/%E8%93%9D%E9%98%9F/">
-            蓝队
+          <a href="/categories/%E8%93%9D%E9%98%9F%E9%98%B2%E5%AE%88/">
+            蓝队防守
           </a>
       </span>
     
@@ -251,9 +251,9 @@
 
   <div class="article-content">
     <div class="markdown-body">
-      <p><img src="/images/notes/110/image-20210322102047000.jpg" alt="image-20210322102047000"></p>
+      <p><img src="/images/notes/108/image-20210322102047000.jpg" alt="image-20210322102047000"></p>
 <p>工具用到wireshark<br>了解tcp三次握手开始过程与结束</p>
-<p><img src="/images/notes/110/image-20210322102047001.jpg" alt="image-20210322102047001"></p>
+<p><img src="/images/notes/108/image-20210322102047001.jpg" alt="image-20210322102047001"></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">tcp 三次握手</span><br><span class="line">客户端syn-----&gt;服务端（第一次握手，客户端发送syn）</span><br><span class="line">服务端syn，ack-------&gt; 客户端（服务端收到，回复syn，ack数据包，第二次握手）</span><br><span class="line">客户端ack-------&gt;服务端（客户端发送ack，回复服务器确认自己收到服务端的信息了，第三次握手）</span><br><span class="line">完成三次握手后即可开始请求数据</span><br><span class="line"></span><br><span class="line">tcp四次握手</span><br><span class="line">客户端FIN-----&gt;服务端（FIN=1，表示要关闭一个方向的连接，关掉客户端的连接）</span><br><span class="line">服务端ack-------&gt; 客户端（服务端收到信息，回复ack,关客户端那边的连接）</span><br><span class="line">这时，只关掉了客户端的连接，服务端也要关闭连接，于是服务端发起关闭FIN</span><br><span class="line">服务端FIN-------&gt; 客户端（FIN=1，表示要关闭一个方向的连接，关掉自己与客户端的连接）</span><br><span class="line">客户端ack-------&gt;服务端（客户端发送ack，可以关闭）       </span><br></pre></td></tr></table></figure>
 
 <h3 id="常见数据包结构"><a href="#常见数据包结构" class="headerlink" title="常见数据包结构"></a>常见数据包结构</h3><ul>
@@ -263,7 +263,7 @@
 </li>
 </ul>
 <p>X-Forwarded-For(XFF)：用来识别通过HTTP代理或负载均衡方式连接到Web服务器的客户端最原始的ip的HTTP请求头字段。代表了HTTP的请求端真实的IP</p>
-<p><img src="/images/notes/110/image-20210322102047002.png" alt="image-20210322102047002"></p>
+<p><img src="/images/notes/108/image-20210322102047002.png" alt="image-20210322102047002"></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">XFF:头在遇到负载均衡服务器，或者代理服务器的时候。服务器会把代理的1.1.1.1加在XFF头后面，XFF可伪造。，需要确认是否存在负载均衡服务器，数量，ip地址。</span><br></pre></td></tr></table></figure>
 
 <ul>
@@ -271,47 +271,47 @@
 <li>webshell文件名，可疑文件名，流量不正常，数据加密。</li>
 </ul>
 <h3 id="处理思路"><a href="#处理思路" class="headerlink" title="处理思路"></a>处理思路</h3><p>根据404返回包判断是否攻击成功不完全准确，返回404，仍旧攻击成功，id命令</p>
-<p><img src="/images/notes/110/image-20210322102047003.jpg" alt="image-20210322102047003"></p>
+<p><img src="/images/notes/108/image-20210322102047003.jpg" alt="image-20210322102047003"></p>
 <p>发现内网ip主机有对内攻击行为，需要确认源该ip主机的资产，是属于什么样的服务器，是否属于pc机，还是代理内网ip出网的代理服务器。<br>确认两个或者多个业务主机之间是否经常有交互往来，如果从来没有的，突然有一天有了，可能是属于攻击行为。</p>
-<p><img src="/images/notes/110/image-20210322102047004.png" alt="image-20210322102047004"></p>
+<p><img src="/images/notes/108/image-20210322102047004.png" alt="image-20210322102047004"></p>
 <h3 id="工具特征"><a href="#工具特征" class="headerlink" title="工具特征"></a>工具特征</h3><p>1.蚁剑默认UA头特征：antSword，数据内容加密base64，url，char，一些函数特征，解码查看,数据包返回查看</p>
-<p><img src="/images/notes/110/image-20210322102047005.jpg" alt="image-20210322102047005"></p>
-<p><img src="/images/notes/110/image-20210322102047006.jpg" alt="image-20210322102047006"></p>
+<p><img src="/images/notes/108/image-20210322102047005.jpg" alt="image-20210322102047005"></p>
+<p><img src="/images/notes/108/image-20210322102047006.jpg" alt="image-20210322102047006"></p>
 <p>2.Cknife C刀特征，aciton参数，z1</p>
-<p><img src="/images/notes/110/image-20210322102047007.jpg" alt="image-20210322102047007"></p>
+<p><img src="/images/notes/108/image-20210322102047007.jpg" alt="image-20210322102047007"></p>
 <p>3.哥斯拉webshell流量特征，数据包体内容加密，哥斯拉是没有get请求的，误报，加密可疑。不确定性</p>
-<p><img src="/images/notes/110/image-20210322102047008.jpg" alt="image-20210322102047008"></p>
+<p><img src="/images/notes/108/image-20210322102047008.jpg" alt="image-20210322102047008"></p>
 <h3 id="常见漏洞payload特征"><a href="#常见漏洞payload特征" class="headerlink" title="常见漏洞payload特征"></a>常见漏洞payload特征</h3><p>1.fastjson漏洞反序列化，json格式数据包请求，@type</p>
-<p><img src="/images/notes/110/image-20210322102047009.jpg" alt="image-20210322102047009"></p>
+<p><img src="/images/notes/108/image-20210322102047009.jpg" alt="image-20210322102047009"></p>
 <p>2.phpsudy后门，http头，参数不对。可疑paylaod</p>
-<p><img src="/images/notes/110/image-20210322102047010.jpg" alt="image-20210322102047010"></p>
+<p><img src="/images/notes/108/image-20210322102047010.jpg" alt="image-20210322102047010"></p>
 <p>3.shoir 反序列漏洞，特征rememberMe，还有长度大，解密判断。有回显，无回显利用方式</p>
-<p><img src="/images/notes/110/image-20210322102047011.jpg" alt="image-20210322102047011"></p>
+<p><img src="/images/notes/108/image-20210322102047011.jpg" alt="image-20210322102047011"></p>
 <p>4.stu2-045，http头context-Type：paylaod</p>
-<p><img src="/images/notes/110/image-20210322102047012.jpg" alt="image-20210322102047012"></p>
+<p><img src="/images/notes/108/image-20210322102047012.jpg" alt="image-20210322102047012"></p>
 <p>5.thinkphp5，post请求包体paylaod，method&#x3D;</p>
-<p><img src="/images/notes/110/image-20210322102047013.jpg" alt="image-20210322102047013"></p>
+<p><img src="/images/notes/108/image-20210322102047013.jpg" alt="image-20210322102047013"></p>
 <p>写shell</p>
-<p><img src="/images/notes/110/image-20210322102047014.jpg" alt="image-20210322102047014"></p>
+<p><img src="/images/notes/108/image-20210322102047014.jpg" alt="image-20210322102047014"></p>
 <p>6.tomcat put任意文件上传，返回201状态码上传成功</p>
-<p><img src="/images/notes/110/image-20210322102047015.jpg" alt="image-20210322102047015"></p>
+<p><img src="/images/notes/108/image-20210322102047015.jpg" alt="image-20210322102047015"></p>
 <p>7.weblogic xml反序列化，包体存在xml命令</p>
-<p><img src="/images/notes/110/image-20210322102047016.jpg" alt="image-20210322102047016"></p>
+<p><img src="/images/notes/108/image-20210322102047016.jpg" alt="image-20210322102047016"></p>
 <h3 id="思路排查"><a href="#思路排查" class="headerlink" title="思路排查"></a>思路排查</h3><p>1.目录扫描（目录爆破），流量中存在大量的get请求，并响应404状态码，有规律的字典，字典不断变换，攻击时间扫描间隔快慢。</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">区分探测存活机制的目录扫描，通过请求不同的服务器同一个两个url字典，进行探测。有可能只是探测存活，非目录扫描</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/110/image-20210322102047017.jpg" alt="image-20210322102047017"></p>
+<p><img src="/images/notes/108/image-20210322102047017.jpg" alt="image-20210322102047017"></p>
 <p>2.通过数据包中分析请求url的文件名，数据内容，参数内容等等，加密可疑，文件名可疑，http头可疑。需要跟客户排查业务。确认是否属于正常业务的文件或者误报。<br>3.口令暴力破解，爆破密码，爆破用户名特征。</p>
 <h3 id="误报分析"><a href="#误报分析" class="headerlink" title="误报分析"></a>误报分析</h3><p>1.告警包分析，误报，下载数据包，wireshrak，分析协议，数据包，vnc，追踪http流，查看明文</p>
-<p><img src="/images/notes/110/image-20210322102047018.jpg" alt="image-20210322102047018"></p>
+<p><img src="/images/notes/108/image-20210322102047018.jpg" alt="image-20210322102047018"></p>
 <p>vnc协议认证过程数据包</p>
-<p><img src="/images/notes/110/image-20210322102047019.jpg" alt="image-20210322102047019"></p>
+<p><img src="/images/notes/108/image-20210322102047019.jpg" alt="image-20210322102047019"></p>
 <p>认证数据包</p>
-<p><img src="/images/notes/110/image-20210322102047020.jpg" alt="image-20210322102047020"></p>
+<p><img src="/images/notes/108/image-20210322102047020.jpg" alt="image-20210322102047020"></p>
 <p>认证成功</p>
-<p><img src="/images/notes/110/image-20210322102047021.jpg" alt="image-20210322102047021"></p>
+<p><img src="/images/notes/108/image-20210322102047021.jpg" alt="image-20210322102047021"></p>
 <p>2.误报，只有一次攻击告警<br>关键字搜索，payload搜索<br>3.命令执行，搜索数据包中是否存在相关命令执行的迹象或者payload，误报命令执行</p>
-<p><img src="/images/notes/110/image-20210322102047022.jpg" alt="image-20210322102047022"></p>
+<p><img src="/images/notes/108/image-20210322102047022.jpg" alt="image-20210322102047022"></p>
 <p>4.端口复用（待补充）<br>5.ICMP隧道（待补充）</p>
 
     </div>
@@ -353,8 +353,8 @@
           <i class="iconfont icon-06tags"></i>标签: 
           
           <span class="span--tag">
-            <a href="/tags/%E6%B5%81%E9%87%8F%E5%88%86%E6%9E%90/">
-              #流量分析
+            <a href="/tags/%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%94/">
+              #应急响应
             </a>
           </span>
           

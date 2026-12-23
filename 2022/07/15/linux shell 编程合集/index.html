@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
   
-    <meta name="keywords" content="编程笔记,Shell,Linux,Shell," />
+    <meta name="keywords" content="编程基础,工具使用,编程基础," />
   
 
   <script>
@@ -235,8 +235,8 @@
     
       <span>
         分类 : 
-          <a href="/categories/%E7%BC%96%E7%A8%8B%E7%AC%94%E8%AE%B0/">
-            编程笔记
+          <a href="/categories/%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80/">
+            编程基础
           </a>
       </span>
     
@@ -287,17 +287,17 @@
 <p>使用expect 实现自动登录ssh案例</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line">#!/usr/bin/expect  </span><br><span class="line"></span><br><span class="line">set host &quot;192.168.216.150&quot;</span><br><span class="line">set passwd &quot;toor&quot;    </span><br><span class="line">#调用ssh 进行远程ssh登录</span><br><span class="line">spawn ssh pwn@$host                           </span><br><span class="line">expect &#123;  </span><br><span class="line">    	#匹配有显示提示是否登录 yes/no</span><br><span class="line">        &quot;yes/no&quot; </span><br><span class="line">    #向屏幕发送输出设备 yes</span><br><span class="line">	&#123;send &quot;yes\r&quot;; exp_continue&#125;   </span><br><span class="line">    #匹配有显示提示要输入密码关键字 yes/no</span><br><span class="line">        &quot;password:&quot; </span><br><span class="line">    #向屏幕发送输出设备 定义好的密码</span><br><span class="line">	&#123;send &quot;$passwd\r&quot;&#125;      </span><br><span class="line">        &#125;  </span><br><span class="line">#返回一个交互shell给用户        </span><br><span class="line">interact</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/103/image-20220418105149000.png" alt="image-20220418105149000"></p>
+<p><img src="/images/notes/101/image-20220418105149000.png" alt="image-20220418105149000"></p>
 <p>扩展其他的情况下：<br>如本来我调用的是别人的一个已经写好的bash 脚本，而这个脚本里面需要交互的地方太多了，我需要脚本能自动的按照流程执行交互直到运行结束。<br>别人的bash脚本运行的解释器：#!&#x2F;bin&#x2F;bash<br>而expect 的解释器路径：#!&#x2F;bin&#x2F;expect<br>在这里如果想要达到实现效果，一是对bash 脚本进行修改为expect，但是expect 调用其他可执行文件运行用到是spawn,如果脚本很大可能要修改的地方很多，很不方便。<br>解决思路：利用expect调用执行别人的bash脚本，再在expect脚本里面写交互。<br>自动登录ssh例子<br>ssh base登录脚本：login.sh</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">#!/bin/bash</span><br><span class="line">host=&quot;192.168.216.150&quot;                        </span><br><span class="line">ssh pwn@$host                          </span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/103/image-20220418105149001.png" alt="image-20220418105149001"></p>
+<p><img src="/images/notes/101/image-20220418105149001.png" alt="image-20220418105149001"></p>
 <p>利用expect调用login.sh并自动输入密码进行登录</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">#!/usr/bin/expect  </span><br><span class="line"></span><br><span class="line">spawn &quot;./login.sh&quot;</span><br><span class="line">set passwd &quot;toor&quot;                                            </span><br><span class="line">expect &#123;                                    </span><br><span class="line">        &quot;yes/no&quot; </span><br><span class="line">	&#123;send &quot;yes\r&quot;; exp_continue&#125;    </span><br><span class="line">        &quot;password:&quot; </span><br><span class="line">	&#123;send &quot;$passwd\r&quot;&#125;      </span><br><span class="line">        &#125;  </span><br><span class="line">        </span><br><span class="line">interact</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/103/image-20220418105149002.png" alt="image-20220418105149002"></p>
+<p><img src="/images/notes/101/image-20220418105149002.png" alt="image-20220418105149002"></p>
 <p>效果：自动输入了密码并且登录成功</p>
-<p><img src="/images/notes/103/image-20220418105149003.png" alt="image-20220418105149003"></p>
+<p><img src="/images/notes/101/image-20220418105149003.png" alt="image-20220418105149003"></p>
 
     </div>
   </div>
@@ -338,14 +338,14 @@
           <i class="iconfont icon-06tags"></i>标签: 
           
           <span class="span--tag">
-            <a href="/tags/Linux/">
-              #Linux
+            <a href="/tags/%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8/">
+              #工具使用
             </a>
           </span>
           
           <span class="span--tag">
-            <a href="/tags/Shell/">
-              #Shell
+            <a href="/tags/%E7%BC%96%E7%A8%8B%E5%9F%BA%E7%A1%80/">
+              #编程基础
             </a>
           </span>
           

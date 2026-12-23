@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
   
-    <meta name="keywords" content="内网渗透,域渗透,域渗透,Windows,日志," />
+    <meta name="keywords" content="蓝队防守,应急响应," />
   
 
   <script>
@@ -235,8 +235,8 @@
     
       <span>
         分类 : 
-          <a href="/categories/%E5%86%85%E7%BD%91%E6%B8%97%E9%80%8F/">
-            内网渗透
+          <a href="/categories/%E8%93%9D%E9%98%9F%E9%98%B2%E5%AE%88/">
+            蓝队防守
           </a>
       </span>
     
@@ -252,15 +252,15 @@
   <div class="article-content">
     <div class="markdown-body">
       <p>windows系统日志中，表示登录成功的日志id是 4624，正常情况下可以在：windows日志-》安全 中根据事件id进行查看</p>
-<p><img src="/images/notes/053/image-20220816233334000.png" alt="image-20220816233334000"></p>
+<p><img src="/images/notes/051/image-20220816233334000.png" alt="image-20220816233334000"></p>
 <p>在某些情况下需要查看筛选某个用户的登录来源ip地址，一条一条查看效率太低且太慢了，有没有什么快速查看的方法呢？<br>在三好学生博客中提供了快速查找的命令：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">wevtutil 是windows系统内置查看日志的命令</span><br><span class="line"></span><br><span class="line"># /c:10 参数查看前10条日志 </span><br><span class="line">wevtutil qe security /format:text /q /c:10  </span><br><span class="line"></span><br><span class="line">#查看id为4624，登录用户为:wtf的日子详情</span><br><span class="line">wevtutil qe security /format:text /q:&quot;Event[System[(EventID=4624)] and EventData[Data[@Name=&#x27;TargetUserName&#x27;]=&#x27;wtf&#x27;]]&quot;</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/053/image-20220816233334001.png" alt="image-20220816233334001"></p>
+<p><img src="/images/notes/051/image-20220816233334001.png" alt="image-20220816233334001"></p>
 <p>得到的结果加以管道符命令 find 或者findstr 即可筛选出想要的ip地址如：<br>cmd下：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">在系统上如果目标系统是以其他编码格式的形式输出如gbk，utf-8 等等编码会得不到结果：有两种方法进行修改</span><br><span class="line">第一种：修改目标的cmd输出编码为437 英文，修改编码为 chcp 437</span><br><span class="line">wevtutil qe security /format:text /q:&quot;Event[System[(EventID=4624)] and EventData[Data[@Name=&#x27;TargetUserName&#x27;]=&#x27;administrator&#x27;]]&quot;|findstr &quot;Source Network Address&quot;</span><br><span class="line">    </span><br><span class="line">第二种方法：过滤的字符为目标系统的编码格式，如中文</span><br><span class="line">wevtutil qe security /format:text /q:&quot;Event[System[(EventID=4624)] and EventData[Data[@Name=&#x27;TargetUserName&#x27;]=&#x27;administrator&#x27;]]&quot;|findstr &quot;源网络地址&quot;</span><br><span class="line">        </span><br><span class="line">wevtutil qe security /format:text /q:&quot;Event[System[(EventID=4624)] and EventData[Data[@Name=&#x27;TargetUserName&#x27;]=&#x27;administrator&#x27;]]&quot;|findstr &quot;來源網路位址&quot;        </span><br><span class="line">        </span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/053/image-20220816233334002.png" alt="image-20220816233334002"></p>
+<p><img src="/images/notes/051/image-20220816233334002.png" alt="image-20220816233334002"></p>
 <p>powershell 下：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">Get-WinEvent -LogName &quot;security&quot; -FilterXPath &quot;Event[System[(EventID=4624)] and EventData[Data[@Name=&#x27;TargetUserName&#x27;]=&#x27;test7&#x27;]]&quot;|Format-List|findstr &quot;Source Network Address&quot;</span><br><span class="line"></span><br><span class="line">Get-WinEvent -LogName &quot;security&quot; -FilterXPath &quot;Event[System[(EventID=4624)] and EventData[Data[@Name=&#x27;TargetUserName&#x27;]=&#x27;test7&#x27;]]&quot;|Format-List|findstr &quot;源网络地址&quot;</span><br></pre></td></tr></table></figure>
 
@@ -303,20 +303,8 @@
           <i class="iconfont icon-06tags"></i>标签: 
           
           <span class="span--tag">
-            <a href="/tags/%E5%9F%9F%E6%B8%97%E9%80%8F/">
-              #域渗透
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/Windows/">
-              #Windows
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/%E6%97%A5%E5%BF%97/">
-              #日志
+            <a href="/tags/%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%94/">
+              #应急响应
             </a>
           </span>
           

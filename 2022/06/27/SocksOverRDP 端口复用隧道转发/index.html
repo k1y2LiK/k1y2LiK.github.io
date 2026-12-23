@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
   
-    <meta name="keywords" content="内网渗透,代理转发,端口复用,代理转发,SocksOverRDP,端口转发," />
+    <meta name="keywords" content="内网渗透,代理隧道," />
   
 
   <script>
@@ -257,19 +257,19 @@
 <p>用到的工具：<a target="_blank" rel="noopener" href="https://github.com/nccgroup/SocksOverRDP">https://github.com/nccgroup/SocksOverRDP</a><br>SocksOverRDP文件夹内有两个文件：SocksOverRDP-Plugin.dll和SocksOverRDP-Server.exe<br>SocksOverRDP-Plugin.dll是在攻击者主机上执行的，SocksOverRDP-Server.exe是在边界主机上执行的<br>1.攻击者主机进行安装注册该dll：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">regsvr32 SocksOverRDP-Plugin.dll，成功注册显示。</span><br><span class="line">取消注册：regsvr32 /u SocksOverRDP-Plugin.dll</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/089/image-20220627212706000.png" alt="image-20220627212706000"></p>
+<p><img src="/images/notes/087/image-20220627212706000.png" alt="image-20220627212706000"></p>
 <p>2.在攻击者主机上使用mstsc远程登录到边界主机上，首次登录会看到提示开始监听本地的1080端口</p>
-<p><img src="/images/notes/089/image-20220627212706001.jpg" alt="image-20220627212706001"></p>
+<p><img src="/images/notes/087/image-20220627212706001.jpg" alt="image-20220627212706001"></p>
 <p>查看端口，已经在监听1080端口了。</p>
-<p><img src="/images/notes/089/image-20220627212706002.png" alt="image-20220627212706002"></p>
+<p><img src="/images/notes/087/image-20220627212706002.png" alt="image-20220627212706002"></p>
 <p>3.把SocksOverRDP-Server.exe 复制到登录的边界主机上，可以在命令行执行，也可以双击执行。</p>
-<p><img src="/images/notes/089/image-20220627212706003.jpg" alt="image-20220627212706003"></p>
+<p><img src="/images/notes/087/image-20220627212706003.jpg" alt="image-20220627212706003"></p>
 <p>没走设置RDP代理之前，远程连接内网主机1失败</p>
-<p><img src="/images/notes/089/image-20220627212706004.png" alt="image-20220627212706004"></p>
+<p><img src="/images/notes/087/image-20220627212706004.png" alt="image-20220627212706004"></p>
 <p>设置代理之后,可以访问到内网主机1的rdp</p>
-<p><img src="/images/notes/089/image-20220627212706005.jpg" alt="image-20220627212706005"></p>
+<p><img src="/images/notes/087/image-20220627212706005.jpg" alt="image-20220627212706005"></p>
 <p>注意：在测试中在使用此隧道时，需要一直连接边界主机的rdp远程桌面，如果远程桌面端口，则隧道也会失效<br>另外如果想让其他的攻击主机通过192.168.216.131这台攻击主机连接该隧道进行代理的话，需要设置注册表的值，把ip设置成监听0.0.0.0</p>
-<p><img src="/images/notes/089/image-20220627212706006.jpg" alt="image-20220627212706006"></p>
+<p><img src="/images/notes/087/image-20220627212706006.jpg" alt="image-20220627212706006"></p>
 
     </div>
   </div>
@@ -310,26 +310,8 @@
           <i class="iconfont icon-06tags"></i>标签: 
           
           <span class="span--tag">
-            <a href="/tags/%E7%AB%AF%E5%8F%A3%E5%A4%8D%E7%94%A8/">
-              #端口复用
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/%E4%BB%A3%E7%90%86%E8%BD%AC%E5%8F%91/">
-              #代理转发
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/SocksOverRDP/">
-              #SocksOverRDP
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91/">
-              #端口转发
+            <a href="/tags/%E4%BB%A3%E7%90%86%E9%9A%A7%E9%81%93/">
+              #代理隧道
             </a>
           </span>
           

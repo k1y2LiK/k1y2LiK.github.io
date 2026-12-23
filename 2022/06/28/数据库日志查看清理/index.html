@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
   
-    <meta name="keywords" content="内网渗透,痕迹清理,痕迹清理,日志," />
+    <meta name="keywords" content="蓝队防守,应急响应," />
   
 
   <script>
@@ -235,8 +235,8 @@
     
       <span>
         分类 : 
-          <a href="/categories/%E5%86%85%E7%BD%91%E6%B8%97%E9%80%8F/">
-            内网渗透
+          <a href="/categories/%E8%93%9D%E9%98%9F%E9%98%B2%E5%AE%88/">
+            蓝队防守
           </a>
       </span>
     
@@ -266,10 +266,10 @@
 <h4 id="查看日志："><a href="#查看日志：" class="headerlink" title="查看日志："></a>查看日志：</h4><p>查询日志文件</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">关闭查询日志之后可对日志文件进行操作：对日志文件进行单条或者多条删除，或者备份之后替换日志</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/078/image-20220628093646000.png" alt="image-20220628093646000"></p>
+<p><img src="/images/notes/076/image-20220628093646000.png" alt="image-20220628093646000"></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">二进制日志查看，由于记录二进制文件不能直接使用文本方法进行查看</span><br><span class="line">1.通过mysql数据查看：</span><br><span class="line">show binlog events in &#x27;mysql-bin.000002&#x27;</span><br><span class="line">2.通过mysqlbinlog.exe工具查看，在mysql的bin目录下可以使用mysqlbinlog.exe导出txt查看</span><br><span class="line">mysqlbinlog.exe --no-defaults -vv --base64-output=decode-rows ../data/mysql-bin.000002&gt;1.txt</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/078/image-20220628093646001.png" alt="image-20220628093646001"></p>
+<p><img src="/images/notes/076/image-20220628093646001.png" alt="image-20220628093646001"></p>
 
     </div>
   </div>
@@ -310,14 +310,8 @@
           <i class="iconfont icon-06tags"></i>标签: 
           
           <span class="span--tag">
-            <a href="/tags/%E7%97%95%E8%BF%B9%E6%B8%85%E7%90%86/">
-              #痕迹清理
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/%E6%97%A5%E5%BF%97/">
-              #日志
+            <a href="/tags/%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%94/">
+              #应急响应
             </a>
           </span>
           

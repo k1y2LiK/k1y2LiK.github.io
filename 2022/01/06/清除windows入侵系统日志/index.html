@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
   
-    <meta name="keywords" content="内网渗透,痕迹清理,Windows,痕迹清理,日志," />
+    <meta name="keywords" content="蓝队防守,应急响应," />
   
 
   <script>
@@ -235,8 +235,8 @@
     
       <span>
         分类 : 
-          <a href="/categories/%E5%86%85%E7%BD%91%E6%B8%97%E9%80%8F/">
-            内网渗透
+          <a href="/categories/%E8%93%9D%E9%98%9F%E9%98%B2%E5%AE%88/">
+            蓝队防守
           </a>
       </span>
     
@@ -256,7 +256,7 @@
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">主要分为三种日志：</span><br><span class="line">System 系统日志：系统进程、设备、磁盘活动等。记录了设备驱动无法正常启动或停止，硬件失败，重复IP地址，系统进程的启动，停止及暂停等行为。 默认位置：%SystemRoot%\System32\Winevt\Logs\System.evtx</span><br><span class="line">Security安全日志：包含安全性相关的事件。e.g.用户权限变更，登录及注销，文件/文件夹访问等信息。 默认位置： %SystemRoot%\System32\Winevt\Logs\Security.evtx</span><br><span class="line">Application应用程序日志：包含操作系统安装的应用程序软件相关的事件。事件包括了错误、警告及任何应用程序需要报告的信息，应用程序开发人员可以决定记录哪些信息。 默认位置：%SystemRoot%\System32\Winevt\Logs\Application.evtx</span><br></pre></td></tr></table></figure>
 
 <p>在入侵中一些操作会产生日志的事件id</p>
-<p><img src="/images/notes/079/image-20220106112302000.jpg" alt="image-20220106112302000"></p>
+<p><img src="/images/notes/077/image-20220106112302000.jpg" alt="image-20220106112302000"></p>
 <p>在远程登录目标主机3389时会产生的日志：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">1. 目标主机上的：C:\Users\所登录用户名\Documents\ 目录下生成一个Default.rdp文件，该文件保存了远程连接的相关配置信息</span><br><span class="line">2. 注册表记录：计算机\HKEY_CURRENT_USER\SOFTWARE\Microsoft\Terminal Server Client\Servers\    该注册表保存了连接个的信息</span><br><span class="line">3. Security安全日志会产生登录事件</span><br></pre></td></tr></table></figure>
 
@@ -269,32 +269,32 @@
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">思路先停止日志线程，停止日志记录，然后删除登录的日志，到结束时恢复日志线程</span><br></pre></td></tr></table></figure>
 
 <p>挂起线程</p>
-<p><img src="/images/notes/079/image-20220106112302001.png" alt="image-20220106112302001"></p>
+<p><img src="/images/notes/077/image-20220106112302001.png" alt="image-20220106112302001"></p>
 <p>恢复线程</p>
-<p><img src="/images/notes/079/image-20220106112302002.png" alt="image-20220106112302002"></p>
+<p><img src="/images/notes/077/image-20220106112302002.png" alt="image-20220106112302002"></p>
 <p>在实际操作中发现删除单条日志失败</p>
 <h5 id="2-DeleteRecordbyTerminateProcessEx-exe-工具进行日志单条删除（经测试win7删除成功）"><a href="#2-DeleteRecordbyTerminateProcessEx-exe-工具进行日志单条删除（经测试win7删除成功）" class="headerlink" title="2.DeleteRecordbyTerminateProcessEx.exe 工具进行日志单条删除（经测试win7删除成功）"></a>2.DeleteRecordbyTerminateProcessEx.exe 工具进行日志单条删除（经测试win7删除成功）</h5><p>来源：<a target="_blank" rel="noopener" href="https://3gstudent.github.io/Windows-XML-Event-Log-(EVTX)%E5%8D%95%E6%9D%A1%E6%97%A5%E5%BF%97%E6%B8%85%E9%99%A4-%E4%B8%89-%E9%80%9A%E8%BF%87%E8%A7%A3%E9%99%A4%E6%96%87%E4%BB%B6%E5%8D%A0%E7%94%A8%E5%88%A0%E9%99%A4%E5%BD%93%E5%89%8D%E7%B3%BB%E7%BB%9F%E5%8D%95%E6%9D%A1%E6%97%A5%E5%BF%97%E8%AE%B0%E5%BD%95">https://3gstudent.github.io/Windows-XML-Event-Log-(EVTX)%E5%8D%95%E6%9D%A1%E6%97%A5%E5%BF%97%E6%B8%85%E9%99%A4-%E4%B8%89-%E9%80%9A%E8%BF%87%E8%A7%A3%E9%99%A4%E6%96%87%E4%BB%B6%E5%8D%A0%E7%94%A8%E5%88%A0%E9%99%A4%E5%BD%93%E5%89%8D%E7%B3%BB%E7%BB%9F%E5%8D%95%E6%9D%A1%E6%97%A5%E5%BF%97%E8%AE%B0%E5%BD%95</a><br>删除过程：在windows安全日志下，我们最新产生的日志，从xml视图得到该日志的事件顺序记录id为2061</p>
-<p><img src="/images/notes/079/image-20220106112302003.png" alt="image-20220106112302003"></p>
+<p><img src="/images/notes/077/image-20220106112302003.png" alt="image-20220106112302003"></p>
 <p>使用工具进行删除日志</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">事件顺序记录id为2061</span><br><span class="line">使用方法：.DeleteRecordbyTerminateProcessEx.exe 要删除的日志类型  事件顺序记录id</span><br><span class="line">这里要删除的日志类型为安全日志 security.evtx</span><br><span class="line">id为2061</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/079/image-20220106112302004.png" alt="image-20220106112302004"></p>
+<p><img src="/images/notes/077/image-20220106112302004.png" alt="image-20220106112302004"></p>
 <p>删除之后再次刷新日志查看，日志数已经比之前减少了1，最新的日志已经被成功删除了</p>
-<p><img src="/images/notes/079/image-20220106112302005.png" alt="image-20220106112302005"></p>
+<p><img src="/images/notes/077/image-20220106112302005.png" alt="image-20220106112302005"></p>
 <h5 id="3-日志替换（可成功）"><a href="#3-日志替换（可成功）" class="headerlink" title="3.日志替换（可成功）"></a>3.日志替换（可成功）</h5><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">当进行的操作可能产生很多敏感日志时，是否可以考虑第一时间先把原始的日志导出拷贝出来。待到清理日志阶段再把导出的原始日志进行替换覆盖，达到清理日志目的。</span><br></pre></td></tr></table></figure>
 
 <p>导出原始日志：这里仅演示导出Setup的日志<br>通过页面操作导出日志</p>
-<p><img src="/images/notes/079/image-20220106112302006.png" alt="image-20220106112302006"></p>
+<p><img src="/images/notes/077/image-20220106112302006.png" alt="image-20220106112302006"></p>
 <p>通过命令行方式导出日志，导出成功后文件会在当前目录下会产生</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">导出命令：wevtutil.exe epl 要导出的日志类型   导出的文件名</span><br><span class="line">wevtutil.exe epl Setup setuptmep.evtx</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/079/image-20220106112302007.png" alt="image-20220106112302007"></p>
+<p><img src="/images/notes/077/image-20220106112302007.png" alt="image-20220106112302007"></p>
 <p>导入修改过准备好的日志文件</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">使用到的工具：DeleteRecordbyGetHandleEx.exe </span><br><span class="line">使用方法：DeleteRecordbyGetHandleEx.exe  要覆盖的目标日志类型  1  来源日志文件</span><br><span class="line">参数1是表示要替换</span><br><span class="line">DeleteRecordbyGetHandleEx.exe setup.evtx 1 temp.evtx</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/079/image-20220106112302008.png" alt="image-20220106112302008"></p>
+<p><img src="/images/notes/077/image-20220106112302008.png" alt="image-20220106112302008"></p>
 <p>执行后刷新查看setup日志记录，可以看到替换成功，日志内容也改变了</p>
-<p><img src="/images/notes/079/image-20220106112302009.png" alt="image-20220106112302009"></p>
+<p><img src="/images/notes/077/image-20220106112302009.png" alt="image-20220106112302009"></p>
 <h5 id="删除文件防止文件恢复"><a href="#删除文件防止文件恢复" class="headerlink" title="删除文件防止文件恢复"></a>删除文件防止文件恢复</h5><h4 id="Cipher-命令多次覆写"><a href="#Cipher-命令多次覆写" class="headerlink" title="Cipher 命令多次覆写"></a>Cipher 命令多次覆写</h4><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">覆写d盘test文件夹下的空间</span><br><span class="line">cipher /w:D:\test</span><br></pre></td></tr></table></figure>
 
 <p>IIS日志清除</p>
@@ -344,20 +344,8 @@
           <i class="iconfont icon-06tags"></i>标签: 
           
           <span class="span--tag">
-            <a href="/tags/Windows/">
-              #Windows
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/%E7%97%95%E8%BF%B9%E6%B8%85%E7%90%86/">
-              #痕迹清理
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/%E6%97%A5%E5%BF%97/">
-              #日志
+            <a href="/tags/%E5%BA%94%E6%80%A5%E5%93%8D%E5%BA%94/">
+              #应急响应
             </a>
           </span>
           

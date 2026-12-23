@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
   
-    <meta name="keywords" content="内网渗透,数据库提权,MySQL,PHP,数据库提权," />
+    <meta name="keywords" content="提权,提权," />
   
 
   <script>
@@ -235,8 +235,8 @@
     
       <span>
         分类 : 
-          <a href="/categories/%E5%86%85%E7%BD%91%E6%B8%97%E9%80%8F/">
-            内网渗透
+          <a href="/categories/%E6%8F%90%E6%9D%83/">
+            提权
           </a>
       </span>
     
@@ -254,35 +254,35 @@
       <ol>
 <li>安装好phpstudy 2016，切换到系统服务模式<br>服务模式：开机就会自启动，服务随开机启动。<br>非服务模式：需要手动点击启动</li>
 </ol>
-<p><img src="/images/notes/088/image-20201201143905000.png" alt="image-20201201143905000"></p>
+<p><img src="/images/notes/086/image-20201201143905000.png" alt="image-20201201143905000"></p>
 <p>2.创建两个普通用户apache，mysql。</p>
-<p><img src="/images/notes/088/image-20201201143905001.jpg" alt="image-20201201143905001"></p>
+<p><img src="/images/notes/086/image-20201201143905001.jpg" alt="image-20201201143905001"></p>
 <ol start="3">
 <li>找到 控制面板—&gt;所有控制面板选项—&gt;管理工具 选择服务，在服务里面找到apache2x ,选中选择属性，找到登陆点击浏览选择刚刚创建的apache用户。</li>
 </ol>
-<p><img src="/images/notes/088/image-20201201143905002.jpg" alt="image-20201201143905002"></p>
+<p><img src="/images/notes/086/image-20201201143905002.jpg" alt="image-20201201143905002"></p>
 <p>4.选择apache用户后输入该用户的密码，应用，确定</p>
-<p><img src="/images/notes/088/image-20201201143905003.jpg" alt="image-20201201143905003"></p>
+<p><img src="/images/notes/086/image-20201201143905003.jpg" alt="image-20201201143905003"></p>
 <ol start="5">
 <li>找到mysqla 服务也是同4如此操作。</li>
 </ol>
-<p><img src="/images/notes/088/image-20201201143905004.jpg" alt="image-20201201143905004"></p>
+<p><img src="/images/notes/086/image-20201201143905004.jpg" alt="image-20201201143905004"></p>
 <p>6。在安装phpstudy的文件夹apache下，给logs文件夹添加apache用户完全控制的权限。</p>
-<p><img src="/images/notes/088/image-20201201143905005.png" alt="image-20201201143905005"></p>
-<p><img src="/images/notes/088/image-20201201143905006.png" alt="image-20201201143905006"></p>
+<p><img src="/images/notes/086/image-20201201143905005.png" alt="image-20201201143905005"></p>
+<p><img src="/images/notes/086/image-20201201143905006.png" alt="image-20201201143905006"></p>
 <ol start="7">
 <li>对于mysqla 服务，也是找到phpstudy文件夹下的MySQL 文件夹，给予mysql用户对该该文件的完全控制权限。</li>
 </ol>
-<p><img src="/images/notes/088/image-20201201143905007.jpg" alt="image-20201201143905007"></p>
+<p><img src="/images/notes/086/image-20201201143905007.jpg" alt="image-20201201143905007"></p>
 <ol start="8">
 <li>启动 apache和mysql 服务，没有报错能够正常启动</li>
 </ol>
-<p><img src="/images/notes/088/image-20201201143905008.png" alt="image-20201201143905008"></p>
+<p><img src="/images/notes/086/image-20201201143905008.png" alt="image-20201201143905008"></p>
 <p>9.在任务管理器中详细信息可以看到httpd.exe 与mysqld.exe 的启动用户权限是apache用户和mysql用户，降权成功。</p>
-<p><img src="/images/notes/088/image-20201201143905009.jpg" alt="image-20201201143905009"></p>
+<p><img src="/images/notes/086/image-20201201143905009.jpg" alt="image-20201201143905009"></p>
 <p>10.通过webshell 查看一下当前的权限，可以看到权限很小。</p>
-<p><img src="/images/notes/088/image-20201201143905010.png" alt="image-20201201143905010"></p>
-<p><img src="/images/notes/088/image-20201201143905011.png" alt="image-20201201143905011"></p>
+<p><img src="/images/notes/086/image-20201201143905010.png" alt="image-20201201143905010"></p>
+<p><img src="/images/notes/086/image-20201201143905011.png" alt="image-20201201143905011"></p>
 
     </div>
   </div>
@@ -323,20 +323,8 @@
           <i class="iconfont icon-06tags"></i>标签: 
           
           <span class="span--tag">
-            <a href="/tags/MySQL/">
-              #MySQL
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/PHP/">
-              #PHP
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/%E6%95%B0%E6%8D%AE%E5%BA%93%E6%8F%90%E6%9D%83/">
-              #数据库提权
+            <a href="/tags/%E6%8F%90%E6%9D%83/">
+              #提权
             </a>
           </span>
           

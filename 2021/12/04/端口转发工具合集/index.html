@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
   
-    <meta name="keywords" content="内网渗透,代理转发,内网渗透,代理转发,lcx,netsh,PortTransfer," />
+    <meta name="keywords" content="内网渗透,代理隧道,工具使用," />
   
 
   <script>
@@ -254,17 +254,17 @@
       <h3 id="lcx"><a href="#lcx" class="headerlink" title="lcx"></a>lcx</h3><ol>
 <li>内网主机转发端口到公网主机ip：lcx.exe -slave 公网ip 公网端口1 内网ip 内网端口</li>
 </ol>
-<p><img src="/images/notes/093/image-20201205010857000.png" alt="image-20201205010857000"></p>
+<p><img src="/images/notes/091/image-20201205010857000.png" alt="image-20201205010857000"></p>
 <p>2.公网主机监听本地端口<br>lcx.exe -listen 公网端口1公网端口2</p>
-<p><img src="/images/notes/093/image-20201205010857001.png" alt="image-20201205010857001"></p>
+<p><img src="/images/notes/091/image-20201205010857001.png" alt="image-20201205010857001"></p>
 <p>3.此时公网主机把监听到的端口1 流量转发到本地的 端口2，进行连接端口2 ，可连接到内网ip 转发过来的3389</p>
-<p><img src="/images/notes/093/image-20201205010857002.jpg" alt="image-20201205010857002"></p>
+<p><img src="/images/notes/091/image-20201205010857002.jpg" alt="image-20201205010857002"></p>
 <p>其他参数<br>**端口映射：**Lcx -tran &lt;等待连接的端口&gt; &lt;目标ip&gt; &lt;目标ip端口&gt;</p>
 <h3 id="PortTransfer-exe-内网单端口转发"><a href="#PortTransfer-exe-内网单端口转发" class="headerlink" title="PortTransfer.exe 内网单端口转发"></a>PortTransfer.exe 内网单端口转发</h3><h5 id="端口转发工具PortTransfer-exe"><a href="#端口转发工具PortTransfer-exe" class="headerlink" title="端口转发工具PortTransfer.exe"></a>端口转发工具PortTransfer.exe</h5><h6 id="1-远程连接的主机1执行：PortTransfer-exe-listen-端口1-端口2"><a href="#1-远程连接的主机1执行：PortTransfer-exe-listen-端口1-端口2" class="headerlink" title="1.远程连接的主机1执行：PortTransfer.exe -listen 端口1 端口2"></a><code>1.远程连接的主机1执行：PortTransfer.exe -listen 端口1 端口2</code></h6><p>监听本机的端口1，端口2</p>
-<p><img src="/images/notes/093/image-20201127230155000.png" alt="image-20201127230155000"></p>
+<p><img src="/images/notes/091/image-20201127230155000.png" alt="image-20201127230155000"></p>
 <h6 id="2-需要把系统的3389端口转发到目标主机端口上的主机2执行：PortTransfer-exe-remote-主机1的ip-主机1的端口2-127-0-0-1-3389"><a href="#2-需要把系统的3389端口转发到目标主机端口上的主机2执行：PortTransfer-exe-remote-主机1的ip-主机1的端口2-127-0-0-1-3389" class="headerlink" title="2.需要把系统的3389端口转发到目标主机端口上的主机2执行：PortTransfer.exe -remote 主机1的ip 主机1的端口2 127.0.0.1 3389"></a>2.需要把系统的3389端口转发到目标主机端口上的主机2执行：<code>PortTransfer.exe -remote 主机1的ip 主机1的端口2 127.0.0.1 3389</code></h6><p><code>把本机的3389端口数据转发到主机1的端口2</code></p>
-<p><img src="/images/notes/093/image-20201127230155001.png" alt="image-20201127230155001"></p>
-<h6 id="3-此时主机1再mstsc远程连接自己的端口1就可以远程登录主机2"><a href="#3-此时主机1再mstsc远程连接自己的端口1就可以远程登录主机2" class="headerlink" title="3.此时主机1再mstsc远程连接自己的端口1就可以远程登录主机2"></a><code>3.此时主机1再mstsc远程连接自己的端口1就可以远程登录主机2</code></h6><p><img src="/images/notes/093/image-20201127230155002.png" alt="image-20201127230155002"></p>
+<p><img src="/images/notes/091/image-20201127230155001.png" alt="image-20201127230155001"></p>
+<h6 id="3-此时主机1再mstsc远程连接自己的端口1就可以远程登录主机2"><a href="#3-此时主机1再mstsc远程连接自己的端口1就可以远程登录主机2" class="headerlink" title="3.此时主机1再mstsc远程连接自己的端口1就可以远程登录主机2"></a><code>3.此时主机1再mstsc远程连接自己的端口1就可以远程登录主机2</code></h6><p><img src="/images/notes/091/image-20201127230155002.png" alt="image-20201127230155002"></p>
 <h6 id="4-PortTransfer-exe-trans-端口1-ip-端口2"><a href="#4-PortTransfer-exe-trans-端口1-ip-端口2" class="headerlink" title="4.PortTransfer.exe -trans 端口1 ip 端口2&#96;&#96;"></a><code>4.</code>PortTransfer.exe -trans 端口1 ip 端口2&#96;&#96;</h6><p>设置多跳，通过访问端口1 可以 访问到端口2</p>
 <h3 id="netsh-自带转发工具"><a href="#netsh-自带转发工具" class="headerlink" title="netsh 自带转发工具"></a>netsh 自带转发工具</h3><p>netsh 是 windows 系统自带的一个命令行工具，这个工具可以内置中端口转发功能。而且自带命令是过免杀的<br>通过netsh进行端口转发：</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">netsh interface portproxy add v4tov4 listenport=7777 connectaddress=10.10.3.6 connectport=3389</span><br><span class="line"></span><br><span class="line">netsh interface portproxy add v4tov4 listenport=绑定的端口 connectaddress=被攻击者服务器ip connectport=被攻击者服务端口</span><br><span class="line"></span><br><span class="line">netsh interface portproxy show all</span><br><span class="line">#查看转发规则</span><br></pre></td></tr></table></figure>
@@ -272,7 +272,7 @@
 <p>1.netsh 自带端口转发</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">A主机ip:192.168.216.10</span><br><span class="line">B主机ip:192.168.216.10</span><br><span class="line">C主机ip：192.168.1.11 </span><br><span class="line">在B主机上面执行端口转发命令，将访问本机7777端口的绑定转发到C主机的3389端口上面</span><br><span class="line">netsh interface portproxy add v4tov4 listenport=7777 connectaddress=192.168.1.11 connectport=3389</span><br><span class="line"></span><br><span class="line">此时A使用mstsc远程连接B的7777端口等于直接连接C主机的3389</span><br></pre></td></tr></table></figure>
 
-<p><img src="/images/notes/093/image-20210802123700000.png" alt="image-20210802123700000"></p>
+<p><img src="/images/notes/091/image-20210802123700000.png" alt="image-20210802123700000"></p>
 <p>删除转发规则</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">netsh interface portproxy delete v4tov4 listenport=7777 listenaddress=192.168.1.11</span><br></pre></td></tr></table></figure>
 
@@ -318,32 +318,14 @@
           <i class="iconfont icon-06tags"></i>标签: 
           
           <span class="span--tag">
-            <a href="/tags/%E5%86%85%E7%BD%91%E6%B8%97%E9%80%8F/">
-              #内网渗透
+            <a href="/tags/%E4%BB%A3%E7%90%86%E9%9A%A7%E9%81%93/">
+              #代理隧道
             </a>
           </span>
           
           <span class="span--tag">
-            <a href="/tags/%E4%BB%A3%E7%90%86%E8%BD%AC%E5%8F%91/">
-              #代理转发
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/lcx/">
-              #lcx
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/netsh/">
-              #netsh
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/PortTransfer/">
-              #PortTransfer
+            <a href="/tags/%E5%B7%A5%E5%85%B7%E4%BD%BF%E7%94%A8/">
+              #工具使用
             </a>
           </span>
           

@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
   
-    <meta name="keywords" content="web安全,Web漏洞,文件上传,Web漏洞," />
+    <meta name="keywords" content="Web安全,GetShell," />
   
 
   <script>
@@ -235,8 +235,8 @@
     
       <span>
         分类 : 
-          <a href="/categories/web%E5%AE%89%E5%85%A8/">
-            web安全
+          <a href="/categories/Web%E5%AE%89%E5%85%A8/">
+            Web安全
           </a>
       </span>
     
@@ -255,16 +255,16 @@
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">符号（双引号） &quot; = 符号（点号） .</span><br><span class="line">符号（大于号） &gt; = 符号（问号） ?</span><br><span class="line">符号（小于号） &lt; = 符号（星号） *</span><br></pre></td></tr></table></figure>
 
 <p>第一个数据包：<br>在4.php:.jpg 到达php时可以正常通过，此时php在windows创建文件4.php:.jpg文件，由于符号点号（.）变为双引号(“)，而windows文件命名规则里面是不允许（&#x2F; ,,:,*,?,&lt;,&gt;,|,”）存在。所以会4.php:.jpg会变为4.php<br>符号（:） 后面的不存在</p>
-<p><img src="/images/notes/035/image-20211014002426000.png" alt="image-20211014002426000"></p>
+<p><img src="/images/notes/033/image-20211014002426000.png" alt="image-20211014002426000"></p>
 <p>1.上传4.php:.jpg</p>
-<p><img src="/images/notes/035/image-20211014002426001.png" alt="image-20211014002426001"></p>
+<p><img src="/images/notes/033/image-20211014002426001.png" alt="image-20211014002426001"></p>
 <p>上传后创建为4.php，0字节，里面什么都没有</p>
-<p><img src="/images/notes/035/image-20211014002426002.png" alt="image-20211014002426002"></p>
+<p><img src="/images/notes/033/image-20211014002426002.png" alt="image-20211014002426002"></p>
 <p>第二个数据包：<br>4.&gt;&gt;&gt; 在经过php，到windows创建文件时变为4.???,最后就会变为相当于以下情况<br>2. 上传4.&gt;&gt;&gt;</p>
-<p><img src="/images/notes/035/image-20211014002426003.png" alt="image-20211014002426003"></p>
-<p><img src="/images/notes/035/image-20211014002426004.png" alt="image-20211014002426004"></p>
+<p><img src="/images/notes/033/image-20211014002426003.png" alt="image-20211014002426003"></p>
+<p><img src="/images/notes/033/image-20211014002426004.png" alt="image-20211014002426004"></p>
 <p>windows 命令行通配规则????</p>
-<p><img src="/images/notes/035/image-20211014002426005.png" alt="image-20211014002426005"></p>
+<p><img src="/images/notes/033/image-20211014002426005.png" alt="image-20211014002426005"></p>
 
     </div>
   </div>
@@ -305,14 +305,8 @@
           <i class="iconfont icon-06tags"></i>标签: 
           
           <span class="span--tag">
-            <a href="/tags/%E6%96%87%E4%BB%B6%E4%B8%8A%E4%BC%A0/">
-              #文件上传
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/Web%E6%BC%8F%E6%B4%9E/">
-              #Web漏洞
+            <a href="/tags/GetShell/">
+              #GetShell
             </a>
           </span>
           
@@ -337,7 +331,7 @@
       <div class="nav-pre">
         <i class="iconfont icon-prev"></i>
         上一篇:
-        <a href="/2021/10/13/%E7%BD%91%E7%BB%9C%E7%AB%9E%E8%B5%9B%E5%AE%89%E5%85%A8%E7%9F%A5%E8%AF%86/" target="_self">网络竞赛安全知识</a>
+        <a href="/2021/08/03/%E5%9F%9F%E4%BF%A1%E4%BB%BB%E5%AF%86%E9%92%A5%E6%94%BB%E5%87%BB/" target="_self">域信任密钥攻击</a>
       </div>
     
     

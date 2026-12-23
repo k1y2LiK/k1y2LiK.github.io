@@ -13,7 +13,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 
   
-    <meta name="keywords" content="web安全,信息收集,信息收集,CDN," />
+    <meta name="keywords" content="Web安全,信息收集," />
   
 
   <script>
@@ -235,8 +235,8 @@
     
       <span>
         分类 : 
-          <a href="/categories/web%E5%AE%89%E5%85%A8/">
-            web安全
+          <a href="/categories/Web%E5%AE%89%E5%85%A8/">
+            Web安全
           </a>
       </span>
     
@@ -253,30 +253,30 @@
     <div class="markdown-body">
       <h3 id="大体流程"><a href="#大体流程" class="headerlink" title="大体流程"></a>大体流程</h3><p>1.freenom注册免费域名<br>2.cloudflare注册使用免费cdn<br>3.在cloudflare.com中添加freenom.com注册的域名进行cdn解析</p>
 <h4 id="freenom注册免费域名"><a href="#freenom注册免费域名" class="headerlink" title="freenom注册免费域名"></a>freenom注册免费域名</h4><p>1.搜索想要的域名，checkout购买结账</p>
-<p><img src="/images/notes/008/image-20210315214209000.jpg" alt="image-20210315214209000"></p>
+<p><img src="/images/notes/007/image-20210315214209000.jpg" alt="image-20210315214209000"></p>
 <p>2.跳转之后选择购买的时间，12个月以内都是免费的，选择之后点击Continue继续</p>
-<p><img src="/images/notes/008/image-20210315214209001.png" alt="image-20210315214209001"></p>
+<p><img src="/images/notes/007/image-20210315214209001.png" alt="image-20210315214209001"></p>
 <p>3.填写一个可以接收邮件的邮箱，最好是gmail 邮箱，其他邮箱有的不支持，然后验证发送，邮箱查看链接</p>
-<p><img src="/images/notes/008/image-20210315214209002.png" alt="image-20210315214209002"></p>
+<p><img src="/images/notes/007/image-20210315214209002.png" alt="image-20210315214209002"></p>
 <p>4.进入链接，完成注册</p>
-<p><img src="/images/notes/008/image-20210315214209003.png" alt="image-20210315214209003"></p>
+<p><img src="/images/notes/007/image-20210315214209003.png" alt="image-20210315214209003"></p>
 <p>5.注册完登录就可以在Services&gt;My Domains中看到刚刚选择的免费域名了</p>
-<p><img src="/images/notes/008/image-20210315214209004.png" alt="image-20210315214209004"></p>
+<p><img src="/images/notes/007/image-20210315214209004.png" alt="image-20210315214209004"></p>
 <h3 id="cloudflare注册免费使用cdn"><a href="#cloudflare注册免费使用cdn" class="headerlink" title="cloudflare注册免费使用cdn"></a>cloudflare注册免费使用cdn</h3><p>1.cloudflare注册很简单，注册完后选择免费方案，登录进行添加站点，输入域名</p>
-<p><img src="/images/notes/008/image-20210315214209005.png" alt="image-20210315214209005"></p>
+<p><img src="/images/notes/007/image-20210315214209005.png" alt="image-20210315214209005"></p>
 <p>2.添加记录，@，A记录，还有解析到的vps ip。最后点击，会跳转到下一个页面</p>
-<p><img src="/images/notes/008/image-20210315214209006.png" alt="image-20210315214209006"></p>
+<p><img src="/images/notes/007/image-20210315214209006.png" alt="image-20210315214209006"></p>
 <p>3.复制提供的cdn解析域名服务器</p>
-<p><img src="/images/notes/008/image-20210315214209007.png" alt="image-20210315214209007"></p>
+<p><img src="/images/notes/007/image-20210315214209007.png" alt="image-20210315214209007"></p>
 <p>4.回到freenom.com页面，Manger Domain》<a target="_blank" rel="noopener" href="https://my.freenom.com/#">Management Tools</a>》Nameservers</p>
-<p><img src="/images/notes/008/image-20210315214209008.png" alt="image-20210315214209008"></p>
-<p><img src="/images/notes/008/image-20210315214209009.png" alt="image-20210315214209009"></p>
+<p><img src="/images/notes/007/image-20210315214209008.png" alt="image-20210315214209008"></p>
+<p><img src="/images/notes/007/image-20210315214209009.png" alt="image-20210315214209009"></p>
 <p>在选择使用自定义的dns服务器，填入cloudflare 提供的域名服务器解析最后保存</p>
-<p><img src="/images/notes/008/image-20210315214209010.png" alt="image-20210315214209010"></p>
+<p><img src="/images/notes/007/image-20210315214209010.png" alt="image-20210315214209010"></p>
 <p>5.最后回到cloudflare 一直选择下一步就可以，等待几分钟ping 解析，或者使用cdn全球ping测试</p>
-<p><img src="/images/notes/008/image-20210315214209011.png" alt="image-20210315214209011"></p>
+<p><img src="/images/notes/007/image-20210315214209011.png" alt="image-20210315214209011"></p>
 <p>nslookup 解析</p>
-<p><img src="/images/notes/008/image-20210315214209012.png" alt="image-20210315214209012"></p>
+<p><img src="/images/notes/007/image-20210315214209012.png" alt="image-20210315214209012"></p>
 <p>最后配合cs可以匿名隐藏上线<br><a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/s/AU8yEkrSMFzUIE5WhhtfzA">https://mp.weixin.qq.com/s/AU8yEkrSMFzUIE5WhhtfzA</a></p>
 
     </div>
@@ -320,12 +320,6 @@
           <span class="span--tag">
             <a href="/tags/%E4%BF%A1%E6%81%AF%E6%94%B6%E9%9B%86/">
               #信息收集
-            </a>
-          </span>
-          
-          <span class="span--tag">
-            <a href="/tags/CDN/">
-              #CDN
             </a>
           </span>
           
